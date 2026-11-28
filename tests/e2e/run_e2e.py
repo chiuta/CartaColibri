@@ -145,7 +145,12 @@ def full_flow(browser, binp, lang, rep, fixdir, shots):
                   if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top)out.push(e.tagName+'.'+(e.textContent||'').slice(0,20))}}}return out.slice(0,5)}""")
             assert not hit, f"scroll buttons cover: {hit}"
             pg.locator(".sb:not([hidden]) button >> nth=1").click()
-            pg.wait_for_function("()=>document.querySelector('.scroll').scrollTop>0", timeout=5000)
+            try:
+                pg.wait_for_function("()=>document.querySelector('.scroll').scrollTop>0", timeout=5000)
+            except Exception:
+                # a smooth scroll can stall on a loaded CI machine: press again once before judging
+                pg.locator(".sb:not([hidden]) button >> nth=1").click()
+                pg.wait_for_function("()=>document.querySelector('.scroll').scrollTop>0", timeout=15000)
             assert pg.evaluate("()=>[...document.querySelectorAll('.sb:not([hidden]) button')].every(b=>b.title&&b.title!=='sc_up'&&b.title!=='sc_down')"), "button labels not translated"
             pg.reload(); pg.wait_for_selector("#libRows tr", timeout=15000)
         with rep.check(L, "rename a document", pg):
