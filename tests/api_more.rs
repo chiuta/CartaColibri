@@ -884,7 +884,33 @@ fn rename_keeps_the_extension_and_the_library_entry() {
         .unwrap();
     assert_eq!(d["path"], p.as_str());
     // names a file cannot have, an empty name and a name that is taken are refused
-    for bad in ["a/b", "a\\b", "x:y", "", "   ", ".."] {
+    let long = "ă".repeat(130);
+    let ext_only = format!(".{ext}");
+    let upper_ext = format!(".{}", ext.to_uppercase());
+    let bad_names: Vec<&str> = vec![
+        "a/b",
+        "a\\b",
+        "x:y",
+        "",
+        "   ",
+        "..",
+        "...",
+        "../x",
+        "a\0b",
+        "evil\u{202E}fdp",
+        "ascuns\u{200B}",
+        "CON",
+        "nul",
+        "Aux.txt",
+        "com1",
+        "LPT9.dat",
+        &long,
+        &ext_only,
+        &upper_ext,
+        "a\nb",
+        "a\tb",
+    ];
+    for bad in bad_names {
         let r = post(&s, "/carta/rename", json!({"id": id, "name": bad}));
         assert_eq!(r.code, 400, "{bad:?}: {}", r.text());
     }
@@ -906,6 +932,27 @@ fn rename_keeps_the_extension_and_the_library_entry() {
         post(&s, "/carta/rename", json!({"id": 999999, "name": "x"})).code,
         400
     );
+    // a refused name changed nothing on disk or in the library
+    assert!(std::path::Path::new(&p).is_file());
+    // only the letter case changes: allowed, and the file is still there under the new case
+    let r = post(&s, "/carta/rename", json!({"id": id, "name": "NUME NOU"}));
+    assert_eq!(r.code, 200, "{}", r.text());
+    let p2 = r.json()["path"].as_str().unwrap().to_string();
+    assert!(std::path::Path::new(&p2).is_file());
+    assert!(
+        std::fs::read_dir(std::path::Path::new(&p2).parent().unwrap())
+            .unwrap()
+            .flatten()
+            .any(|e| e.file_name().to_string_lossy().starts_with("NUME NOU")),
+        "the file shows its new name"
+    );
+    // a name that is not a string is refused, not turned into something else
+    for bad in [json!(5), json!(null), json!(["a"])] {
+        assert_eq!(
+            post(&s, "/carta/rename", json!({"id": id, "name": bad})).code,
+            400
+        );
+    }
 }
 
 #[test]
@@ -943,4 +990,46 @@ fn files_left_in_from_legatorocr_join_the_library_once_they_are_settled() {
         post(&s, "/carta/inbox/scan", json!({})).json()["changed"],
         false
     );
+}
+
+#[test]
+fn a_file_stamped_in_the_future_is_not_waited_for_forever() {
+    let (s, _) = indexed();
+    let home = std::path::PathBuf::from(get(&s, "/carta/status").json()["home"].as_str().unwrap());
+    let dir = home.join("from-legatorocr");
+    std::fs::create_dir_all(&dir).unwrap();
+    let f = dir.join("din-viitor.txt");
+    std::fs::write(&f, "Un text cu data de peste o ora despre colibri.").unwrap();
+    std::fs::File::options()
+        .write(true)
+        .open(&f)
+        .unwrap()
+        .set_modified(std::time::SystemTime::now() + std::time::Duration::from_secs(3600))
+        .unwrap();
+    let r = post(&s, "/carta/inbox/scan", json!({})).json();
+    assert_eq!(
+        r["added"], 1,
+        "a clock that is an hour ahead must not block the folder: {r}"
+    );
+}
+
+#[test]
+fn the_handwriting_switch_needs_a_real_yes_or_no() {
+    let (s, _) = indexed();
+    for bad in [
+        json!({}),
+        json!({"on": "yes"}),
+        json!({"on": 1}),
+        json!({"on": null}),
+    ] {
+        assert_eq!(post(&s, "/carta/handwriting", bad).code, 400);
+    }
+    let r = post(&s, "/carta/handwriting", json!({"on": true}));
+    assert_eq!(r.code, 200, "{}", r.text());
+    assert_eq!(get(&s, "/carta/status").json()["handwriting"], true);
+    assert_eq!(
+        post(&s, "/carta/handwriting", json!({"on": false})).code,
+        200
+    );
+    assert_eq!(get(&s, "/carta/status").json()["handwriting"], false);
 }

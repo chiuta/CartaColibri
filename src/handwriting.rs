@@ -63,17 +63,22 @@ fn home() -> Option<PathBuf> {
     HOME.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
-/// Is handwriting reading on (flag, environment or the saved switch)?
+/// Is handwriting reading on for the state folder `home` (flag, environment or the saved switch)?
+pub fn enabled_in(home: &Path) -> bool {
+    FORCE.load(Ordering::Relaxed)
+        || std::env::var("CARTACOLIBRI_HANDWRITING").is_ok_and(|v| truthy(&v))
+        || std::fs::read_to_string(home.join("handwriting")).is_ok_and(|v| truthy(&v))
+}
+
+/// Is it on for the state folder in use?
 pub fn enabled() -> bool {
-    if FORCE.load(Ordering::Relaxed) {
-        return true;
+    match home() {
+        Some(h) => enabled_in(&h),
+        None => {
+            FORCE.load(Ordering::Relaxed)
+                || std::env::var("CARTACOLIBRI_HANDWRITING").is_ok_and(|v| truthy(&v))
+        }
     }
-    if std::env::var("CARTACOLIBRI_HANDWRITING").is_ok_and(|v| truthy(&v)) {
-        return true;
-    }
-    home()
-        .and_then(|h| std::fs::read_to_string(h.join("handwriting")).ok())
-        .is_some_and(|v| truthy(&v))
 }
 
 /// Remember the switch of the web page in `<home>/handwriting`.
@@ -190,7 +195,8 @@ never skip a line, the date, the address, the signature or a postscript. Keep th
 Keep the original spelling, old orthography, abbreviations and diacritics; do not translate, correct, modernise, summarise or comment. \
 Copy printed parts (letterhead, stamps, page numbers) too. Write [crossed out: word] for struck-out words and [margin: text] for notes in the margin. \
 Where a word is hard to read but you have a best guess, write it as [?word]; where you cannot read it at all, write [illegible]. \
-Never invent a name, a number or a date: doubtful ones get [?...] or [illegible]. ",
+Never invent a name, a number or a date: doubtful ones get [?...] or [illegible]. \
+If the picture has no writing at all, answer exactly [no text]. ",
     );
     p.push_str(&format!(
         "The letter is most likely written in {}; single words may be in another language. ",
@@ -283,22 +289,57 @@ pub fn pick_vision_model(models: &[String]) -> Option<String> {
         .map(|(m, _)| m.clone())
 }
 
-/// The engine to ask: the address saved in the page, else `COLI_URL`, else the default one.
-pub fn backend() -> Backend {
+/// Is this engine address on this computer or on a private network (the letters stay at home)?
+pub fn is_local_engine(url: &str) -> bool {
+    let Ok(uri) = url.parse::<ureq::http::Uri>() else {
+        return false;
+    };
+    let Some(host) = uri.host() else {
+        return false;
+    };
+    let h = host.trim_matches(['[', ']']).to_lowercase();
+    if h == "localhost" || h.ends_with(".localhost") || h.ends_with(".local") || h.ends_with(".lan")
+    {
+        return true;
+    }
+    if let Ok(ip) = h.parse::<std::net::IpAddr>() {
+        return match ip {
+            std::net::IpAddr::V4(v) => v.is_loopback() || v.is_private() || v.is_link_local(),
+            std::net::IpAddr::V6(v) => {
+                v.is_loopback()
+                    || (v.segments()[0] & 0xfe00) == 0xfc00
+                    || (v.segments()[0] & 0xffc0) == 0xfe80
+            }
+        };
+    }
+    // a name without a dot is an intranet machine name
+    !h.contains('.')
+}
+
+/// The engine to ask: the address saved in the page, else `COLI_URL`, else the default one. Pictures of
+/// letters are personal, so an engine that is not on this computer or the local network is refused
+/// unless cloud use was allowed (`COLI_ALLOW_CLOUD=1`).
+pub fn backend() -> Res<Backend> {
     let default = std::env::var("COLI_URL")
         .ok()
         .filter(|u| !u.trim().is_empty())
         .unwrap_or_else(|| carta::DEFAULT_URL.to_string());
     let home = home().map(|h| h.to_string_lossy().into_owned());
-    Backend::gateway(
-        &crate::api::effective_gateway(home.as_deref(), &default),
-        None,
-    )
+    let url = crate::api::effective_gateway(home.as_deref(), &default);
+    if !is_local_engine(&url) && !crate::providers::cloud_allowed(false) {
+        return Err(format!(
+            "the engine at {} is not on this computer or your local network, so the pictures of your letters are not sent to it; \
+set COLI_ALLOW_CLOUD=1 if that is what you want",
+            carta::redact_url(&url)
+        ));
+    }
+    Ok(Backend::gateway(&url, None))
 }
 
 // ---------------------------------------------------------------- the picture
 
-/// A picture decoded, turned upright, and no larger than `side` pixels on its longest edge.
+/// A picture decoded, turned upright, transparency laid over white paper, and no wider than `side`
+/// pixels (nor taller than four times that).
 pub fn load_image(bytes: &[u8], side: u32) -> Res<DynamicImage> {
     let reader = image::ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
@@ -315,20 +356,53 @@ pub fn load_image(bytes: &[u8], side: u32) -> Res<DynamicImage> {
         .unwrap_or(image::metadata::Orientation::NoTransforms);
     let mut img = DynamicImage::from_decoder(dec).map_err(|e| e.to_string())?;
     img.apply_orientation(orient);
-    if img.width().max(img.height()) > side {
-        img = img.resize(side, side, FilterType::Lanczos3);
+    if img.color().has_alpha() {
+        // a transparent background must read as white paper, not as black
+        let mut rgba = img.to_rgba8();
+        for p in rgba.pixels_mut() {
+            let a = u32::from(p.0[3]);
+            for c in &mut p.0[..3] {
+                *c = ((u32::from(*c) * a + 255 * (255 - a)) / 255) as u8;
+            }
+            p.0[3] = 255;
+        }
+        img = DynamicImage::ImageRgba8(rgba);
+    }
+    let scale = (f64::from(side) / f64::from(img.width()))
+        .min(f64::from(side) * 4.0 / f64::from(img.height()))
+        .min(1.0);
+    if scale < 1.0 {
+        let nw = ((f64::from(img.width()) * scale).round() as u32).max(1);
+        let nh = ((f64::from(img.height()) * scale).round() as u32).max(1);
+        img = img.resize_exact(nw, nh, FilterType::Lanczos3);
     }
     Ok(img)
 }
 
-/// Even out shadows and uneven light (divide by a blurred copy of the background), then stretch the
-/// contrast between the 1st and the 99th percentile.
+/// Even out shadows and uneven light, then set the paper to white and the ink to black.
+///
+/// The paper level of each region is the brightest value in it (ink is darker than paper), taken over
+/// blocks of 8x8 pixels, smoothed and stretched back to full size; every pixel is divided by it.
+/// Then the paper median becomes white and the darkest 0.3% black, so grey noise on the paper does
+/// not turn into texture.
 pub fn enhance(img: &DynamicImage) -> GrayImage {
     let g = img.to_luma8();
     let (w, h) = g.dimensions();
-    let small = image::imageops::resize(&g, (w / 8).max(1), (h / 8).max(1), FilterType::Triangle);
+    let (bw, bh) = (w.div_ceil(8), h.div_ceil(8));
+    let mut small = GrayImage::new(bw, bh);
+    for by in 0..bh {
+        for bx in 0..bw {
+            let mut m = 0u8;
+            for y in by * 8..(by * 8 + 8).min(h) {
+                for x in bx * 8..(bx * 8 + 8).min(w) {
+                    m = m.max(g.get_pixel(x, y).0[0]);
+                }
+            }
+            small.put_pixel(bx, by, image::Luma([m]));
+        }
+    }
     let bg = image::imageops::resize(
-        &image::imageops::blur(&small, 3.0),
+        &image::imageops::blur(&small, 2.0),
         w,
         h,
         FilterType::Triangle,
@@ -339,7 +413,7 @@ pub fn enhance(img: &DynamicImage) -> GrayImage {
         flat.put_pixel(
             x,
             y,
-            image::Luma([((u32::from(p.0[0]) * 235) / b).min(255) as u8]),
+            image::Luma([((u32::from(p.0[0]) * 255) / b).min(255) as u8]),
         );
     }
     let mut hist = [0u64; 256];
@@ -348,7 +422,7 @@ pub fn enhance(img: &DynamicImage) -> GrayImage {
     }
     let total = u64::from(w) * u64::from(h);
     let at = |frac: f64| {
-        let want = (total as f64 * frac) as u64;
+        let want = ((total as f64 * frac) as u64).max(1);
         let mut acc = 0u64;
         for (v, n) in hist.iter().enumerate() {
             acc += n;
@@ -358,14 +432,20 @@ pub fn enhance(img: &DynamicImage) -> GrayImage {
         }
         255
     };
-    let (lo, hi) = (at(0.01), at(0.99));
-    if hi > lo + 8 {
-        for p in flat.pixels_mut() {
-            let v = u32::from(p.0[0]);
-            p.0[0] = (v.saturating_sub(lo) * 255 / (hi - lo)).min(255) as u8;
-        }
+    let white = at(0.5).max(1);
+    let black = at(0.003).min(white * 55 / 100);
+    let top = (white * 93 / 100).max(black + 1);
+    for p in flat.pixels_mut() {
+        let v = u32::from(p.0[0]);
+        p.0[0] = (v.saturating_sub(black) * 255 / (top - black)).min(255) as u8;
     }
     flat
+}
+
+/// Share of the pixels that are clearly ink in an enhanced picture.
+pub fn ink_share(g: &GrayImage) -> f64 {
+    let n = g.pixels().filter(|p| p.0[0] < 150).count();
+    n as f64 / (u64::from(g.width()) * u64::from(g.height())).max(1) as f64
 }
 
 /// Row ranges `(top, height)` of the strips a picture of this size is cut into. A page that is not much
@@ -452,6 +532,14 @@ fn similar(a: &str, b: &str) -> f64 {
     2.0 * f64::from(common) / (a.len() - 1 + b.len() - 1) as f64
 }
 
+/// Two lines may be the same line only if their digits agree (a line cut at the seam has fewer), so
+/// that two dates or amounts that differ are never taken for one.
+fn digits_agree(a: &str, b: &str) -> bool {
+    let d = |s: &str| s.chars().filter(char::is_ascii_digit).collect::<String>();
+    let (x, y) = (d(a), d(b));
+    x.contains(&y) || y.contains(&x)
+}
+
 /// Join the reading of the next strip to what was read so far: the lines that both strips saw (the
 /// overlap) are kept once, the more complete copy of each.
 pub fn join_strips(prev: &str, next: &str) -> String {
@@ -472,10 +560,13 @@ pub fn join_strips(prev: &str, next: &str) -> String {
         let tail = &pt[pt.len() - k..];
         let head = &nh[..k];
         // a single short line is too weak a proof of overlap
-        if k == 1 && norm(tail[0]).len().min(norm(head[0]).len()) < 14 {
+        if k == 1 && norm(tail[0]).len().min(norm(head[0]).len()) < 10 {
             continue;
         }
-        let ok = tail.iter().zip(head).all(|(a, b)| similar(a, b) >= 0.72);
+        let ok = tail
+            .iter()
+            .zip(head)
+            .all(|(a, b)| similar(a, b) >= 0.72 && digits_agree(a, b));
         if ok {
             let mut out: Vec<&str> = pt[..pt.len() - k].to_vec();
             for (a, b) in tail.iter().zip(head) {
@@ -525,7 +616,10 @@ pub struct Transcript {
     pub cached: bool,
 }
 
-fn cache_key(bytes: &[u8], cfg: &Config) -> String {
+/// At most this many strips are read for one picture (a very long scroll is refused, not read for hours).
+const MAX_STRIPS: usize = 24;
+
+fn cache_key(bytes: &[u8], cfg: &Config, model: Option<&str>) -> String {
     use sha1::{Digest, Sha1};
     let mut h = Sha1::new();
     h.update(CACHE_VERSION.as_bytes());
@@ -533,11 +627,47 @@ fn cache_key(bytes: &[u8], cfg: &Config) -> String {
     h.update([cfg.quality as u8]);
     h.update(cfg.lang.as_bytes());
     h.update(cfg.side.to_le_bytes());
+    h.update(model.unwrap_or("").as_bytes());
     for w in &cfg.words {
         h.update(w.as_bytes());
         h.update([0]);
     }
     hex::encode(h.finalize())
+}
+
+/// Write a file so that nobody (a second process, a crash) ever sees half of it.
+fn write_atomic(path: &Path, text: &str) {
+    let tmp = path.with_extension(format!("tmp{}", std::process::id()));
+    if std::fs::write(&tmp, text).is_ok() && std::fs::rename(&tmp, path).is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
+/// An answer that says there is nothing to read.
+fn is_no_text(t: &str) -> bool {
+    let n: String = t
+        .to_lowercase()
+        .chars()
+        .filter(|c| c.is_alphanumeric())
+        .collect();
+    matches!(
+        n.as_str(),
+        "notext" | "nowriting" | "notextfound" | "nofoundtext"
+    )
+}
+
+/// Where the strips already read are kept, so that a page that timed out or failed halfway resumes.
+struct Resume<'a> {
+    dir: Option<&'a Path>,
+    key: &'a str,
+    tag: &'a str,
+}
+
+impl Resume<'_> {
+    fn file(&self, i: usize) -> Option<PathBuf> {
+        self.dir
+            .map(|d| d.join(format!("{}.{}{i}.part", self.key, self.tag)))
+    }
 }
 
 /// One reading of a picture, strip by strip, joined.
@@ -546,12 +676,40 @@ fn read_variant(
     cfg: &Config,
     parts: &[(Vec<u8>, &'static str)],
     calls: &mut usize,
+    resume: &Resume,
 ) -> Res<String> {
+    if let Some(d) = resume.dir {
+        let _ = std::fs::create_dir_all(d);
+    }
     let mut page = String::new();
+    let mut first = true;
     for (i, (bytes, mime)) in parts.iter().enumerate() {
-        *calls += 1;
-        let t = clean(&be.complete_image(SYSTEM, &prompt(cfg, i + 1, parts.len()), mime, bytes)?);
-        page = if i == 0 { t } else { join_strips(&page, &t) };
+        let kept = resume
+            .file(i)
+            .and_then(|f| std::fs::read_to_string(f).ok())
+            .filter(|t| !t.trim().is_empty());
+        let t = match kept {
+            Some(t) => t,
+            None => {
+                *calls += 1;
+                let t = clean(&be.complete_image(
+                    SYSTEM,
+                    &prompt(cfg, i + 1, parts.len()),
+                    mime,
+                    bytes,
+                )?);
+                if let Some(f) = resume.file(i) {
+                    write_atomic(&f, &t);
+                }
+                t
+            }
+        };
+        // a strip with no writing (a blank margin, a gap) adds nothing
+        if is_no_text(&t) {
+            continue;
+        }
+        page = if first { t } else { join_strips(&page, &t) };
+        first = false;
     }
     if page.trim().is_empty() {
         return Err("the model read no text in the picture".into());
@@ -565,8 +723,14 @@ fn make_parts(img: &DynamicImage, enhanced: bool) -> Res<Vec<(Vec<u8>, &'static 
     } else {
         img.clone()
     };
-    strips(base.width(), base.height())
-        .into_iter()
+    let cuts = strips(base.width(), base.height());
+    if cuts.len() > MAX_STRIPS {
+        return Err(format!(
+            "the picture is too long to read in one go ({} strips); cut it into pages",
+            cuts.len()
+        ));
+    }
+    cuts.into_iter()
         .map(|(top, h)| {
             let c = crop(&base, top, h);
             if enhanced {
@@ -576,6 +740,19 @@ fn make_parts(img: &DynamicImage, enhanced: bool) -> Res<Vec<(Vec<u8>, &'static 
             }
         })
         .collect()
+}
+
+/// Is the reconciled text believable next to the two readings it came from? A model that answers with
+/// a comment, cuts the text short or invents a lot is not trusted.
+fn plausible(final_text: &str, a: &str, b: &str) -> bool {
+    let n = |t: &str| norm(t).len();
+    let (f, la, lb) = (n(final_text), n(a), n(b));
+    let (lo, hi) = (la.min(lb), la.max(lb));
+    // a reconciliation is mostly one of the readings again: a comment or an invention is not
+    f > 0
+        && f * 10 >= lo * 6
+        && f * 10 <= hi * 14
+        && similar(final_text, a).max(similar(final_text, b)) >= 0.6
 }
 
 /// Read one handwritten picture as well as the model can.
@@ -591,7 +768,12 @@ pub fn transcribe_cfg(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript
         ));
     }
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-    let key = cache_key(&bytes, cfg);
+    let explicit = be.model.clone().or_else(|| {
+        std::env::var("COLI_VISION_MODEL")
+            .ok()
+            .filter(|m| !m.trim().is_empty())
+    });
+    let key = cache_key(&bytes, cfg, explicit.as_deref());
     if let Some(d) = &cfg.cache
         && let Ok(t) = std::fs::read_to_string(d.join(format!("{key}.txt")))
         && !t.trim().is_empty()
@@ -603,22 +785,53 @@ pub fn transcribe_cfg(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript
             cached: true,
         });
     }
+    // ask the engine for its models once, not before every strip
+    let mut be = be.clone();
+    if be.model.is_none() {
+        be.model = explicit.or_else(|| pick_vision_model(&be.models()));
+    }
+    let be = &be;
     let mut calls = 0usize;
+    let cache = cfg.cache.as_deref();
     let text = match load_image(&bytes, cfg.side) {
         Ok(img) => {
-            let first = read_variant(be, cfg, &make_parts(&img, true)?, &mut calls)?;
+            let enhanced = enhance(&img);
+            if ink_share(&enhanced) < 0.0002 {
+                return Err("no writing found in the picture (it looks blank)".into());
+            }
+            let first = read_variant(
+                be,
+                cfg,
+                &make_parts(&img, true)?,
+                &mut calls,
+                &Resume {
+                    dir: cache,
+                    key: &key,
+                    tag: "e",
+                },
+            )?;
             if cfg.quality == Quality::Fast {
                 first
             } else {
                 // a second look at the plain picture; if it fails the first reading stands
-                match read_variant(be, cfg, &make_parts(&img, false)?, &mut calls) {
+                match read_variant(
+                    be,
+                    cfg,
+                    &make_parts(&img, false)?,
+                    &mut calls,
+                    &Resume {
+                        dir: cache,
+                        key: &key,
+                        tag: "p",
+                    },
+                ) {
                     Ok(second) if norm(&second) != norm(&first) => {
                         let mut big = be.clone();
                         big.max_tokens = big.max_tokens.max(4096);
                         match big
                             .complete(RECONCILE_SYSTEM, &reconcile_prompt(cfg, &first, &second))
                         {
-                            Ok(t) if !clean(&t).is_empty() => clean(&t),
+                            Ok(t) if plausible(&clean(&t), &first, &second) => clean(&t),
                             _ => first,
                         }
                     }
@@ -637,13 +850,22 @@ pub fn transcribe_cfg(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript
             clean(&be.complete_image(SYSTEM, &prompt(cfg, 1, 1), mime, &bytes)?)
         }
     };
-    if text.trim().is_empty() {
+    if text.trim().is_empty() || is_no_text(&text) {
         return Err("the model read no text in the picture".into());
     }
     if let Some(d) = &cfg.cache
         && std::fs::create_dir_all(d).is_ok()
     {
-        let _ = std::fs::write(d.join(format!("{key}.txt")), &text);
+        write_atomic(&d.join(format!("{key}.txt")), &text);
+        // the strips are not needed once the page is done
+        if let Ok(rd) = std::fs::read_dir(d) {
+            for e in rd.flatten() {
+                let n = e.file_name().to_string_lossy().into_owned();
+                if n.starts_with(&key) && n.ends_with(".part") {
+                    let _ = std::fs::remove_file(e.path());
+                }
+            }
+        }
     }
     Ok(Transcript {
         unclear: unclear(&text),
@@ -660,7 +882,7 @@ pub fn transcribe_with(be: &Backend, path: &Path) -> Res<String> {
 
 /// The reading of one handwritten picture through the engine in use.
 pub fn transcribe_full(path: &Path) -> Res<Transcript> {
-    transcribe_cfg(&backend(), path, &Config::from_env())
+    transcribe_cfg(&backend()?, path, &Config::from_env())
 }
 
 /// The text of one handwritten picture through the engine in use.
@@ -845,5 +1067,129 @@ mod tests {
         let l = load_image(&b, 1000).unwrap();
         assert_eq!((l.width(), l.height()), (1000, 500));
         assert!(load_image(b"not a picture", 1000).is_err());
+    }
+
+    #[test]
+    fn strips_always_cover_the_page_without_gaps_or_panics() {
+        for w in [1u32, 50, 100, 600, 1000, 1500, 2000, 4000] {
+            for h in [
+                1u32, 10, 599, 600, 810, 811, 1200, 1500, 2399, 2500, 3999, 8000, 20000,
+            ] {
+                let s = strips(w, h);
+                assert!(!s.is_empty(), "{w}x{h}");
+                assert_eq!(s[0].0, 0, "{w}x{h}: {s:?}");
+                let mut reach = 0u32;
+                for &(t, sh) in &s {
+                    assert!(sh > 0 && t + sh <= h, "{w}x{h}: {s:?}");
+                    assert!(
+                        t <= reach,
+                        "gap before strip at {t} (reached {reach}) in {w}x{h}: {s:?}"
+                    );
+                    reach = reach.max(t + sh);
+                }
+                assert_eq!(reach, h, "{w}x{h}: {s:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_transparent_background_reads_as_white_paper() {
+        let mut im = image::RgbaImage::from_pixel(40, 40, image::Rgba([0, 0, 0, 0]));
+        for x in 5..35 {
+            im.put_pixel(x, 20, image::Rgba([30, 30, 30, 255]));
+        }
+        let mut b = Vec::new();
+        DynamicImage::ImageRgba8(im)
+            .write_to(&mut Cursor::new(&mut b), ImageFormat::Png)
+            .unwrap();
+        let l = load_image(&b, 2000).unwrap().to_luma8();
+        assert_eq!(l.get_pixel(1, 1).0[0], 255);
+        assert!(l.get_pixel(10, 20).0[0] < 60);
+    }
+
+    #[test]
+    fn a_blank_page_has_no_ink_and_a_written_one_has() {
+        let blank = enhance(&DynamicImage::ImageLuma8(GrayImage::from_pixel(
+            400,
+            300,
+            image::Luma([220]),
+        )));
+        assert!(ink_share(&blank) < 0.0002, "{}", ink_share(&blank));
+        assert!(ink_share(&enhance(&page(400, 300))) > 0.005);
+    }
+
+    #[test]
+    fn dense_text_keeps_its_contrast() {
+        // a block of text covering a third of the page must not wash out the ink
+        let mut g = GrayImage::from_pixel(400, 300, image::Luma([230]));
+        for y in (0..300).filter(|y| (y / 6) % 2 == 0) {
+            for x in 40..360 {
+                g.put_pixel(x, y, image::Luma([70]));
+            }
+        }
+        let e = enhance(&DynamicImage::ImageLuma8(g));
+        assert!(
+            e.get_pixel(100, 3).0[0] < 100,
+            "{}",
+            e.get_pixel(100, 3).0[0]
+        );
+        assert!(e.get_pixel(5, 3).0[0] > 240);
+    }
+
+    #[test]
+    fn dates_that_differ_are_never_merged_at_a_seam() {
+        let j = join_strips("Brașov, 3 mai 1912", "Brașov, 8 mai 1912\nAm sosit.");
+        assert_eq!(j, "Brașov, 3 mai 1912\nBrașov, 8 mai 1912\nAm sosit.");
+        // a line cut at the seam still matches its full copy
+        assert_eq!(
+            join_strips("Brașov, 3 mai 19", "Brașov, 3 mai 1912\nAm sosit."),
+            "Brașov, 3 mai 1912\nAm sosit."
+        );
+    }
+
+    #[test]
+    fn only_engines_at_home_get_the_pictures() {
+        for u in [
+            "http://127.0.0.1:8000",
+            "http://localhost:11434/v1",
+            "http://192.168.1.20:1234",
+            "http://10.0.0.5:8000",
+            "http://172.20.1.1",
+            "http://[::1]:8000",
+            "http://gpu-box:8000",
+            "http://mac.local:8000",
+        ] {
+            assert!(is_local_engine(u), "{u}");
+        }
+        for u in [
+            "https://api.openai.com/v1",
+            "https://api.mistral.ai/v1",
+            "http://8.8.8.8:8000",
+            "http://172.32.0.1",
+            "http://example.com",
+            "not a url",
+            "http://127.0.0.1.evil.com",
+        ] {
+            assert!(!is_local_engine(u), "{u}");
+        }
+    }
+
+    #[test]
+    fn answers_that_say_there_is_no_text_are_recognised() {
+        for t in ["[no text]", "No text.", "[No writing]", "no text found"] {
+            assert!(is_no_text(t), "{t}");
+        }
+        assert!(!is_no_text("Nu am text pentru tine, dragă Ana."));
+    }
+
+    #[test]
+    fn a_reconciliation_that_is_a_comment_or_a_cut_is_not_trusted() {
+        let a = "Am sosit la Brașov pe 3 mai 1912 după o călătorie lungă și grea cu trenul.";
+        let b = "Am sosit la Brașov pe 3 mai 1912 dupa o calatorie lunga si grea cu trenul.";
+        assert!(plausible(a, a, b));
+        assert!(!plausible("Iată transcrierea finală.", a, b));
+        assert!(!plausible("Am sosit la Brașov", a, b));
+        assert!(!plausible(&format!("{a} {a} {a}"), a, b));
+        assert!(!plausible("", a, b));
     }
 }

@@ -92,7 +92,8 @@ fn inbox_scan(lib: &mut Library) -> Result<Value, (u16, String)> {
     let mut sig: Sig = Vec::new();
     let mut young = false;
     let mut todo = vec![(dir.clone(), 0u8)];
-    while let Some((d, depth)) = todo.pop() {
+    let mut files = 0usize;
+    'walk: while let Some((d, depth)) = todo.pop() {
         let Ok(rd) = std::fs::read_dir(&d) else {
             continue;
         };
@@ -104,8 +105,18 @@ fn inbox_scan(lib: &mut Library) -> Result<Value, (u16, String)> {
             if m.is_dir() && depth < 3 {
                 todo.push((p, depth + 1));
             } else if m.is_file() {
-                let age = m.modified().ok().and_then(|t| now.duration_since(t).ok());
-                if age.is_none_or(|a| a.as_secs() < 2) {
+                files += 1;
+                if files > 20_000 {
+                    // a folder this large is not LegatorOCR's inbox; do not walk it every few seconds
+                    break 'walk;
+                }
+                // a file stamped in the future (another computer's clock) is not "still being written"
+                // unless it is only a moment ahead
+                let age = m.modified().ok().map(|t| match now.duration_since(t) {
+                    Ok(a) => a.as_secs() as i64,
+                    Err(f) => -(f.duration().as_secs() as i64),
+                });
+                if age.is_none_or(|a| (-300..2).contains(&a)) {
                     young = true;
                 } else {
                     let t = m
@@ -134,8 +145,11 @@ fn inbox_scan(lib: &mut Library) -> Result<Value, (u16, String)> {
     if begin(&key).is_err() {
         return Ok(json!({"changed": false, "busy": true, "added": 0, "updated": 0}));
     }
-    let st = run_job(lib, &key, Some(&[root])).map_err(|m| (400u16, m))?;
+    let st = run_job(lib, &key, Some(&[root]));
+    // remember what was seen even when the run failed, so a folder that cannot be indexed is not
+    // retried every few seconds; a change in it is looked at again
     lock(seen).insert(key, sig);
+    let st = st.map_err(|m| (400u16, m))?;
     Ok(json!({"changed": true, "added": st.added, "updated": st.updated}))
 }
 
@@ -655,7 +669,7 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             }
         }
         ("GET", "status") => {
-            json!({"ocr": crate::extract::ocr_available(), "ocr_engine": crate::extract::ocr_engine_name(), "handwriting": crate::handwriting::enabled(), "home": lib.home, "version": 2})
+            json!({"ocr": crate::extract::ocr_available(), "ocr_engine": crate::extract::ocr_engine_name(), "handwriting": crate::handwriting::enabled_in(&lib.home), "home": lib.home, "version": 2})
         }
         ("POST", "index") => {
             let j = jbody(r.body).map_err(bad)?;
@@ -1112,9 +1126,11 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
         }
         ("POST", "handwriting") => {
             let j = jbody(r.body).map_err(bad)?;
-            let on = j["on"].as_bool().unwrap_or(false);
+            let on = j["on"]
+                .as_bool()
+                .ok_or_else(|| bad("send {\"on\": true} or {\"on\": false}".into()))?;
             crate::handwriting::save(&lib.home, on).map_err(|e| (500, e))?;
-            json!({"ok": true, "on": crate::handwriting::enabled()})
+            json!({"ok": true, "on": crate::handwriting::enabled_in(&lib.home)})
         }
         ("GET", "saved") => json!({"saved": organize::saved_list(&lib)}),
         ("POST", "saved") => {

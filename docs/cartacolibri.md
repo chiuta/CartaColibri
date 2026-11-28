@@ -91,6 +91,8 @@ Printed-text OCR reads handwriting poorly, so with **Read handwriting** switched
 5. **The best model is chosen** from the engine's list (strong vision families first, embedding models never); `COLI_VISION_MODEL` overrides it.
 6. **Each reading is kept** in `handwriting-cache` in the data folder, so a page is never read twice; delete the folder to read everything again. The library shows how many words of a document are unclear (`handwriting, 3 unclear`).
 
+Safeguards: the pictures go only to an engine on this computer or your local network (an engine anywhere else is refused unless `COLI_ALLOW_CLOUD=1`); a blank page is refused without asking the model, so it cannot invent text; a strip the model reports as `[no text]` adds nothing; a comparison that reads like a comment or is much shorter or longer than the readings is ignored and the first reading stands; a page that fails halfway resumes from the strips already read; at most 24 strips are read per picture.
+
 A page takes minutes on a local model (strips x two readings); `COLI_HANDWRITING_TIMEOUT` (seconds, default 3600) is the most one picture may take. If the model cannot see pictures, the ordinary OCR (LegatorOCR / tesseract) is used when there is one.
 
 The task **Letters: events only** (`cartacolibri task letters --group NAME`, or pick it in the task list) summarises the chosen documents keeping only the events: who, what, when, where, with the date as the letter gives it. Greetings, closings, feelings, opinions and requests with no plan are left out, a doubtful `[?word]` name, number or date is not relied on, and every bullet keeps its `[S#]` citation. `--mock` gives an offline extractive version.

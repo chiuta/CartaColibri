@@ -31,6 +31,11 @@ fn engine(models: &'static [&'static str], reply: Reply) -> (String, Arc<Mutex<V
                 let v: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
                 let text = reply(&v);
                 s2.lock().unwrap().push(v);
+                if text == "__FAIL__" {
+                    let _ =
+                        rq.respond(tiny_http::Response::from_string("boom").with_status_code(500));
+                    continue;
+                }
                 serde_json::json!({"choices":[{"message":{"content": text}}]}).to_string()
             };
             let _ = rq.respond(
@@ -132,10 +137,23 @@ fn formats_nobody_can_read_are_refused_with_a_reason() {
 fn a_tall_page_is_cut_in_strips_read_twice_and_reconciled() {
     let (url, seen) = engine(
         &["nomic-embed-text", "llama3.1:8b", "qwen2.5vl:7b"],
-        Box::new(|v| match picture_kind(v).as_deref() {
-            Some("data:image/png") => "Linia citita din imaginea imbunatatita".into(),
-            Some(_) => "Linia citita din imaginea simpla".into(),
-            None => "Textul final [?Brașov] și restul.".into(),
+        Box::new(|v| {
+            let p = prompt_of(v);
+            let strip = p
+                .split("strip ")
+                .nth(1)
+                .and_then(|r| r.split(' ').next())
+                .unwrap_or("1")
+                .to_string();
+            match picture_kind(v).as_deref() {
+                Some("data:image/png") => format!("Linia {strip} citita din imaginea imbunatatita"),
+                Some(_) => format!("Linia {strip} citita din imaginea simpla"),
+                None => {
+                    // the comparison: the first reading again, with one doubtful word
+                    let r = p.split("<<READING 1>>\n").nth(1).unwrap_or("");
+                    format!("{} [?Brașov]", r.split("\n<<END>>").next().unwrap_or(""))
+                }
+            }
         }),
     );
     let d = tempfile::tempdir().unwrap();
@@ -155,7 +173,12 @@ fn a_tall_page_is_cut_in_strips_read_twice_and_reconciled() {
     );
     assert_eq!(texts.len(), 1, "one comparison");
     assert_eq!(t.calls, strips * 2);
-    assert_eq!(t.text, "Textul final [?Brașov] și restul.");
+    assert!(
+        t.text.contains("imaginea imbunatatita") && t.text.ends_with("[?Brașov]"),
+        "{}",
+        t.text
+    );
+    assert!(t.text.contains(&format!("Linia {strips} ")), "{}", t.text);
     assert_eq!(t.unclear, 1);
     // the best vision model was chosen, the embedding model never
     assert!(
@@ -253,4 +276,106 @@ fn letters_in_a_photo_are_indexed_and_summarised_as_events_only() {
         "{s}"
     );
     assert!(s.contains("[S1]") && s.contains("**Sources**"), "{s}");
+}
+
+#[test]
+fn a_blank_page_is_refused_without_asking_the_model() {
+    let (url, seen) = engine(
+        &["m"],
+        Box::new(|_| "Un text inventat despre nimic.".into()),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let p = d.path().join("alb.png");
+    let mut b = Vec::new();
+    image::DynamicImage::ImageLuma8(image::GrayImage::from_pixel(800, 600, image::Luma([215])))
+        .write_to(&mut Cursor::new(&mut b), image::ImageFormat::Png)
+        .unwrap();
+    std::fs::write(&p, b).unwrap();
+    let e =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Best))
+            .unwrap_err();
+    assert!(e.contains("no writing"), "{e}");
+    assert!(
+        seen.lock().unwrap().is_empty(),
+        "a blank page must not invite the model to invent text"
+    );
+}
+
+#[test]
+fn a_model_that_says_there_is_no_text_adds_nothing() {
+    let (url, _) = engine(&["m"], Box::new(|_| "[no text]".into()));
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let e =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Fast))
+            .unwrap_err();
+    assert!(e.contains("no text"), "{e}");
+}
+
+#[test]
+fn a_page_that_failed_halfway_resumes_without_rereading_finished_strips() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let fail = Arc::new(AtomicBool::new(true));
+    let f2 = fail.clone();
+    let (url, seen) = engine(
+        &["m"],
+        Box::new(move |v| {
+            let p = prompt_of(v);
+            if p.contains("strip 2 of") && f2.load(Ordering::Relaxed) {
+                "__FAIL__".into()
+            } else if let Some(i) = p.find("strip ") {
+                format!("Randul din {}", p[i..i + 12].replace(' ', "_"))
+            } else {
+                "Randul singur".into()
+            }
+        }),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 1200, 3000);
+    let be = Backend::gateway(&url, None);
+    let c = cfg(Some(d.path().join("cache")), Quality::Fast);
+    let n = handwriting::strips(1200, 3000).len();
+    assert!(n >= 3);
+    assert!(
+        handwriting::transcribe_cfg(&be, &p, &c).is_err(),
+        "strip 2 fails"
+    );
+    let first_run = seen.lock().unwrap().len();
+    fail.store(false, Ordering::Relaxed);
+    let t = handwriting::transcribe_cfg(&be, &p, &c).unwrap();
+    let second_run = seen.lock().unwrap().len() - first_run;
+    assert_eq!(second_run, n - 1, "strip 1 was kept from the first run");
+    assert_eq!(t.calls, n - 1);
+    assert!(
+        t.text.contains("strip_1_of") && t.text.contains(&format!("strip_{n}_of")),
+        "{}",
+        t.text
+    );
+    // the page is done: no leftovers of the strips
+    let left: Vec<_> = std::fs::read_dir(d.path().join("cache"))
+        .unwrap()
+        .flatten()
+        .filter(|e| e.file_name().to_string_lossy().ends_with(".part"))
+        .collect();
+    assert!(left.is_empty(), "{left:?}");
+}
+
+#[test]
+fn a_comment_instead_of_a_reconciliation_keeps_the_first_reading() {
+    let (url, _) = engine(
+        &["m"],
+        Box::new(|v| match picture_kind(v).as_deref() {
+            Some("data:image/png") => {
+                "Am sosit la Brașov pe 3 mai 1912 după o călătorie lungă.".into()
+            }
+            Some(_) => "Am sosit la Brasov pe 8 mai 1912 dupa o calatorie lunga.".into(),
+            None => "Iată varianta finală a transcrierii.".into(),
+        }),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Best))
+            .unwrap();
+    assert!(t.text.contains("3 mai 1912"), "{}", t.text);
 }

@@ -407,7 +407,7 @@ impl Library {
     pub fn open(home: Option<&str>, ocr: bool) -> Res<Library> {
         let home = state_dir(home)?;
         crate::handwriting::remember_home(&home);
-        let hw = crate::handwriting::enabled();
+        let hw = crate::handwriting::enabled_in(&home);
         let ocr = (ocr || hw || std::env::var("CARTACOLIBRI_OCR").as_deref() == Ok("1"))
             && (extract::ocr_available() || hw);
         let mut exts: BTreeSet<String> = DEFAULT_EXT.iter().map(|s| s.to_string()).collect();
@@ -589,17 +589,33 @@ impl Library {
             return Err("type a name".into());
         }
         if name.chars().count() > 200
+            || name.len() > 240
             || name.chars().any(|c| {
-                c.is_control() || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|')
+                c.is_control()
+                    || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|')
+                    // invisible and direction-changing characters can disguise a name (`evil\u{202E}fdp.exe`)
+                    || matches!(c, '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2060}'..='\u{2064}' | '\u{2066}'..='\u{2069}' | '\u{FEFF}')
             })
         {
-            return Err("that name has characters a file name cannot have (/ \\ : * ? \" < > |) or is too long".into());
+            return Err("that name has characters a file name cannot have (/ \\ : * ? \" < > |), is too long or has invisible characters".into());
+        }
+        // names Windows reserves for devices (CON, NUL, COM1 … also with an extension)
+        let stem = name.split('.').next().unwrap_or("").trim().to_uppercase();
+        if matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+            || ((stem.starts_with("COM") || stem.starts_with("LPT"))
+                && stem.len() == 4
+                && stem.ends_with(|c: char| ('1'..='9').contains(&c)))
+        {
+            return Err("that name is reserved by Windows; choose another".into());
         }
         let dot = if ext.is_empty() || ext.starts_with('.') {
             ext.clone()
         } else {
             format!(".{ext}")
         };
+        if !dot.is_empty() && name.to_lowercase() == dot.to_lowercase() {
+            return Err("type a name".into());
+        }
         if !dot.is_empty() && !name.to_lowercase().ends_with(&dot.to_lowercase()) {
             name.push_str(&dot);
         }
@@ -616,7 +632,29 @@ impl Library {
         if to.exists() && !same {
             return Err("a file with that name already exists in that folder".into());
         }
-        std::fs::rename(from, &to).map_err(|x| format!("cannot rename: {x}"))?;
+        // hold the new name before moving onto it, so a file that appears there in the meantime is
+        // never replaced (a rename would overwrite it silently)
+        let held = if same {
+            false
+        } else {
+            match std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&to)
+            {
+                Ok(_) => true,
+                Err(x) if x.kind() == std::io::ErrorKind::AlreadyExists => {
+                    return Err("a file with that name already exists in that folder".into());
+                }
+                Err(x) => return Err(format!("cannot rename: {x}")),
+            }
+        };
+        if let Err(x) = std::fs::rename(from, &to) {
+            if held {
+                let _ = std::fs::remove_file(&to);
+            }
+            return Err(format!("cannot rename: {x}"));
+        }
         let new_path = to.to_string_lossy().into_owned();
         if let Err(x) = self.db.execute(
             "UPDATE docs SET path=? WHERE id=?",
