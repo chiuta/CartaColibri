@@ -379,8 +379,11 @@ kbd{background:var(--s3);border:1px solid var(--line);border-bottom-width:2px;bo
 
 <script>
 'use strict';
-/* ---- i18n: EN RO FR IT ES PT DE HU (informal address) ---- */
-const L={en:'English',ro:'Română',fr:'Français',it:'Italiano',es:'Español',pt:'Português',de:'Deutsch',hu:'Magyar'};
+/* ---- i18n: 27 languages (informal address): EN RO FR IT ES PT DE HU below, 19 more from /i18n/<code>.json ---- */
+const L={en:'English',ro:'Română',fr:'Français',it:'Italiano',es:'Español',pt:'Português',de:'Deutsch',hu:'Magyar',uk:'Українська',tr:'Türkçe',crh:'Qırımtatarca',ru:'Русский',sr:'Српски',sk:'Slovenčina',bg:'Български',hr:'Hrvatski',el:'Ελληνικά',yi:'ייִדיש',cs:'Čeština',pl:'Polski',hy:'Հայերեն',rue:'Русиньскый',sq:'Shqip',mk:'Македонски',rmy:'Romani (Vlax)',eo:'Esperanto',la:'Latina'};
+/* the 8 first languages are written in D below; the other 19 are one file each, GET /i18n/<code>.json, loaded when chosen */
+const EXTRA=new Set(['uk','tr','crh','ru','sr','sk','bg','hr','el','yi','cs','pl','hy','rue','sq','mk','rmy','eo','la']),RTL=new Set(['yi']),I18N={};
+async function loadLang(l){if(!EXTRA.has(l)||I18N[l])return;try{const r=await fetch('/i18n/'+l+'.json');if(r.ok)I18N[l]=await r.json()}catch(e){}}
 const D={
 subtitle:{en:'Local AI Library',ro:'Bibliotecă AI locală',fr:'Bibliothèque IA locale',it:'Biblioteca IA locale',es:'Biblioteca IA local',pt:'Biblioteca de IA local',de:'Lokale KI-Bibliothek',hu:'Helyi MI-könyvtár'},
 chat:{en:'Chat',ro:'Chat',fr:'Chat',it:'Chat',es:'Chat',pt:'Chat',de:'Chat',hu:'Chat'},
@@ -821,13 +824,13 @@ opens_n:{en:'{n}×',ro:'{n}×',fr:'{n}×',it:'{n}×',es:'{n}×',pt:'{n}×',de:'{
 dp_panel:{en:'Document details',ro:'Detaliile documentului',fr:'Détails du document',it:'Dettagli del documento',es:'Detalles del documento',pt:'Detalhes do documento',de:'Dokumentdetails',hu:'A dokumentum adatai'},
 k_stats:{en:'Go to Stats',ro:'Mergi la Cifre',fr:'Aller aux Chiffres',it:'Vai ai Numeri',es:'Ir a Cifras',pt:'Ir para Números',de:'Zu den Zahlen',hu:'Ugrás a Számokhoz'}
 };
-let LANG=(()=>{try{const s=localStorage.getItem('carta.lang');if(s&&L[s])return s}catch(e){}const n=(navigator.language||'en').slice(0,2);return L[n]?n:'en'})();
-const T=k=>(D[k]&&(D[k][LANG]||D[k].en))||k;
+let LANG=(()=>{try{const s=localStorage.getItem('carta.lang');if(s&&L[s])return s}catch(e){}for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(x).toLowerCase(),n=c.split('-')[0];if(L[c])return c;if(L[n])return n}return 'en'})();
+const T=k=>(I18N[LANG]&&I18N[LANG]['u:'+k])||(D[k]&&(D[k][LANG]||D[k].en))||k;
 const F=(k,o)=>T(k).replace(/\{(\w+)\}/g,(m,x)=>o&&o[x]!==undefined?o[x]:m);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('carta.'+k);localStorage.setItem('carta.'+k,v)}catch(e){}return null};
-function applyLang(){document.documentElement.lang=LANG;
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=RTL.has(LANG)?'rtl':'ltr';
   $$('[data-i]').forEach(e=>{const t=T(e.dataset.i);if(e.dataset.tip!==undefined){e.dataset.tip=t;e.setAttribute('aria-label',t)}else e.textContent=t});
   $$('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
   $$('[data-al]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.al)));
@@ -1371,7 +1374,7 @@ $('#wSum').onclick=()=>wizSummary(false);
 function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v==='stats')renderStats();$$('.rb[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'));pref('view',v);try{history.replaceState(null,'','#'+v)}catch(e){}}
 $$('.rb[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('#lang').value=LANG;
-$('#lang').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('carta.lang',LANG)}catch(x){}applyLang()};
+$('#lang').onchange=async e=>{LANG=e.target.value;try{localStorage.setItem('carta.lang',LANG)}catch(x){}await loadLang(LANG);applyLang()};
 function applyTheme(){let t=pref('theme');if(!/^(auto|light|dark)$/.test(t||''))t='auto';document.documentElement.dataset.theme=t;const b=$('#themeBtn'),s=T('theme_'+t);b.dataset.tip=s;b.setAttribute('aria-label',s)}
 function cycleTheme(){const n={auto:'light',light:'dark',dark:'auto'};pref('theme',n[document.documentElement.dataset.theme]||'light');applyTheme()}
 function applyBig(){const on=pref('big')==='1';document.documentElement.dataset.big=on?'1':'0';const b=$('#bigBtn');b.setAttribute('aria-pressed',on)}
@@ -1445,7 +1448,7 @@ function usageLine(u){if(!u||!(u.completion||u.prompt))return null;const p=docum
 function showUsage(el,u){const x=usageLine(u);if(x&&el)el.append(x)}
 async function health(){let j={};try{const r=await fetch('/health',{cache:'no-store'});S.gw=r.ok;j=await r.json().catch(()=>({}))}catch(e){S.gw=false}$('#gw').dataset.ok=S.gw;$('#gwTxt').textContent=S.gw?T('gw_ok')+(j.model?' · '+j.model:'')+(j.auto?' ('+T('gw_auto')+')':''):T('gw_off')}
 setInterval(()=>{if(!document.hidden)health()},8000);
-(async()=>{applyLang();const h=(location.hash||'').slice(1);let v=/^(fetch|library|stats)$/.test(h)?h:pref('view');
+(async()=>{await loadLang(LANG);applyLang();const h=(location.hash||'').slice(1);let v=/^(fetch|library|stats)$/.test(h)?h:pref('view');
   try{const st=await api('status');S.ocr=st.ocr;S.ocrEngine=st.ocr_engine||'';$('#hwOn').checked=!!st.handwriting}catch(e){}
   try{await load()}catch(e){fail(e)}
   if(!S.lib)S.lib={documents:[],roots:[],groups:{},problems:[]};

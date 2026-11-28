@@ -1033,3 +1033,47 @@ fn the_handwriting_switch_needs_a_real_yes_or_no() {
     );
     assert_eq!(get(&s, "/carta/status").json()["handwriting"], false);
 }
+
+#[test]
+fn translation_bundles_are_served_for_the_new_languages_only() {
+    let s = start();
+    for code in ["uk", "yi", "la", "rue", "crh"] {
+        let r = get(&s, &format!("/i18n/{code}.json"));
+        assert_eq!(r.code, 200, "{code}");
+        let v = bundle_json(&r);
+        let m = v.as_object().expect("object");
+        assert!(m.len() > 300, "{code}: {}", m.len());
+        assert!(m.keys().all(|k| k.starts_with("u:")), "{code}");
+    }
+    for bad in ["en", "ro", "..", "xx", "uk.json/x", "%2e%2e"] {
+        assert_eq!(get(&s, &format!("/i18n/{bad}.json")).code, 404, "{bad}");
+    }
+}
+
+/// The bundle is large enough to be sent chunked; undo that framing if present.
+fn bundle_json(r: &Resp) -> Value {
+    if !r
+        .head
+        .to_ascii_lowercase()
+        .contains("transfer-encoding: chunked")
+    {
+        return r.json();
+    }
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < r.body.len() {
+        let eol = r.body[i..]
+            .windows(2)
+            .position(|w| w == b"\r\n")
+            .expect("chunk size line")
+            + i;
+        let n = usize::from_str_radix(std::str::from_utf8(&r.body[i..eol]).unwrap().trim(), 16)
+            .unwrap();
+        if n == 0 {
+            break;
+        }
+        out.extend_from_slice(&r.body[eol + 2..eol + 2 + n]);
+        i = eol + 2 + n + 2;
+    }
+    serde_json::from_slice(&out).expect("bundle JSON")
+}

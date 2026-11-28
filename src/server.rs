@@ -276,6 +276,18 @@ fn handle(mut r: Request, home: Option<String>, backend: String) {
                 UI.as_bytes().to_vec(),
                 &[],
             ),
+            (Method::Get, p) if p.starts_with("/i18n/") && p.ends_with(".json") => {
+                match crate::i18n::interface_json(&p["/i18n/".len()..p.len() - ".json".len()]) {
+                    Some(j) => respond(
+                        r,
+                        200,
+                        "application/json; charset=utf-8",
+                        j.into_bytes(),
+                        &[],
+                    ),
+                    None => json(r, 404, serde_json::json!({"error": "not found"}), &[]),
+                }
+            }
             (Method::Get, "/carta-logo.png") => respond(r, 200, "image/png", LOGO.to_vec(), &[]),
             (Method::Get, "/carta-mark.png") => respond(r, 200, "image/png", MARK.to_vec(), &[]),
             (Method::Get, "/health") => {

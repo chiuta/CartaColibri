@@ -15,6 +15,7 @@ pub mod grab;
 pub mod handwriting;
 pub mod hwimage;
 pub mod hwtext;
+pub mod i18n;
 pub mod import;
 pub mod insight;
 pub mod legatorocr;

@@ -1651,7 +1651,9 @@ pub fn lang_name(code: &str) -> &str {
         "pt" => "Portuguese",
         "nl" => "Dutch",
         "hu" => "Hungarian",
-        _ => code,
+        c => crate::i18n::code_of(c)
+            .and_then(crate::i18n::english_name)
+            .unwrap_or(code),
     }
 }
 
@@ -1663,7 +1665,7 @@ pub fn not_found_msg(lang: &str) -> &'static str {
         "de" => "in Ihren Dokumenten nicht gefunden",
         "es" => "no se encontró en tus documentos",
         "it" => "non trovato nei tuoi documenti",
-        _ => "not found in your documents",
+        c => crate::i18n::not_found(c).unwrap_or("not found in your documents"),
     }
 }
 
@@ -1674,7 +1676,7 @@ fn lang_code(l: &str) -> &'static str {
         "de" | "german" | "deutsch" => "de",
         "es" | "spanish" | "español" => "es",
         "it" | "italian" | "italiano" => "it",
-        _ => "en",
+        other => crate::i18n::code_of(other).unwrap_or("en"),
     }
 }
 

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Fails when the documentation no longer covers the program: every CLI command must be in the command
-reference of all 8 READMEs and of the site, and every tour screenshot must exist in all 8 languages.
+reference of all 27 READMEs and of the site, and every tour screenshot must exist in all 8 languages.
 Usage: python3 scripts/check_docs_complete.py [path/to/cartacolibri]"""
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
+LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]   # screenshots, video and PDF tutorial exist in these
+EXTRA = ["uk", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "rmy", "eo", "la"]   # README and site only; the English media are shown
 binp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "target", "release", "cartacolibri")
 h = subprocess.run([binp, "--help"], capture_output=True, text=True, check=True).stdout
 cmds = [m.group(1) for m in re.finditer(r"^  ([a-z][a-z-]*)\s", h.split("Commands:")[1].split("Options:")[0], re.M) if m.group(1) != "help"]
 bad = []
 site = open(f"{ROOT}/site-carta/index.html", encoding="utf-8").read()
-for l in LANGS:
+for l in LANGS + EXTRA:
     md = open(f"{ROOT}/docs/cartacolibri/README.{l}.md", encoding="utf-8").read()
     for c in cmds:
         if not re.search(r"`[^`\n]*\b" + re.escape(c) + r"\b", md): bad.append(f"README.{l}.md lacks command `{c}`")
@@ -25,4 +26,4 @@ for l in LANGS:
         if not os.path.exists(f"{ROOT}/{p}"): bad.append(f"missing {p}")
 if bad:
     print("\n".join(bad)); sys.exit(f"{len(bad)} documentation gap(s)")
-print(f"docs complete: {len(cmds)} commands x 8 languages, {n_tour} tour screens x 8 languages")
+print(f"docs complete: {len(cmds)} commands x 27 languages, {n_tour} tour screens x 8 languages")

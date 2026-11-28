@@ -10,10 +10,13 @@ import carta_docs_alpha2 as A2
 import carta_docs_alpha4 as A4
 import carta_docs_cli2 as C2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
-NAMES = {"en": "English", "ro": "Română", "fr": "Français", "it": "Italiano", "es": "Español", "pt": "Português", "de": "Deutsch", "hu": "Magyar"}
+import i18n
+LANGS = list(i18n.ALL)   # the original 8 are written below; the other 19 come from i18n/<lang>.json
+MEDIA = i18n.BASE   # screenshots, video and PDF tutorial exist in these; the others show the English ones
+NAMES = dict(i18n.NATIVE)
 REPO = "https://github.com/chiuta/CartaColibri"
 COAUTHOR = {"en": "co-author", "ro": "coautor", "fr": "co-auteur", "it": "coautore", "es": "coautor", "pt": "coautor", "de": "Mitautor", "hu": "társszerző"}
+COAUTHOR.update(i18n.COAUTHOR)
 
 X = {  # key -> {lang: text}
 "tagline": {
@@ -63,14 +66,14 @@ X = {  # key -> {lang: text}
  "de": "**RAG-CARTA** — drei lokale Aufgaben auf einer Gruppe: **zusammenfassen**, **extrahieren** (Tabelle oder JSON, „NOT FOUND“ statt Vermutungen), **synthetisieren** (Themen, Gemeinsamkeiten, Widersprüche). Jede Antwort zitiert [S1], [S2] … und listet ihre Quellen.",
  "hu": "**RAG-CARTA** — három helyi feladat egy csoporton: **összefoglalás**, **kinyerés** (táblázat vagy JSON, találgatás helyett „NOT FOUND”), **szintézis** (témák, közös pontok, ellentmondások). Minden válasz idézi az [S1], [S2]… jelöléseket és felsorolja a forrásokat."},
 "f4": {
- "en": "**Private by design** — no cloud, no telemetry; originals are only read. 8 languages: EN, RO, FR, IT, ES, PT, DE, HU.",
- "ro": "**Privat prin construcție** — fără cloud, fără telemetrie; originalele sunt doar citite. 8 limbi: EN, RO, FR, IT, ES, PT, DE, HU.",
- "fr": "**Privé par conception** — ni cloud ni télémétrie ; les originaux sont seulement lus. 8 langues : EN, RO, FR, IT, ES, PT, DE, HU.",
- "it": "**Privato per progetto** — niente cloud, niente telemetria; gli originali vengono solo letti. 8 lingue: EN, RO, FR, IT, ES, PT, DE, HU.",
- "es": "**Privada por diseño** — sin nube ni telemetría; los originales solo se leen. 8 idiomas: EN, RO, FR, IT, ES, PT, DE, HU.",
- "pt": "**Privada por conceção** — sem nuvem nem telemetria; os originais são apenas lidos. 8 línguas: EN, RO, FR, IT, ES, PT, DE, HU.",
+ "en": "**Private by design** — no cloud, no telemetry; originals are only read. 27 languages: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
+ "ro": "**Privat prin construcție** — fără cloud, fără telemetrie; originalele sunt doar citite. 27 limbi: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
+ "fr": "**Privé par conception** — ni cloud ni télémétrie ; les originaux sont seulement lus. 27 langues: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
+ "it": "**Privato per progetto** — niente cloud, niente telemetria; gli originali vengono solo letti. 27 lingue: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
+ "es": "**Privada por diseño** — sin nube ni telemetría; los originales solo se leen. 27 idiomas: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
+ "pt": "**Privada por conceção** — sem nuvem nem telemetria; os originais são apenas lidos. 27 línguas: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA.",
  "de": "**Privat von Grund auf** — keine Cloud, keine Telemetrie; Originale werden nur gelesen. 8 Sprachen: EN, RO, FR, IT, ES, PT, DE, HU.",
- "hu": "**Alapból privát** — nincs felhő, nincs telemetria; az eredetiket csak olvassa. 8 nyelv: EN, RO, FR, IT, ES, PT, DE, HU."},
+ "hu": "**Alapból privát** — nincs felhő, nincs telemetria; az eredetiket csak olvassa. 27 nyelv: EN, RO, FR, IT, ES, PT, DE, HU, UK, TR, CRH, RU, SR, SK, BG, HR, EL, YI, CS, PL, HY, RUE, SQ, MK, RMY, EO, LA."},
 "f5": {
  "en": "**web-grab** — a small Rust browser (clean-room) with tabs that knows your library: a badge when a page is already saved (and when it has changed), related documents while you browse, one-click save, questions to your local Colibrì about a page — or across all open tabs, with citations. A command and a bookmarklet cover other browsers. Also: 🖍 highlights stored with the page, 👁 watched pages with a diff of what changed (`cartacolibri webwatch`), an HTML snapshot of each save, an opt-in searchable history (`cartacolibri history on`), 🗂📝📊 summarize or extract across tabs, and `?question` in the address bar to ask your whole library.",
  "ro": "**web-grab** — un mic browser în Rust (clean-room), cu taburi, care îți cunoaște biblioteca: insignă când pagina e deja salvată (și când s-a schimbat), documente înrudite în timp ce navighezi, salvare dintr-un clic, întrebări către Colibrì local despre o pagină — sau peste toate taburile deschise, cu citări. O comandă și un bookmarklet acoperă alte browsere. În plus: 🖍 evidențieri salvate cu pagina, 👁 pagini urmărite cu diferența a ceea ce s-a schimbat (`cartacolibri webwatch`), instantaneu HTML la fiecare salvare, istoric căutabil opțional (`cartacolibri history on`), 🗂📝📊 rezumat sau extragere peste taburi și `?întrebare` în bara de adrese pentru a întreba toată biblioteca.",
@@ -168,6 +171,8 @@ cartacolibri-browser https://example.org           # web-grab (browser)
 ```"""
 
 
+import site_template as _ST
+i18n.extend([B, P, A2, A4, C2, _ST, sys.modules[__name__]])   # every language table gets the 19 added languages
 for _l in LANGS:
     B.TROUBLE[_l] = list(B.TROUBLE[_l]) + [A2.TROUBLE_ROW[_l]]
 X["h_new"] = dict(A2.H_NEW)
@@ -286,7 +291,7 @@ def md_readme(lang, root=False):
 
 ## {t('h_docs')}
 
-{t_docs} · [📄 {t('tut')}]({'docs/cartacolibri/' if root else ''}CartaColibri-Tutorial.{lang}.pdf)
+{t_docs} · [📄 {t('tut')}]({'docs/cartacolibri/' if root else ''}CartaColibri-Tutorial.{lang if lang in MEDIA else 'en'}.pdf)
 """
 
 

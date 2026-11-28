@@ -3,7 +3,7 @@
 --home and a generated fixture library, then drives the web UI (playwright for Python + a system Chrome) and
 asserts through the page itself.
 
-  python3 tests/e2e/run_e2e.py [--bin target/release/cartacolibri] [--langs en,ro] [--smoke fr,it,es,pt,de,hu]
+  python3 tests/e2e/run_e2e.py [--bin target/release/cartacolibri] [--langs en,ro] [--smoke fr,it,es,pt,de,hu,uk,tr,…]
                                [--shots DIR] [--headed]
 
 Full flow (en and ro): first-run wizard, search, did-you-mean, document drawer (tag / star / note, persisted across
@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ALL = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
+EXTRA = ["uk", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "rmy", "eo", "la"]   # served as /i18n/<code>.json
 
 FIXTURES = {
     "contract_en.txt": "Supply contract (English)\n\nPayment terms: the invoice is payable within 30 days of delivery. Late payment interest of 2 percent per month applies.\n"
@@ -351,6 +352,12 @@ def smoke(browser, srv, lang, rep, shots):
                 print(f"note: {lang} page init stalled once, reloading", file=sys.stderr); pg.reload(); pg.wait_for_selector("#wiz.on", timeout=15000)
             assert pg.evaluate("document.documentElement.lang") == lang and pg.input_value("#lang") == lang
             assert pg.inner_text("#wTitle").strip(), "empty wizard title"
+            if lang in EXTRA:
+                # the 19 added languages come from the program's own /i18n file: loaded, and really translated
+                assert pg.evaluate("!!I18N[LANG]"), "language file not loaded"
+                same = pg.evaluate("()=>Object.keys(D).filter(k=>D[k].en.length>12&&I18N[LANG]['u:'+k]===D[k].en).length")
+                assert same < 60, f"{same} interface texts are still English"
+                assert pg.evaluate("document.documentElement.dir") == ("rtl" if lang == "yi" else "ltr")
             pg.screenshot(path=f"{shots}/{lang}-smoke-wizard.png")
         with rep.check(lang, "smoke: no raw translation keys", pg):
             bad = raw_keys(pg); assert not bad, f"raw keys visible: {bad}"
@@ -377,7 +384,7 @@ def launch(p, headed):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bin", default=os.environ.get("CARTACOLIBRI_BIN") or os.path.join(os.environ.get("CARGO_TARGET_DIR", os.path.join(ROOT, "target")), "release", "cartacolibri"))
-    ap.add_argument("--langs", default="en,ro"); ap.add_argument("--smoke", default="fr,it,es,pt,de,hu")
+    ap.add_argument("--langs", default="en,ro"); ap.add_argument("--smoke", default="fr,it,es,pt,de,hu," + ",".join(EXTRA))
     ap.add_argument("--shots", default=None); ap.add_argument("--headed", action="store_true")
     a = ap.parse_args()
     if not os.path.exists(a.bin): sys.exit(f"binary not found: {a.bin} (cargo build --release -p cartacolibri)")

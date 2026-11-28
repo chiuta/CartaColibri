@@ -19,5 +19,20 @@ new Function(site);
 // an id used twice makes the second handler silently replace the first (a real bug once)
 const seen = {};
 for (const m of html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)) { if (seen[m[1]]) { console.error('duplicate id', m[1]); bad++; } seen[m[1]] = 1; }
+// the 19 added languages: one file each, every interface key present, no English left over by accident
+const extra = ['uk', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'rmy', 'eo', 'la'];
+const listed = js.match(/EXTRA=new Set\(\[([^\]]*)\]\)/)[1].match(/'(\w+)'/g).map(x => x.slice(1, -1));
+if (listed.join() !== extra.join()) { console.error('EXTRA languages in carta.html differ from the expected 19'); bad++; }
+for (const l of extra) {
+  const f = path.join(root, 'i18n', l + '.json');
+  if (!fs.existsSync(f)) { console.error('missing', f); bad++; continue; }
+  const t = JSON.parse(fs.readFileSync(f, 'utf8'));
+  let same = 0;
+  for (const k of Object.keys(D)) {
+    const v = t['u:' + k];
+    if (!v || !v.trim()) { console.error('missing', k, l); bad++; } else if (v === D[k].en && D[k].en.length > 12) same++;
+  }
+  if (same > Object.keys(D).length * 0.15) { console.error(l, 'has', same, 'interface texts still in English'); bad++; }
+}
 if (bad) process.exit(1);
-console.log(`carta.html ok: ${Object.keys(D).length} strings x ${langs.length} languages`);
+console.log(`carta.html ok: ${Object.keys(D).length} strings x ${langs.length + extra.length} languages`);

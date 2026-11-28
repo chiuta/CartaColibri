@@ -40,7 +40,7 @@ jobs:
         with: { node-version: 24 }   # never older than 24
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - name: UI syntax + 8-language completeness
+      - name: UI syntax + 27-language completeness
         run: node scripts/check_carta_ui.js
       - name: Generated READMEs and site are up to date
         run: |
@@ -49,7 +49,7 @@ jobs:
           git diff --exit-code -- README.md docs/cartacolibri/README.*.md site-carta/index.html
 
   e2e:
-    name: end-to-end web UI (real server + Chrome, 8 languages)
+    name: end-to-end web UI (real server + Chrome, 27 languages)
     runs-on: ubuntu-latest
     continue-on-error: false
     steps:
