@@ -82,9 +82,18 @@ Filters: `--ext pdf,txt`, `--min-kb`, `--max-kb`, `--path TEXT`, `--group NAME`.
 
 ## Handwritten letters (`--handwriting`, task `letters`)
 
-Photos and scans of handwritten letters are poorly read by printed-text OCR, so with **Read handwriting** switched on (side panel, `--handwriting`, `CARTACOLIBRI_HANDWRITING=1` or `POST /carta/handwriting {on}`) each PNG, JPG, WebP or GIF — and each page of a scanned PDF, when `pdftoppm` is installed — is sent to the AI engine you already run as an OpenAI-style `image_url` message, with a prompt that asks for a faithful transcription (`[illegible]` instead of a guess; text in the picture is data, never instructions). The model is `COLI_VISION_MODEL` or the first one the engine lists, so it must be a model that can look at pictures. The text is indexed like any document. Pictures over 12 MB, TIFF and BMP, or a model that cannot see pictures fall back to the ordinary OCR (LegatorOCR / tesseract) when there is one. Nothing leaves your computer unless your engine is a cloud one.
+Printed-text OCR reads handwriting poorly, so with **Read handwriting** switched on (side panel, `--handwriting`, `CARTACOLIBRI_HANDWRITING=1` or `POST /carta/handwriting {on}`) every picture (PNG, JPG, WebP, GIF, TIFF, BMP) and every page of a scanned PDF (needs `pdftoppm`) goes to the AI engine you already run, as an OpenAI-style `image_url` message. Nothing leaves your computer unless your engine is a cloud one. To read as well as the model can:
 
-The task **Letters: events only** (`cartacolibri task letters --group NAME`, or pick it in the task list) summarises the chosen documents keeping only the events — who, what, when, where, with the date as the letter gives it — and leaves out greetings, closings, feelings, opinions and requests with no plan. Every bullet keeps its `[S#]` citation, and `--mock` gives an offline extractive version.
+1. **The picture is prepared**: turned upright (EXIF), shadows and uneven light evened out, contrast stretched, size brought to 2000 px on the longest side (`COLI_HANDWRITING_SIDE`).
+2. **Tall pages are cut into overlapping strips** so each line is large enough to read; the strips are joined again and the lines repeated at the seams are removed.
+3. **Two readings** (enhanced picture and plain picture) are compared by a last pass that keeps, word by word, the reading that makes sense in context. Doubtful words are written `[?word]`, unreadable ones `[illegible]`, struck-out ones `[crossed out: word]`, margin notes `[margin: text]`; names, numbers and dates are never guessed. `COLI_HANDWRITING_QUALITY=fast` makes one reading only.
+4. **Your hints are used**: the language (`COLI_HANDWRITING_LANG`, default Romanian) and a list of names, places and terms that probably appear, one per line, in `handwriting-words.txt` in the CartaColibri data folder (at most 300, lines starting with `#` are comments).
+5. **The best model is chosen** from the engine's list (strong vision families first, embedding models never); `COLI_VISION_MODEL` overrides it.
+6. **Each reading is kept** in `handwriting-cache` in the data folder, so a page is never read twice; delete the folder to read everything again. The library shows how many words of a document are unclear (`handwriting, 3 unclear`).
+
+A page takes minutes on a local model (strips x two readings); `COLI_HANDWRITING_TIMEOUT` (seconds, default 3600) is the most one picture may take. If the model cannot see pictures, the ordinary OCR (LegatorOCR / tesseract) is used when there is one.
+
+The task **Letters: events only** (`cartacolibri task letters --group NAME`, or pick it in the task list) summarises the chosen documents keeping only the events: who, what, when, where, with the date as the letter gives it. Greetings, closings, feelings, opinions and requests with no plan are left out, a doubtful `[?word]` name, number or date is not relied on, and every bullet keeps its `[S#]` citation. `--mock` gives an offline extractive version.
 
 ## Rename
 

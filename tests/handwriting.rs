@@ -1,15 +1,19 @@
-//! Handwritten letters: a photo goes to a (fake) engine that can see pictures, the transcription is
-//! indexed like any text, and the `letters` task keeps only the events.
+//! Handwritten letters: a photo is prepared, cut into strips, read twice by a (fake) engine that can see
+//! pictures, the readings are reconciled, the text is indexed, and the `letters` task keeps only events.
 
 use cartacolibri::carta::{self, Backend, Options};
-use cartacolibri::handwriting;
+use cartacolibri::handwriting::{self, Config, Quality};
 use cartacolibri::library::Library;
+use serde_json::Value;
+use std::io::Cursor;
 use std::sync::{Arc, Mutex};
 
 const LETTER: &str = "Dragă Ana,\nTe îmbrățișez cu drag și sper că ești sănătoasă.\nAm sosit la Brașov pe 3 mai 1912, după o călătorie lungă.\nMâine ne întâlnim cu notarul pentru a semna actul.\nCu drag, Ion";
 
-/// An engine that lists one model and answers every chat with the letter, keeping what it was sent.
-fn fake_engine() -> (String, Arc<Mutex<Vec<String>>>) {
+type Reply = Box<dyn Fn(&Value) -> String + Send>;
+
+/// An engine that lists `models`, answers every chat with `reply(body)` and keeps every chat body.
+fn engine(models: &'static [&'static str], reply: Reply) -> (String, Arc<Mutex<Vec<Value>>>) {
     let srv = tiny_http::Server::http("127.0.0.1:0").unwrap();
     let url = format!(
         "http://127.0.0.1:{}",
@@ -22,11 +26,12 @@ fn fake_engine() -> (String, Arc<Mutex<Vec<String>>>) {
             let mut body = String::new();
             let _ = rq.as_reader().read_to_string(&mut body);
             let out = if rq.url().ends_with("/models") {
-                r#"{"data":[{"id":"vision-test"}]}"#.to_string()
+                serde_json::json!({"data": models.iter().map(|m| serde_json::json!({"id": m})).collect::<Vec<_>>()}).to_string()
             } else {
-                s2.lock().unwrap().push(body);
-                serde_json::json!({"choices":[{"message":{"content": format!("```\n{LETTER}\n```")}}]})
-                    .to_string()
+                let v: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
+                let text = reply(&v);
+                s2.lock().unwrap().push(v);
+                serde_json::json!({"choices":[{"message":{"content": text}}]}).to_string()
             };
             let _ = rq.respond(
                 tiny_http::Response::from_string(out).with_header(
@@ -40,41 +45,175 @@ fn fake_engine() -> (String, Arc<Mutex<Vec<String>>>) {
     (url, seen)
 }
 
+fn fenced_letter() -> Reply {
+    Box::new(|_| format!("```\n{LETTER}\n```"))
+}
+
+/// The data-URL prefix of the picture in a chat body (`data:image/png`), or `None` for a text-only chat.
+fn picture_kind(v: &Value) -> Option<String> {
+    v["messages"][1]["content"]
+        .as_array()?
+        .iter()
+        .find_map(|p| p["image_url"]["url"].as_str())
+        .map(|u| u.split(';').next().unwrap_or("").to_string())
+}
+
+fn prompt_of(v: &Value) -> String {
+    match &v["messages"][1]["content"] {
+        Value::Array(a) => a[0]["text"].as_str().unwrap_or("").to_string(),
+        Value::String(s) => s.clone(),
+        _ => String::new(),
+    }
+}
+
+fn page_png(dir: &std::path::Path, w: u32, h: u32) -> std::path::PathBuf {
+    let p = dir.join("scrisoare.png");
+    let mut b = Vec::new();
+    image::DynamicImage::ImageLuma8(image::GrayImage::from_fn(w, h, |x, y| {
+        image::Luma([if y % 50 == 0 && x >= 20 && x < w - 20 {
+            40
+        } else {
+            210
+        }])
+    }))
+    .write_to(&mut Cursor::new(&mut b), image::ImageFormat::Png)
+    .unwrap();
+    std::fs::write(&p, b).unwrap();
+    p
+}
+
+fn cfg(cache: Option<std::path::PathBuf>, quality: Quality) -> Config {
+    Config {
+        quality,
+        lang: "Romanian".into(),
+        words: vec![],
+        side: 2000,
+        cache,
+    }
+}
+
 #[test]
-fn a_photo_is_sent_as_a_picture_and_comes_back_as_text() {
-    let (url, seen) = fake_engine();
+fn an_undecodable_photo_is_still_sent_as_it_is() {
+    let (url, seen) = engine(&["vision-test"], fenced_letter());
     let d = tempfile::tempdir().unwrap();
     let p = d.path().join("scrisoare.jpg");
     std::fs::write(&p, [0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).unwrap();
-    let t = handwriting::transcribe_with(&Backend::gateway(&url, None), &p).unwrap();
-    assert!(t.starts_with("Dragă Ana") && !t.contains("```"), "{t}");
-    let sent = seen.lock().unwrap()[0].clone();
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Best))
+            .unwrap();
     assert!(
-        sent.contains("\"image_url\"") && sent.contains("data:image/jpeg;base64,/9j/4A"),
-        "{sent}"
+        t.text.starts_with("Dragă Ana") && !t.text.contains("```"),
+        "{}",
+        t.text
     );
+    assert_eq!(t.calls, 1, "one call: nothing to prepare or compare");
+    let sent = seen.lock().unwrap()[0].to_string();
+    assert!(sent.contains("data:image/jpeg;base64,/9j/4A"), "{sent}");
     assert!(
-        sent.contains("vision-test"),
-        "the first listed model is used: {sent}"
-    );
-    assert!(
-        sent.contains("[illegible]"),
+        sent.contains("[illegible]") && sent.contains("Never invent"),
         "the prompt asks not to guess: {sent}"
     );
 }
 
 #[test]
-fn formats_the_models_do_not_take_are_refused_with_a_reason() {
+fn formats_nobody_can_read_are_refused_with_a_reason() {
     let d = tempfile::tempdir().unwrap();
     let p = d.path().join("scan.tif");
     std::fs::write(&p, b"II*\0").unwrap();
-    let e = handwriting::transcribe_with(&Backend::mock(), &p).unwrap_err();
-    assert!(e.contains("PNG, JPG"), "{e}");
+    let e =
+        handwriting::transcribe_cfg(&Backend::mock(), &p, &cfg(None, Quality::Best)).unwrap_err();
+    assert!(
+        e.contains("cannot read this picture") && e.contains("TIFF"),
+        "{e}"
+    );
+}
+
+#[test]
+fn a_tall_page_is_cut_in_strips_read_twice_and_reconciled() {
+    let (url, seen) = engine(
+        &["nomic-embed-text", "llama3.1:8b", "qwen2.5vl:7b"],
+        Box::new(|v| match picture_kind(v).as_deref() {
+            Some("data:image/png") => "Linia citita din imaginea imbunatatita".into(),
+            Some(_) => "Linia citita din imaginea simpla".into(),
+            None => "Textul final [?Brașov] și restul.".into(),
+        }),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 1200, 3000);
+    let cache = d.path().join("cache");
+    let be = Backend::gateway(&url, None);
+    let t = handwriting::transcribe_cfg(&be, &p, &cfg(Some(cache.clone()), Quality::Best)).unwrap();
+    let all = seen.lock().unwrap().clone();
+    let pics: Vec<&Value> = all.iter().filter(|v| picture_kind(v).is_some()).collect();
+    let texts: Vec<&Value> = all.iter().filter(|v| picture_kind(v).is_none()).collect();
+    let strips = handwriting::strips(1200, 3000).len();
+    assert!(strips >= 2, "a 1200x3000 page is cut");
+    assert_eq!(
+        pics.len(),
+        strips * 2,
+        "every strip is read from the enhanced and from the plain picture"
+    );
+    assert_eq!(texts.len(), 1, "one comparison");
+    assert_eq!(t.calls, strips * 2);
+    assert_eq!(t.text, "Textul final [?Brașov] și restul.");
+    assert_eq!(t.unclear, 1);
+    // the best vision model was chosen, the embedding model never
+    assert!(
+        pics.iter().all(|v| v["model"] == "qwen2.5vl:7b"),
+        "{:?}",
+        pics[0]["model"]
+    );
+    // strips know their place; the comparison sees both readings
+    assert!(prompt_of(pics[0]).contains(&format!("strip 1 of {strips}")));
+    let cmp = prompt_of(texts[0]);
+    assert!(
+        cmp.contains("imaginea imbunatatita") && cmp.contains("imaginea simpla"),
+        "{cmp}"
+    );
+    // a second run reads nothing: the reading is kept
+    let before = seen.lock().unwrap().len();
+    let again = handwriting::transcribe_cfg(&be, &p, &cfg(Some(cache), Quality::Best)).unwrap();
+    assert!(again.cached && again.calls == 0 && again.text == t.text);
+    assert_eq!(
+        seen.lock().unwrap().len(),
+        before,
+        "the engine was not asked again"
+    );
+}
+
+#[test]
+fn fast_reads_once_and_equal_readings_need_no_comparison() {
+    let (url, seen) = engine(&["m"], Box::new(|_| "Aceeasi citire.".into()));
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let be = Backend::gateway(&url, None);
+    let t = handwriting::transcribe_cfg(&be, &p, &cfg(None, Quality::Fast)).unwrap();
+    assert_eq!((t.calls, seen.lock().unwrap().len()), (1, 1));
+    let t = handwriting::transcribe_cfg(&be, &p, &cfg(None, Quality::Best)).unwrap();
+    assert_eq!(t.calls, 2, "two readings");
+    assert_eq!(
+        seen.lock().unwrap().len(),
+        3,
+        "and no comparison: they agree"
+    );
+    assert_eq!(t.text, "Aceeasi citire.");
+}
+
+#[test]
+fn names_from_the_word_list_reach_the_model() {
+    let (url, seen) = engine(&["m"], Box::new(|_| "Text.".into()));
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let mut c = cfg(None, Quality::Fast);
+    c.words = vec!["Kovács Béla".into(), "Sfântu Gheorghe".into()];
+    handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &c).unwrap();
+    let pr = prompt_of(&seen.lock().unwrap()[0]);
+    assert!(pr.contains("Kovács Béla; Sfântu Gheorghe"), "{pr}");
 }
 
 #[test]
 fn letters_in_a_photo_are_indexed_and_summarised_as_events_only() {
-    let (url, _) = fake_engine();
+    let (url, _) = engine(&["vision-test"], fenced_letter());
     let t = tempfile::tempdir().unwrap();
     let home = t.path().join("home");
     std::fs::create_dir_all(&home).unwrap();

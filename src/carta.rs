@@ -300,7 +300,8 @@ impl Backend {
     }
 
     /// One completion whose user message carries an image (OpenAI-style `image_url` with a data URL), for
-    /// models that can look at a picture. Same gate, retries and key as [`Backend::complete`].
+    /// models that can look at a picture. Same gate, retries and key as [`Backend::complete`]. The model is
+    /// the chosen one, else `COLI_VISION_MODEL`, else the best vision model the engine lists.
     pub fn complete_image(
         &self,
         system: &str,
@@ -321,13 +322,13 @@ impl Backend {
                     .ok()
                     .filter(|m| !m.trim().is_empty())
             })
-            .or_else(|| self.models().into_iter().next());
+            .or_else(|| crate::handwriting::pick_vision_model(&self.models()));
         let mut body = json!({"messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": [
                 {"type": "text", "text": prompt},
                 {"type": "image_url", "image_url": {"url": url}}]}],
-            "max_tokens": self.max_tokens.max(2048), "temperature": 0.0, "stream": false});
+            "max_tokens": self.max_tokens.max(3000), "temperature": 0.0, "stream": false});
         if let Some(m) = &model {
             body["model"] = json!(m);
         }
@@ -346,7 +347,13 @@ impl Backend {
                 Ok(mut r) => {
                     let v: Value = r.body_mut().read_json().map_err(|e| e.to_string())?;
                     return match v["choices"][0]["message"]["content"].as_str() {
-                        Some(t) if !t.trim().is_empty() => Ok(t.trim().to_string()),
+                        Some(t) if !t.trim().is_empty() => {
+                            let mut t = t.trim().to_string();
+                            if v["choices"][0]["finish_reason"].as_str() == Some("length") {
+                                t.push_str(" [\u{2026}]");
+                            }
+                            Ok(t)
+                        }
                         _ => Err("the model returned an empty answer for the image".into()),
                     };
                 }
@@ -1449,7 +1456,7 @@ impl Spec {
                 "Merge into one coherent beginner-friendly explanation, keep [S#].",
             ),
             "letters" => (
-                "The sources are letters, perhaps transcribed from handwriting, so a word may be wrong or marked [illegible]: never guess it. \
+                "The sources are letters, perhaps transcribed from handwriting, so a word may be wrong, marked [?word] (doubtful) or [illegible]: never rely on a doubtful name, number or date and never guess an unreadable word; [crossed out: ...] text is not an event. \
 Write a summary that keeps ONLY the events: what happened, was done, was decided or is planned (arrivals, departures, meetings, journeys, purchases, payments, illnesses, births, deaths, weddings, moves, orders, promises with a date). \
 One bullet per event: '- **when** — who: what happened, where [S#]'. 'when' is the date or period exactly as the letter gives it, or 'undated'. \
 Leave out greetings, closings, blessings, feelings, opinions, news about health or weather that is not an event, requests without a plan, and repetitions. \

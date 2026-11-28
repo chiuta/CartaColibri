@@ -996,6 +996,10 @@ pub fn extract_safe(path: &Path, ext: &str, ocr: bool) -> Res<Parts> {
     let mut t = extract_timeout();
     if ocr && (ext == ".pdf" || IMG_EXT.contains(&ext)) {
         t *= 10;
+        if crate::handwriting::enabled() {
+            // a careful reading (strips, two readings, a comparison) of a page takes minutes on a local model
+            t = t.max(crate::handwriting::timeout());
+        }
     }
     extract_safe_with(path, ext, ocr, t)
 }
@@ -1175,6 +1179,20 @@ fn extract_inner(path: &Path, ext: &str, ocr: bool) -> Res<Parts> {
         }
         e if IMG_EXT.contains(&e) => {
             read_regular_meta(path)?;
+            if crate::handwriting::enabled() {
+                match crate::handwriting::transcribe_full(path) {
+                    Ok(t) => {
+                        let label = if t.unclear > 0 {
+                            format!("handwriting, {} unclear", t.unclear)
+                        } else {
+                            "handwriting".to_string()
+                        };
+                        return Ok(vec![(label, t.text)]);
+                    }
+                    Err(e) if !ocr_available() => return Err(e),
+                    Err(e) => eprintln!("handwriting: {e}; using the ordinary OCR"),
+                }
+            }
             return Ok(vec![("OCR".into(), decode(&ocr_image(path, false)?))]);
         }
         _ => {}

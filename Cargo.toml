@@ -32,6 +32,7 @@ pdf-extract = "0.12"
 percent-encoding = "2"
 clap_complete = "4.6.12"
 getrandom = "0.3"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff", "gif"] }
 
 [dev-dependencies]
 tempfile = "3"
