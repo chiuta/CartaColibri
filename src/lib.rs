@@ -13,6 +13,8 @@ pub mod extract;
 pub mod feeds;
 pub mod grab;
 pub mod handwriting;
+pub mod hwimage;
+pub mod hwtext;
 pub mod import;
 pub mod insight;
 pub mod legatorocr;

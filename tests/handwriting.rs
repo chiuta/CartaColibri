@@ -171,7 +171,11 @@ fn a_tall_page_is_cut_in_strips_read_twice_and_reconciled() {
         strips * 2,
         "every strip is read from the enhanced and from the plain picture"
     );
-    assert_eq!(texts.len(), 1, "one comparison");
+    assert_eq!(
+        texts.len(),
+        strips,
+        "one comparison for every strip, never one huge one"
+    );
     assert_eq!(t.calls, strips * 2);
     assert!(
         t.text.contains("imaginea imbunatatita") && t.text.ends_with("[?Brașov]"),
@@ -179,7 +183,7 @@ fn a_tall_page_is_cut_in_strips_read_twice_and_reconciled() {
         t.text
     );
     assert!(t.text.contains(&format!("Linia {strips} ")), "{}", t.text);
-    assert_eq!(t.unclear, 1);
+    assert_eq!(t.unclear, strips);
     // the best vision model was chosen, the embedding model never
     assert!(
         pics.iter().all(|v| v["model"] == "qwen2.5vl:7b"),
@@ -378,4 +382,212 @@ fn a_comment_instead_of_a_reconciliation_keeps_the_first_reading() {
         handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Best))
             .unwrap();
     assert!(t.text.contains("3 mai 1912"), "{}", t.text);
+}
+
+// ---------------------------------------------------------------- orientation, voting, polishing
+
+fn b64_decode(s: &str) -> Vec<u8> {
+    let val = |c: u8| match c {
+        b'A'..=b'Z' => Some(c - b'A'),
+        b'a'..=b'z' => Some(c - b'a' + 26),
+        b'0'..=b'9' => Some(c - b'0' + 52),
+        b'+' => Some(62),
+        b'/' => Some(63),
+        _ => None,
+    };
+    let (mut out, mut acc, mut bits) = (vec![], 0u32, 0);
+    for c in s.bytes().filter_map(val) {
+        acc = (acc << 6) | u32::from(c);
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+        }
+    }
+    out
+}
+
+/// Is the picture in this chat upright? The test pages carry a big black block at the top left.
+fn upright(v: &Value) -> bool {
+    let url = v["messages"][1]["content"]
+        .as_array()
+        .and_then(|a| a.iter().find_map(|p| p["image_url"]["url"].as_str()))
+        .unwrap_or("");
+    let img = image::load_from_memory(&b64_decode(url.split("base64,").nth(1).unwrap_or("")))
+        .unwrap()
+        .to_luma8();
+    let (mut sx, mut sy, mut n) = (0u64, 0u64, 0u64);
+    for (x, y, p) in img.enumerate_pixels() {
+        if p.0[0] < 100 {
+            sx += u64::from(x);
+            sy += u64::from(y);
+            n += 1;
+        }
+    }
+    n > 0 && sx / n < u64::from(img.width()) / 2 && sy / n < u64::from(img.height()) / 2
+}
+
+/// A page with a black block at the top left and lines of dashes, turned `turns` quarter turns clockwise.
+fn marked_page(dir: &std::path::Path, turns: u8) -> std::path::PathBuf {
+    let (w, h) = (900u32, 600u32);
+    let mut g = image::GrayImage::from_pixel(w, h, image::Luma([215]));
+    for y in 0..h {
+        for x in 0..w {
+            if (x < 300 && y < 150) || (y % 50 == 0 && x >= 20 && x < w - 20) {
+                g.put_pixel(x, y, image::Luma([30]));
+            }
+        }
+    }
+    let mut img = image::DynamicImage::ImageLuma8(g);
+    for _ in 0..turns {
+        img = img.rotate90();
+    }
+    let p = dir.join("intoarsa.png");
+    let mut b = Vec::new();
+    img.write_to(&mut Cursor::new(&mut b), image::ImageFormat::Png)
+        .unwrap();
+    std::fs::write(&p, b).unwrap();
+    p
+}
+
+fn upright_engine() -> (String, Arc<Mutex<Vec<Value>>>) {
+    engine(
+        &["vision-test"],
+        Box::new(|v| {
+            if upright(v) {
+                LETTER.to_string()
+            } else {
+                "xkrt wqzp [illegible] bnvc [illegible] tzzk".to_string()
+            }
+        }),
+    )
+}
+
+#[test]
+fn a_page_fed_upside_down_is_turned_and_read() {
+    let (url, seen) = upright_engine();
+    let d = tempfile::tempdir().unwrap();
+    let p = marked_page(d.path(), 2);
+    let t = handwriting::transcribe_cfg(
+        &Backend::gateway(&url, None),
+        &p,
+        &cfg(Some(d.path().join("c")), Quality::Best),
+    )
+    .unwrap();
+    assert_eq!(t.text, LETTER);
+    // the page as it came (garbage), the turned page (good: used as the first reading), the plain look
+    assert_eq!(t.calls, 3, "{:?}", seen.lock().unwrap().len());
+    assert_eq!(seen.lock().unwrap().len(), 3);
+}
+
+#[test]
+fn a_page_photographed_sideways_is_turned_back() {
+    let (url, seen) = upright_engine();
+    let d = tempfile::tempdir().unwrap();
+    // a quarter turn clockwise: the lines now run up and down
+    let p = marked_page(d.path(), 1);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Fast))
+            .unwrap();
+    assert_eq!(t.text, LETTER);
+    // as it came, then the wrong turn (clockwise again), then the right one
+    assert_eq!(seen.lock().unwrap().len(), 3);
+}
+
+#[test]
+fn a_page_that_is_right_side_up_costs_no_extra_looks() {
+    let (url, seen) = upright_engine();
+    let d = tempfile::tempdir().unwrap();
+    let p = marked_page(d.path(), 0);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Fast))
+            .unwrap();
+    assert_eq!((t.text.as_str(), t.calls), (LETTER, 1));
+    assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn a_page_nobody_can_read_in_any_position_is_not_turned() {
+    let (url, seen) = engine(&["m"], Box::new(|_| "xkrt wqzp bnvc tzzk plmn".into()));
+    let d = tempfile::tempdir().unwrap();
+    let p = marked_page(d.path(), 0);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Fast))
+            .unwrap();
+    assert_eq!(t.text, "xkrt wqzp bnvc tzzk plmn");
+    // one look as it is, three turned looks, then it stays as it was (the first look is reused)
+    assert_eq!(seen.lock().unwrap().len(), 4);
+}
+
+fn voting_engine(final_reply: &'static str) -> (String, Arc<Mutex<Vec<Value>>>) {
+    engine(
+        &["m"],
+        Box::new(move |v| {
+            if picture_kind(v).is_none() {
+                return final_reply.to_string();
+            }
+            let p = prompt_of(v);
+            if p.contains("letter by letter") {
+                "Am sosit la Brașov pe 3 mai.".into()
+            } else if p.contains("digits, dates") {
+                "Am sosit la Brașov pe 8 mai.".into()
+            } else {
+                "Am sosit la Brasov pe 3 mai.".into()
+            }
+        }),
+    )
+}
+
+#[test]
+fn max_reads_three_ways_each_asked_differently_and_the_model_votes() {
+    let (url, seen) = voting_engine("Am sosit la Brașov pe 3 mai.");
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Max))
+            .unwrap();
+    assert_eq!(t.text, "Am sosit la Brașov pe 3 mai.");
+    assert_eq!(t.calls, 3);
+    let all = seen.lock().unwrap().clone();
+    let pics: Vec<String> = all.iter().filter_map(picture_kind).collect();
+    assert_eq!(
+        pics,
+        ["data:image/png", "data:image/jpeg", "data:image/png"],
+        "enhanced, plain, high contrast"
+    );
+    let vote = all.iter().find(|v| picture_kind(v).is_none()).unwrap();
+    let pr = prompt_of(vote);
+    assert!(
+        pr.starts_with("3 readings") && pr.contains("<<READING 3>>"),
+        "{pr}"
+    );
+}
+
+#[test]
+fn when_the_vote_is_a_comment_the_reading_most_like_the_others_stands() {
+    let (url, _) = voting_engine("Iată transcrierea finală, sper că vă ajută.");
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let t =
+        handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &cfg(None, Quality::Max))
+            .unwrap();
+    // the readings with "3 mai" agree with each other more than the one with "8 mai"
+    assert!(t.text.contains("3 mai"), "{}", t.text);
+    assert!(!t.text.contains("Iată"), "{}", t.text);
+}
+
+#[test]
+fn the_reading_is_polished_chatter_names_and_diacritics() {
+    let (url, _) = engine(
+        &["m"],
+        Box::new(|_| {
+            "Here is the transcription:\n\nAm ajuns la Brasov \u{15f}i am vorbit cu Ion.\n\nNote: one word was unclear.".into()
+        }),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let p = page_png(d.path(), 900, 600);
+    let mut c = cfg(None, Quality::Fast);
+    c.words = vec!["Brașov".into()];
+    let t = handwriting::transcribe_cfg(&Backend::gateway(&url, None), &p, &c).unwrap();
+    assert_eq!(t.text, "Am ajuns la Brașov și am vorbit cu Ion.");
 }
