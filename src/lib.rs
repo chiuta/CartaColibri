@@ -12,6 +12,7 @@ pub mod doctor;
 pub mod extract;
 pub mod feeds;
 pub mod grab;
+pub mod handwriting;
 pub mod import;
 pub mod insight;
 pub mod legatorocr;

@@ -102,7 +102,7 @@ pub enum More {
         #[arg(long)]
         json: bool,
     },
-    /// run any RAG-CARTA task: compare, timeline, glossary, outline, actions, faq, flashcards, quiz, translate, explain, contradictions (or summarize/extract/synthesize)
+    /// run any RAG-CARTA task: compare, timeline, glossary, outline, actions, faq, flashcards, quiz, translate, explain, contradictions, letters (events only, for letters) (or summarize/extract/synthesize)
     Task {
         /// task name
         name: String,

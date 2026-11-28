@@ -163,6 +163,16 @@ def full_flow(browser, binp, lang, rep, fixdir, shots):
             pg.click("#renBtn")
             pg.wait_for_function("(o)=>!document.querySelector('#libRows').innerText.includes('Redenumit de test')", timeout=8000)
             pg.locator("#libRows input[type=checkbox]:checked").first.uncheck()
+        with rep.check(L, "handwriting switch and letters task", pg):
+            # the switch is saved by the server; the task list offers "letters" with a translated name
+            hw = pg.locator("#hwOn")
+            assert not hw.is_checked()
+            hw.check()
+            pg.wait_for_function("async()=>(await (await fetch('/carta/status',{headers:{'X-Colibri-UI':'1'}})).json()).handwriting===true", timeout=5000)
+            hw.uncheck()
+            pg.wait_for_function("async()=>(await (await fetch('/carta/status',{headers:{'X-Colibri-UI':'1'}})).json()).handwriting===false", timeout=5000)
+            names = pg.evaluate("()=>[...document.querySelectorAll('#taskSel option')].map(o=>[o.value,o.textContent])")
+            assert any(v == "letters" and t.strip() and t != "tn_letters" for v, t in names), names
         with rep.check(L, "library columns sort", pg):
             # name: A to Z, then Z to A, then the original order; size: biggest first on the first click; headers carry aria-sort
             names = "()=>[...document.querySelectorAll('#libRows tr td:nth-child(2)')].map(t=>t.firstChild.textContent.trim().toLowerCase())"
@@ -272,7 +282,7 @@ def full_flow(browser, binp, lang, rep, fixdir, shots):
             pg.click("#cartaBtn"); pg.wait_for_selector("#drawer.on")
             pg.wait_for_selector("#taskSel option[value=glossary]", state="attached", timeout=15000)
             pg.select_option("#taskSel", "glossary", timeout=15000); pg.check("#mock")
-            assert pg.locator('#taskSeg button[data-t=synthesize]').count() == 1 and pg.locator('#taskSel option').count() == 14, 'expected 14 tasks'
+            assert pg.locator('#taskSeg button[data-t=synthesize]').count() == 1 and pg.locator('#taskSel option').count() == 15, 'expected 15 tasks'
             pg.check('input[name=scope][value=group]'); self_dbg = lambda: pg.evaluate("()=>({opts:[...document.querySelectorAll('#scopeGroup option')].map(o=>o.textContent),groups:Object.keys(S.lib.groups),rows:document.querySelectorAll('#groupList .row').length})")
             try:
                 pg.wait_for_function("(n)=>[...document.querySelectorAll('#scopeGroup option')].some(o=>o.value===n||o.textContent===n)", arg=GROUP[lang], timeout=15000)

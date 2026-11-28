@@ -655,7 +655,7 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             }
         }
         ("GET", "status") => {
-            json!({"ocr": crate::extract::ocr_available(), "ocr_engine": crate::extract::ocr_engine_name(), "home": lib.home, "version": 2})
+            json!({"ocr": crate::extract::ocr_available(), "ocr_engine": crate::extract::ocr_engine_name(), "handwriting": crate::handwriting::enabled(), "home": lib.home, "version": 2})
         }
         ("POST", "index") => {
             let j = jbody(r.body).map_err(bad)?;
@@ -1109,6 +1109,12 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             }
             write_settings(&lib.home, &u).map_err(|e| (500, e))?;
             json!({"ok": true, "gateway_url": u})
+        }
+        ("POST", "handwriting") => {
+            let j = jbody(r.body).map_err(bad)?;
+            let on = j["on"].as_bool().unwrap_or(false);
+            crate::handwriting::save(&lib.home, on).map_err(|e| (500, e))?;
+            json!({"ok": true, "on": crate::handwriting::enabled()})
         }
         ("GET", "saved") => json!({"saved": organize::saved_list(&lib)}),
         ("POST", "saved") => {

@@ -617,7 +617,7 @@ const CSS_MAX_DEPTH: usize = 3;
 
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-fn b64_encode(d: &[u8]) -> String {
+pub(crate) fn b64_encode(d: &[u8]) -> String {
     let mut o = String::with_capacity(d.len().div_ceil(3) * 4);
     for c in d.chunks(3) {
         let n = (c[0] as u32) << 16

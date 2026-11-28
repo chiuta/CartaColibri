@@ -406,8 +406,10 @@ pub struct Library {
 impl Library {
     pub fn open(home: Option<&str>, ocr: bool) -> Res<Library> {
         let home = state_dir(home)?;
-        let ocr = (ocr || std::env::var("CARTACOLIBRI_OCR").as_deref() == Ok("1"))
-            && extract::ocr_available();
+        crate::handwriting::remember_home(&home);
+        let hw = crate::handwriting::enabled();
+        let ocr = (ocr || hw || std::env::var("CARTACOLIBRI_OCR").as_deref() == Ok("1"))
+            && (extract::ocr_available() || hw);
         let mut exts: BTreeSet<String> = DEFAULT_EXT.iter().map(|s| s.to_string()).collect();
         if ocr {
             exts.extend(IMG_EXT.iter().map(|s| s.to_string()));

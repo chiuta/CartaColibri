@@ -713,6 +713,14 @@ fn tesseract_lang(want: &str) -> String {
 
 /// tesseract on one image. `pdf` = true returns the bytes of a searchable PDF, else UTF-8 text.
 pub fn ocr_image(path: &Path, pdf: bool) -> Res<Vec<u8>> {
+    // handwriting goes to a model that can look at pictures; the ordinary OCR takes over when it cannot
+    if !pdf && crate::handwriting::enabled() {
+        match crate::handwriting::transcribe(path) {
+            Ok(t) => return Ok(t.into_bytes()),
+            Err(e) if !ocr_available() => return Err(e),
+            Err(e) => eprintln!("handwriting: {e}; using the ordinary OCR"),
+        }
+    }
     if !pdf && let Some(bin) = use_legatorocr() {
         match legatorocr_text(&bin, path) {
             Ok(t) => return Ok(t.into_bytes()),
@@ -750,7 +758,7 @@ pub fn ocr_image(path: &Path, pdf: bool) -> Res<Vec<u8>> {
 }
 
 fn ocr_pdf_page(path: &Path, n: usize) -> String {
-    if !(use_tesseract() && which("pdftoppm")) {
+    if !((use_tesseract() || crate::handwriting::enabled()) && which("pdftoppm")) {
         return String::new();
     }
     let Ok(d) = tempdir() else {
@@ -883,7 +891,7 @@ fn pdf_pages(path: &Path, ocr: bool) -> Res<Parts> {
     let pages = pdf_pages_raw(path)?;
     // LegatorOCR reads a scanned PDF as a whole (no page numbers); tesseract here works page by page and keeps
     // them, so tesseract goes first when it can, and LegatorOCR takes over when it cannot or is the chosen engine.
-    let page_by_page = use_tesseract() && which("pdftoppm");
+    let page_by_page = (use_tesseract() || crate::handwriting::enabled()) && which("pdftoppm");
     if ocr
         && !page_by_page
         && pages.iter().any(|t| t.trim().chars().count() < 20)

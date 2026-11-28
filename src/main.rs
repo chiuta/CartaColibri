@@ -36,6 +36,9 @@ struct Cli {
     /// also read images and scanned PDF pages with tesseract (CARTACOLIBRI_OCR=1)
     #[arg(long, global = true)]
     ocr: bool,
+    /// read handwriting (letters, notes) in photos and scanned pages with a local model that can see pictures (CARTACOLIBRI_HANDWRITING=1)
+    #[arg(long, global = true)]
+    handwriting: bool,
     /// language of the messages: en ro fr de es it pt hu (env CARTA_LANG)
     #[arg(long, global = true, env = "CARTA_LANG")]
     lang: Option<String>,
@@ -435,6 +438,9 @@ fn main() {
         .stack_size(32 * 1024 * 1024)
         .spawn(|| {
             let c = Cli::parse();
+            if c.handwriting {
+                cartacolibri::handwriting::force(true);
+            }
             let lang = tour::resolve(c.lang.as_deref());
             if let Err(m) = run(c, lang) {
                 tour::print_error(lang, &m);

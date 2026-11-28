@@ -283,10 +283,11 @@ fn tasks_and_mock_run_and_chat() {
         .iter()
         .map(|x| x.as_str().unwrap())
         .collect();
-    assert_eq!(names.len(), 14);
+    assert_eq!(names.len(), 15);
     for k in [
         "compare",
         "contradictions",
+        "letters",
         "flashcards",
         "translate",
         "quiz",
@@ -616,6 +617,7 @@ fn every_new_route_demands_the_ui_header() {
         ("POST", "open"),
         ("POST", "rename"),
         ("POST", "inbox/scan"),
+        ("POST", "handwriting"),
         ("POST", "tags"),
         ("POST", "star"),
         ("POST", "note"),

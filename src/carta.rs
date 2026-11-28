@@ -22,6 +22,7 @@ pub const TASKS: &[&str] = &[
     "translate",
     "explain",
     "contradictions",
+    "letters",
 ];
 /// Tasks that run the generic map-reduce path (the first three keep their dedicated code).
 const GENERIC: &[&str] = &[
@@ -36,6 +37,7 @@ const GENERIC: &[&str] = &[
     "translate",
     "explain",
     "contradictions",
+    "letters",
 ];
 /// Default cap on the total characters sent to the model for one run.
 pub const MAX_TOTAL_CHARS: usize = 400_000;
@@ -295,6 +297,66 @@ impl Backend {
             model: model.unwrap_or_default(),
         });
         Ok(t)
+    }
+
+    /// One completion whose user message carries an image (OpenAI-style `image_url` with a data URL), for
+    /// models that can look at a picture. Same gate, retries and key as [`Backend::complete`].
+    pub fn complete_image(
+        &self,
+        system: &str,
+        prompt: &str,
+        mime: &str,
+        bytes: &[u8],
+    ) -> Result<String, String> {
+        if self.mock {
+            return Err("the offline mock cannot read images".into());
+        }
+        let _turn = GATE.lock().unwrap_or_else(|e| e.into_inner());
+        let url = format!("data:{mime};base64,{}", crate::grab::b64_encode(bytes));
+        let model = self
+            .model
+            .clone()
+            .or_else(|| {
+                std::env::var("COLI_VISION_MODEL")
+                    .ok()
+                    .filter(|m| !m.trim().is_empty())
+            })
+            .or_else(|| self.models().into_iter().next());
+        let mut body = json!({"messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": url}}]}],
+            "max_tokens": self.max_tokens.max(2048), "temperature": 0.0, "stream": false});
+        if let Some(m) = &model {
+            body["model"] = json!(m);
+        }
+        let mut last = String::new();
+        for attempt in 0..=self.retries {
+            if attempt > 0 {
+                std::thread::sleep(Duration::from_millis(250 * attempt as u64));
+            }
+            let mut req = self
+                .agent(self.timeout, true)
+                .post(&endpoint(&self.url, "/chat/completions"));
+            if let Some(k) = &self.api_key {
+                req = req.header("Authorization", &format!("Bearer {k}"));
+            }
+            match req.send_json(&body) {
+                Ok(mut r) => {
+                    let v: Value = r.body_mut().read_json().map_err(|e| e.to_string())?;
+                    return match v["choices"][0]["message"]["content"].as_str() {
+                        Some(t) if !t.trim().is_empty() => Ok(t.trim().to_string()),
+                        _ => Err("the model returned an empty answer for the image".into()),
+                    };
+                }
+                Err(e) => last = e.to_string(),
+            }
+        }
+        Err(format!(
+            "no answer from {} for the image ({last}); handwriting needs a model that can look at pictures",
+            redact_url(&self.url)
+        ))
     }
 
     pub(crate) fn agent(&self, t: Duration, status_error: bool) -> ureq::Agent {
@@ -1386,6 +1448,14 @@ impl Spec {
                 "Explain the sources in plain language for a complete beginner: short sentences, define jargon, one small analogy if it helps. Keep [S#] citations.",
                 "Merge into one coherent beginner-friendly explanation, keep [S#].",
             ),
+            "letters" => (
+                "The sources are letters, perhaps transcribed from handwriting, so a word may be wrong or marked [illegible]: never guess it. \
+Write a summary that keeps ONLY the events: what happened, was done, was decided or is planned (arrivals, departures, meetings, journeys, purchases, payments, illnesses, births, deaths, weddings, moves, orders, promises with a date). \
+One bullet per event: '- **when** — who: what happened, where [S#]'. 'when' is the date or period exactly as the letter gives it, or 'undated'. \
+Leave out greetings, closings, blessings, feelings, opinions, news about health or weather that is not an event, requests without a plan, and repetitions. \
+Oldest first when the dates allow it, otherwise in the order of the letter. Add nothing that is not written.",
+                "Merge into one list of events, oldest first when dated, no duplicates, no greetings or opinions, keep [S#].",
+            ),
             _ => (
                 "Find contradictions: claims in different sources (or inside one) that conflict. For each give both claims with their [S#] and why they conflict. If none, say so.",
                 "Merge into one list of contradictions without duplicates, keep [S#].",
@@ -1649,6 +1719,7 @@ fn mock(user: &str) -> String {
         "chat" => mock_chat(head, &sents),
         "compare" => mock_compare(&srcs, &sents),
         "timeline" => mock_timeline(&sents),
+        "letters" => mock_letters(&sents),
         "glossary" => mock_glossary(&sents),
         "outline" => mock_outline(&srcs),
         "actions" => mock_actions(&sents),
@@ -1788,6 +1859,49 @@ fn mock_timeline(sents: &[(String, String)]) -> String {
         .map(|(y, l, s)| format!("- **{y}** — {} [{l}]", clip(s, 240)))
         .collect::<Vec<_>>()
         .join("\n")
+}
+
+/// Offline stand-in for the `letters` task: keeps the sentences that tell an event (a date or an
+/// event verb) and drops greetings, closings and short pleasantries.
+fn mock_letters(sents: &[(String, String)]) -> String {
+    let date = Regex::new(
+        r"(?i)\b(1[0-9]{3}|20[0-9]{2})\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b\d{1,2} (?:ian|feb|mar|apr|mai|iun|iul|aug|sep|oct|noi|nov|dec|jan|jun|jul|janv|févr|avr|juil|août|sept|déc|gen|mag|giu|lug|ago|set|ott|dic|ene|abr|dez|mär|okt|dez)[\p{L}.]*(?: [0-9]{4})?|\b(?:ieri|azi|mâine|poimâine|yesterday|tomorrow|hier|demain|ieri|ayer|mañana|ontem|amanhã|gestern|morgen|tegnap|holnap|luni|marți|miercuri|joi|vineri|sâmbătă|duminică|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
+    )
+    .unwrap();
+    let verb = Regex::new(
+        r"(?i)\b(?:arrived|arrive|left|leave|came|come|went|go|met|meet|bought|sold|married|born|died|signed|moved|visited|sent|received|paid|fell ill|returned|started|finished|opened|built|travel|am sosit|a sosit|am plecat|a plecat|am venit|a venit|ne-am întâlnit|am cumpărat|am vândut|ne-am căsătorit|s-a născut|a murit|am primit|am trimis|am plătit|m-am mutat|ne-am mutat|am semnat|mă întorc|plec|vin|sosesc|arrivé|parti|venu|né|mort|ho ricevuto|siamo arrivati|nato|morto|llegué|llegamos|nació|murió|ankam|geboren|gestorben|megérkeztem|született|meghalt)\b",
+    )
+    .unwrap();
+    let skip = Regex::new(
+        r"(?i)^(?:dear|dragă|dragul|dragi|iubit\w*|cher|chère|caro|cara|querid\w*|liebe\w*|kedves|with love|cu drag|cu dragoste|sincerely|yours|al tău|a ta|salut|bună|hello|hi |god bless|cu bine|vă îmbrățișez|te îmbrățișez|best wishes)",
+    )
+    .unwrap();
+    let mut out: Vec<String> = vec![];
+    for (l, s) in sents {
+        let t = s.trim();
+        if t.split_whitespace().count() < 3 || skip.is_match(t) {
+            continue;
+        }
+        let d = date.find(t).map(|m| m.as_str().to_string());
+        if d.is_none() && !verb.is_match(t) {
+            continue;
+        }
+        let line = format!(
+            "- **{}** — {} [{l}]",
+            d.unwrap_or_else(|| "undated".into()),
+            clip(t, 240)
+        );
+        if !out.contains(&line) {
+            out.push(line);
+        }
+        if out.len() >= 60 {
+            break;
+        }
+    }
+    if out.is_empty() {
+        return format!("No events found in the letters. [{}]", sents[0].0);
+    }
+    out.join("\n")
 }
 
 fn mock_glossary(sents: &[(String, String)]) -> String {
