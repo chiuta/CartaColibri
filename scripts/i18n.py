@@ -147,6 +147,14 @@ def registry():
     return {v: k for k, v in json.load(open(p, encoding="utf-8")).items() if k.startswith("d")}
 
 
+def localize_links(text, lang):
+    """Point links to CHAT-HISTORY.md / CONTEXT-PACKS.md at the translated file when there is one."""
+    for name in ("CHAT-HISTORY", "CONTEXT-PACKS"):
+        if os.path.exists(os.path.join(ROOT, "docs", f"{name}.{lang}.md")):
+            text = text.replace(f"{name}.md", f"{name}.{lang}.md")
+    return text
+
+
 def extend(mods, langs=NEW):
     """Add the added languages to every language table of the given modules, in place. A text that has
     no translation yet stays in English (so that nothing is ever missing)."""
@@ -158,7 +166,7 @@ def extend(mods, langs=NEW):
             if l in d:
                 continue
             t = mem[l]
-            d[l] = mirror(d["en"], lambda s, t=t: t.get(ids.get(s, ""), s))
+            d[l] = mirror(d["en"], lambda s, t=t, l=l: localize_links(t.get(ids.get(s, ""), s), l))
 
     for m in mods:
         for name in dir(m):
