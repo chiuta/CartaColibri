@@ -261,4 +261,4 @@ cartacolibri-browser https://example.org           # web-grab (browser)
 
 ## Περισσότερα
 
-[Πλήρης τεκμηρίωση](../cartacolibri.md) · [Μηχανή Colibrì](https://github.com/JustVugg/colibri) · [Συνεισφορά](../../CONTRIBUTING.md) · [📄 Εικονογραφημένο εκπαιδευτικό PDF](CartaColibri-Tutorial.en.pdf)
+[Πλήρης τεκμηρίωση](../cartacolibri.md) · [Μηχανή Colibrì](https://github.com/JustVugg/colibri) · [Συνεισφορά](../../CONTRIBUTING.md) · [📄 Εικονογραφημένο εκπαιδευτικό PDF](CartaColibri-Tutorial.el.pdf)

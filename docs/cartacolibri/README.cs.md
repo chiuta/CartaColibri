@@ -261,4 +261,4 @@ CartaColibri je vydána pod **licencí MIT**. Je to implementace v Rustu typu cl
 
 ## Více
 
-[Úplná dokumentace](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Přispívání](../../CONTRIBUTING.md) · [📄 Ilustrovaný návod v PDF](CartaColibri-Tutorial.en.pdf)
+[Úplná dokumentace](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Přispívání](../../CONTRIBUTING.md) · [📄 Ilustrovaný návod v PDF](CartaColibri-Tutorial.cs.pdf)

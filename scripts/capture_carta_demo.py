@@ -7,6 +7,7 @@ import argparse, os, shutil, socket, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
+NEW = ["uk", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "rmy", "eo", "la"]   # the 19 added languages
 GROUP = {"en": "Contracts", "ro": "Contracte", "fr": "Contrats", "it": "Contratti", "es": "Contratos", "pt": "Contratos", "de": "Verträge", "hu": "Szerződések"}
 ASK = {"en": "Compare the payment terms", "ro": "Compară termenele de plată", "fr": "Compare les délais de paiement", "it": "Confronta i termini di pagamento",
        "es": "Compara los plazos de pago", "pt": "Compara os prazos de pagamento", "de": "Vergleiche die Zahlungsfristen", "hu": "Hasonlítsd össze a fizetési határidőket"}
@@ -29,6 +30,13 @@ SAMPLE = {
     "notes/project-notes.md": "# Project notes\n\nKick-off on Monday. Review the contracts: the payment terms differ between the supply contract and the service agreement. Ask legal about the penalty.\n",
     "articles/hummingbirds.md": "# Hummingbirds\n\nHummingbirds hover in front of flowers and drink nectar. Their wings beat dozens of times per second.\n",
 }
+
+
+# the demo texts typed into the page stay English for the added languages (the interface around them is translated);
+# each language gets its own group name so the groups of all languages can live in one library
+for _d in (GROUP, ASK, TAG, NOTE, CHAT, FACT):
+    for _l in NEW:
+        _d[_l] = f"{_d['en']} ({_l})" if _d is GROUP else _d["en"]
 
 
 def fake_engine(tmp):
@@ -61,8 +69,8 @@ def free_port():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lib", default=None); ap.add_argument("--port", type=int, default=0)
-    ap.add_argument("--bin", default=os.path.join(ROOT, "target", "release", "cartacolibri")); ap.add_argument("--only", default=",".join(LANGS)); a = ap.parse_args()
-    langs = [l for l in a.only.split(",") if l in LANGS]
+    ap.add_argument("--bin", default=os.path.join(ROOT, "target", "release", "cartacolibri")); ap.add_argument("--only", default=",".join(LANGS)); ap.add_argument("--new", action="store_true", help="the 19 added languages"); a = ap.parse_args()
+    langs = NEW if a.new else [l for l in a.only.split(",") if l in LANGS + NEW]
     out = os.path.join(ROOT, "docs", "cartacolibri", "img"); os.makedirs(out, exist_ok=True)
     home = tempfile.mkdtemp(prefix="cc-cap-home-"); lib = a.lib
     if not lib:

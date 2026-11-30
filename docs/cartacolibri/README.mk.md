@@ -261,4 +261,4 @@ CartaColibri е објавен под **MIT лиценцата**. Тоа е clea
 
 ## Повеќе
 
-[Целосна документација](../cartacolibri.md) · [Погонот Colibrì](https://github.com/JustVugg/colibri) · [Придонесување](../../CONTRIBUTING.md) · [📄 Илустриран PDF туторијал](CartaColibri-Tutorial.en.pdf)
+[Целосна документација](../cartacolibri.md) · [Погонот Colibrì](https://github.com/JustVugg/colibri) · [Придонесување](../../CONTRIBUTING.md) · [📄 Илустриран PDF туторијал](CartaColibri-Tutorial.mk.pdf)

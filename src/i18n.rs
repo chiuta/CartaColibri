@@ -91,6 +91,26 @@ pub fn english_name(code: &str) -> Option<&'static str> {
         .map(|(_, e, _)| *e)
 }
 
+/// A friendly command-line text (`x:cli_<key>`) in an added language.
+pub fn cli(code: &str, key: &str) -> Option<&'static str> {
+    static C: OnceLock<HashMap<(&'static str, String), &'static str>> = OnceLock::new();
+    C.get_or_init(|| {
+        let mut out = HashMap::new();
+        for (c, m) in parsed() {
+            for (k, v) in m {
+                if let Some(k) = k.strip_prefix("x:cli_")
+                    && !v.trim().is_empty()
+                {
+                    out.insert((*c, k.to_string()), &*Box::leak(v.clone().into_boxed_str()));
+                }
+            }
+        }
+        out
+    })
+    .get(&(code, key.to_string()))
+    .copied()
+}
+
 /// "not found in your documents" in an added language.
 pub fn not_found(code: &str) -> Option<&'static str> {
     static N: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();

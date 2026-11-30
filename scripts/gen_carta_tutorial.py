@@ -3,7 +3,7 @@
 .vtt files for the site, from the screenshots made by scripts/capture_carta_demo.py.
 Output: docs/cartacolibri/CartaColibri-Tutorial.<lang>.pdf · site-carta/media/cartacolibri-demo.mp4 + demo.<lang>.vtt
 Usage: python3 scripts/gen_carta_tutorial.py"""
-import os, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_carta_docs import X, LANGS, NAMES, ROOT
 import carta_docs_alpha2 as A2
@@ -79,6 +79,8 @@ END = {  # closing card: command line + portable
           "de": "Dieselben Funktionen gibt es als cartacolibri-Befehle (siehe unten). Das portable Zip speichert Index, Gruppen und Ergebnisse im eigenen Ordner Data: entpacken, Starter ausführen, fertig.",
           "hu": "Ugyanezek a funkciók cartacolibri parancsokként is elérhetők (lásd alább). A hordozható zip az indexet, a csoportokat és az eredményeket a saját Data mappájában tartja: kicsomagolod, elindítod, kész."}}
 END["title"] = {_l: _t.replace("5 ·", "12 ·", 1) for _l, _t in END["title"].items()}
+import i18n as _i18n
+_i18n.extend([sys.modules[__name__]])   # the 19 added languages (translation memory)
 CMD = ["cartacolibri add ~/Documents", 'cartacolibri search "payment OR pay*" --ext txt,md', "cartacolibri group set Contracts ~/Documents/contracts",
        'cartacolibri synthesize "payment terms" --group Contracts --save', "cartacolibri watch --interval 30      # keep the index current",
        "cartacolibri grab https://example.org/article      # web-grab", "cartacolibri bookmarklet               # one-click save from any browser",
@@ -86,6 +88,28 @@ CMD = ["cartacolibri add ~/Documents", 'cartacolibri search "payment OR pay*" --
        "cartacolibri factcheck draft.txt", 'cartacolibri dossier "Gamma Foods"', "cartacolibri digest NAME --every 60 --out news.md", "cartacolibri mcp      # for other AI apps"]
 TITLE_CARD = {"en": "Tutorial", "ro": "Tutorial", "fr": "Tutoriel", "it": "Tutorial", "es": "Tutorial", "pt": "Tutorial", "de": "Anleitung", "hu": "Útmutató"}
 PDFSEARCH = None
+i18n_rtl = _i18n.RTL
+_i18n.extend([sys.modules[__name__]])
+
+
+_HEB = {"אַ": "\ufb2e", "אָ": "\ufb2f", "בֿ": "\ufb4c", "כּ": "\ufb3b", "פּ": "\ufb44", "פֿ": "\ufb4e", "תּ": "\ufb4a", "שׁ": "\ufb2a", "שׂ": "\ufb2b", "ײַ": "\ufb1f", "וּ": "\ufb35", "יִ": "\ufb1d", "בּ": "\ufb31", "כֿ": "\ufb4d"}
+
+
+def rtl(line):
+    """Visual order of one line of Hebrew-script text (the PDF library does no bidi): presentation forms for letters with points,
+    words in reverse order, the letters of Hebrew words reversed, Latin and digit runs kept as they are."""
+    for k, v in _HEB.items(): line = line.replace(k, v)
+    out = []
+    for w in line.split(" "):
+        out.append(w[::-1] if re.search(r"[\u0590-\u05ff\ufb1d-\ufb4f]", w) else w)
+    return " ".join(reversed(out))
+
+
+def put(c, x_left, x_right, y, text, lang, centre=False):
+    """Draw one line: left aligned, or right aligned in visual order for a right-to-left language."""
+    if lang in i18n_rtl: c.drawRightString(x_right, y, rtl(text))
+    elif centre: c.drawCentredString((x_left + x_right) / 2, y, text)
+    else: c.drawString(x_left, y, text)
 
 
 def wrap(c, text, font, size, width):
@@ -97,6 +121,13 @@ def wrap(c, text, font, size, width):
     return lines + ([cur] if cur else [])
 
 
+def _jpeg(path):
+    """The screenshot as a JPEG in memory: the PDFs stay a few hundred kB per page instead of several MB."""
+    import io
+    b = io.BytesIO(); Image.open(path).convert("RGB").save(b, "JPEG", quality=86, optimize=True); b.seek(0)
+    return ImageReader(b)
+
+
 def pdf(lang):
     dj = "/usr/share/fonts/truetype/dejavu/"
     pdfmetrics.registerFont(TTFont("DJ", dj + "DejaVuSans.ttf")); pdfmetrics.registerFont(TTFont("DJB", dj + "DejaVuSans-Bold.ttf")); pdfmetrics.registerFont(TTFont("DJM", dj + "DejaVuSansMono.ttf"))
@@ -105,24 +136,24 @@ def pdf(lang):
     c.setTitle(f"CartaColibri — {TITLE_CARD[lang]} ({NAMES[lang]})"); c.setAuthor("Alexandru-Ionuț Chiuță, Alexandru Dumbrava · CartaColibri")
     logo = ImageReader(f"{ROOT}/assets/cartacolibri-logo.png")
     c.drawImage(logo, W / 2 - 55 * mm, H - 120 * mm, 110 * mm, 110 * mm * 1.0, preserveAspectRatio=True, mask="auto")
-    c.setFont("DJB", 26); c.drawCentredString(W / 2, H - 135 * mm, f"CartaColibri — {TITLE_CARD[lang]}")
+    c.setFont("DJB", 26); c.drawCentredString(W / 2, H - 135 * mm, f"CartaColibri — {TITLE_CARD[lang]}" if lang not in i18n_rtl else rtl(TITLE_CARD[lang]) + " — CartaColibri")
     c.setFont("DJ", 12); y = H - 150 * mm
-    for ln in wrap(c, X["tagline"][lang], "DJ", 12, W - 2 * M): c.drawCentredString(W / 2, y, ln); y -= 6 * mm
+    for ln in wrap(c, X["tagline"][lang], "DJ", 12, W - 2 * M): c.drawCentredString(W / 2, y, rtl(ln) if lang in i18n_rtl else ln); y -= 6 * mm
     y -= 6 * mm; c.setFont("DJ", 10.5)
-    for ln in wrap(c, X["intro"][lang].replace("**", ""), "DJ", 10.5, W - 2 * M): c.drawString(M, y, ln); y -= 5.4 * mm
+    for ln in wrap(c, X["intro"][lang].replace("**", ""), "DJ", 10.5, W - 2 * M): put(c, M, W - M, y, ln, lang); y -= 5.4 * mm
     c.showPage()
     for st in S:
-        c.setFont("DJB", 18); c.drawString(M, H - 25 * mm, st["title"][lang])
+        c.setFont("DJB", 18); put(c, M, W - M, H - 25 * mm, st["title"][lang], lang)
         img = f"{ROOT}/docs/cartacolibri/img/{lang}-{st['img']}.png"; iw, ih = Image.open(img).size
         w = W - 2 * M; h = w * ih / iw
-        c.drawImage(ImageReader(img), M, H - 32 * mm - h, w, h)
+        c.drawImage(_jpeg(img), M, H - 32 * mm - h, w, h)
         c.setStrokeColorRGB(.3, .3, .3); c.rect(M, H - 32 * mm - h, w, h)
         y = H - 32 * mm - h - 9 * mm; c.setFont("DJ", 10.5)
-        for ln in wrap(c, st["text"][lang].replace("`", ""), "DJ", 10.5, W - 2 * M): c.drawString(M, y, ln); y -= 5.4 * mm
+        for ln in wrap(c, st["text"][lang].replace("`", ""), "DJ", 10.5, W - 2 * M): put(c, M, W - M, y, ln, lang); y -= 5.4 * mm
         c.setFont("DJ", 8); c.setFillGray(.5); c.drawRightString(W - M, 12 * mm, "CartaColibri · Chiuță & Dumbrava · github.com/chiuta/CartaColibri"); c.setFillGray(0)
         c.showPage()
-    c.setFont("DJB", 18); c.drawString(M, H - 25 * mm, END["title"][lang]); y = H - 38 * mm; c.setFont("DJ", 10.5)
-    for ln in wrap(c, END["text"][lang], "DJ", 10.5, W - 2 * M): c.drawString(M, y, ln); y -= 5.4 * mm
+    c.setFont("DJB", 18); put(c, M, W - M, H - 25 * mm, END["title"][lang], lang); y = H - 38 * mm; c.setFont("DJ", 10.5)
+    for ln in wrap(c, END["text"][lang], "DJ", 10.5, W - 2 * M): put(c, M, W - M, y, ln, lang); y -= 5.4 * mm
     y -= 6 * mm; c.setFont("DJM", 9.5)
     for cmd in CMD: c.drawString(M, y, cmd); y -= 6 * mm
     c.showPage(); c.save(); return out
@@ -148,9 +179,10 @@ def video():
     p = f"{tmp}/s{len(slides)}.png"; end = Image.new("RGB", (1280, 720), (15, 17, 21)); d = ImageDraw.Draw(end); f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 30)
     for k, cmd in enumerate(CMD): d.text((70, 120 + k * 80), cmd[:62], font=f2, fill=(95, 215, 230))
     end.save(p); slides.append(p)
-    caps = {l: [X["tagline"][l]] + [s["cap"][l] for s in S] + [END["cap"][l]] for l in LANGS}
+    ALL = list(dict.fromkeys(LANGS + _i18n.NEW))   # subtitle tracks in all 27 languages
+    caps = {l: [X["tagline"][l]] + [s["cap"][l] for s in S] + [END["cap"][l]] for l in ALL}
     srts = []
-    for l in LANGS:
+    for l in ALL:
         with open(f"{media}/demo.{l}.vtt", "w", encoding="utf-8") as v, open(f"{tmp}/{l}.srt", "w", encoding="utf-8") as r:
             v.write("WEBVTT\n\n")
             for i, cap in enumerate(caps[l]):
@@ -161,17 +193,17 @@ def video():
     with open(lst, "w") as f:
         for s in slides: f.write(f"file '{s}'\nduration {D}\n")
         f.write(f"file '{slides[-1]}'\n")
-    code = dict(en="eng", ro="ron", fr="fra", it="ita", es="spa", pt="por", de="deu", hu="hun")
+    code = dict(en="eng", ro="ron", fr="fra", it="ita", es="spa", pt="por", de="deu", hu="hun", uk="ukr", tr="tur", crh="crh", ru="rus", sr="srp", sk="slk", bg="bul", hr="hrv", el="ell", yi="yid", cs="ces", pl="pol", hy="hye", rue="rue", sq="sqi", mk="mkd", rmy="rmy", eo="epo", la="lat")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst]
     for s in srts: cmd += ["-i", s]
     cmd += ["-map", "0:v"] + sum([["-map", f"{i+1}:0"] for i in range(len(srts))], [])
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", "-r", "15", "-c:s", "mov_text"]
-    for i, l in enumerate(LANGS): cmd += [f"-metadata:s:s:{i}", f"language={code[l]}", f"-metadata:s:s:{i}", f"title={NAMES[l]}"]
+    for i, l in enumerate(ALL): cmd += [f"-metadata:s:s:{i}", f"language={code[l]}", f"-metadata:s:s:{i}", f"title={NAMES[l]}"]
     cmd += ["-movflags", "+faststart", f"{media}/cartacolibri-demo.mp4"]
     subprocess.run(cmd, check=True)
     return f"{media}/cartacolibri-demo.mp4"
 
 
 if __name__ == "__main__":
-    for l in LANGS: print(pdf(l))
+    for l in dict.fromkeys(LANGS + _i18n.NEW): print(pdf(l))
     print(video())

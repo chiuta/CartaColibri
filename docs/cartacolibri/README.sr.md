@@ -261,4 +261,4 @@ CartaColibri је објављен под **MIT лиценцом**. То је cl
 
 ## Још
 
-[Потпуна документација](../cartacolibri.md) · [Мотор Colibrì](https://github.com/JustVugg/colibri) · [Допринос](../../CONTRIBUTING.md) · [📄 Илустровани PDF туторијал](CartaColibri-Tutorial.en.pdf)
+[Потпуна документација](../cartacolibri.md) · [Мотор Colibrì](https://github.com/JustVugg/colibri) · [Допринос](../../CONTRIBUTING.md) · [📄 Илустровани PDF туторијал](CartaColibri-Tutorial.sr.pdf)

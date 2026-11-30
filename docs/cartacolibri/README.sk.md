@@ -261,4 +261,4 @@ CartaColibri je vydaný pod **licenciou MIT**. Je to implementácia v Ruste post
 
 ## Viac
 
-[Úplná dokumentácia](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Prispievanie](../../CONTRIBUTING.md) · [📄 Ilustrovaný PDF návod](CartaColibri-Tutorial.en.pdf)
+[Úplná dokumentácia](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Prispievanie](../../CONTRIBUTING.md) · [📄 Ilustrovaný PDF návod](CartaColibri-Tutorial.sk.pdf)

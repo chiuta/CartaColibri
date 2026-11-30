@@ -1,9 +1,12 @@
-//! Friendly CLI text: 8 languages (informal "tu"/"du"/"te"), colour helpers.
-//! Language order: en ro fr de es it pt hu.
+//! Friendly CLI text: 27 languages (informal "tu"/"du"/"te"), colour helpers.
+//! Language order: en ro fr de es it pt hu, then the 19 added ones (texts in `i18n/<code>.json`, see `crate::i18n`).
 
 use std::io::IsTerminal;
 
-pub const LANGS: [&str; 8] = ["en", "ro", "fr", "de", "es", "it", "pt", "hu"];
+pub const LANGS: [&str; 27] = [
+    "en", "ro", "fr", "de", "es", "it", "pt", "hu", "uk", "tr", "crh", "ru", "sr", "sk", "bg",
+    "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "rmy", "eo", "la",
+];
 
 /// Pick a language index from a user value such as `ro`, `ro_RO.UTF-8`, `FR`.
 pub fn lang_index(v: Option<&str>) -> usize {
@@ -332,7 +335,15 @@ fn table(key: &str) -> [&'static str; 8] {
 /// Translate `key` into language index `lang`, replacing `{0}`, `{1}`... with `args`.
 pub fn t(lang: usize, key: &str, args: &[&str]) -> String {
     // one pass over the template: an argument that itself contains "{1}" is not substituted again
-    let tpl = table(key)[lang.min(7)];
+    let tpl = if lang < 8 {
+        table(key)[lang]
+    } else {
+        // an added language: its own text, or English where it has none
+        LANGS
+            .get(lang)
+            .and_then(|c| crate::i18n::cli(c, key))
+            .unwrap_or(table(key)[0])
+    };
     let mut out = String::with_capacity(tpl.len());
     let mut rest = tpl;
     while let Some(i) = rest.find('{') {
@@ -455,4 +466,24 @@ pub fn print_error(lang: usize, raw: &str) {
     eprintln!("{} {m}", p.red(&format!("{}:", t(lang, "error", &[]))));
     let hint = hint.unwrap_or_else(|| "cartacolibri doctor".to_string());
     eprintln!("{} {hint}", p.bold(&t(lang, "try", &[])));
+}
+
+#[cfg(test)]
+mod added_language_tests {
+    use super::*;
+
+    #[test]
+    fn added_languages_have_every_command_line_text() {
+        for (i, code) in LANGS.iter().enumerate().skip(8) {
+            assert_eq!(lang_index(Some(code)), i);
+            for key in ["hello1", "status", "indexed", "doctor_bad", "no_results"] {
+                let args = ["1", "2", "3", "4"];
+                let s = t(i, key, &args);
+                assert!(!s.is_empty() && !s.contains("{0}"), "{code} {key}: {s}");
+                assert_ne!(s, t(0, key, &args), "{code} {key} is still English");
+            }
+        }
+        assert_eq!(lang_index(Some("uk_UA.UTF-8")), 8);
+        assert_eq!(lang_index(Some("xx")), 0);
+    }
 }

@@ -12,7 +12,7 @@ import carta_docs_cli2 as C2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import i18n
 LANGS = list(i18n.ALL)   # the original 8 are written below; the other 19 come from i18n/<lang>.json
-MEDIA = i18n.BASE   # screenshots, video and PDF tutorial exist in these; the others show the English ones
+MEDIA = i18n.BASE   # demo video exists in these; the others show the English one (screenshots, PDF tutorial and subtitles: all 27)
 NAMES = dict(i18n.NATIVE)
 REPO = "https://github.com/chiuta/CartaColibri"
 COAUTHOR = {"en": "co-author", "ro": "coautor", "fr": "co-auteur", "it": "coautore", "es": "coautor", "pt": "coautor", "de": "Mitautor", "hu": "társszerző"}
@@ -291,7 +291,7 @@ def md_readme(lang, root=False):
 
 ## {t('h_docs')}
 
-{t_docs} · [📄 {t('tut')}]({'docs/cartacolibri/' if root else ''}CartaColibri-Tutorial.{lang if lang in MEDIA else 'en'}.pdf)
+{t_docs} · [📄 {t('tut')}]({'docs/cartacolibri/' if root else ''}CartaColibri-Tutorial.{lang}.pdf)
 """
 
 
@@ -372,7 +372,7 @@ def main():
     except ImportError:
         Image = None
     names = [str(n) for n in range(1, 20)] + ["m1", "m2", "m3", "t1"]
-    for l in LANGS:
+    for l in LANGS + [x for x in i18n.NEW if os.path.exists(f"{ROOT}/docs/cartacolibri/img/{x}-1.png")]:
         for n in names:
             src, dst = f"{ROOT}/docs/cartacolibri/img/{l}-{n}.png", f"{ROOT}/site-carta/img/{l}-{n}.webp"
             if not os.path.exists(src): continue

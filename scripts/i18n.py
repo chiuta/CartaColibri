@@ -33,7 +33,7 @@ ENGLISH = {
     "pl": "Polish", "hy": "Armenian (Eastern)", "rue": "Rusyn (Cyrillic script)", "sq": "Albanian", "mk": "Macedonian",
     "rmy": "Romani (Vlax dialect, Latin script)", "eo": "Esperanto", "la": "Latin (modern Classical Latin)",
 }
-MODULES = ["gen_carta_docs", "carta_docs_beginner", "carta_docs_power", "carta_docs_alpha2", "carta_docs_alpha4", "carta_docs_cli2", "site_template"]
+MODULES = ["gen_carta_docs", "carta_docs_beginner", "carta_docs_power", "carta_docs_alpha2", "carta_docs_alpha4", "carta_docs_cli2", "site_template", "gen_carta_tutorial"]
 EXTRA = {"x:not_found": "not found in your documents"}  # texts of the program itself (src/carta.rs)
 COAUTHOR = {"uk": "співавтор", "tr": "ortak yazar", "crh": "ortaq müellif", "ru": "соавтор", "sr": "коаутор", "sk": "spoluautor", "bg": "съавтор",
             "hr": "koautor", "el": "συν-συγγραφέας", "yi": "מיטאַוטאָר", "cs": "spoluautor", "pl": "współautor", "hy": "համահեղինակ", "rue": "співавтор",
@@ -115,6 +115,17 @@ const o={};for(const k of Object.keys(D))o[k]=D[k].en;process.stdout.write(JSON.
     return json.loads(out)
 
 
+def cli_texts():
+    """x:cli_<key> -> English text of the friendly command-line texts (first language of each table in src/tour.rs)."""
+    t = open(os.path.join(ROOT, "src", "tour.rs"), encoding="utf-8").read()
+    body = t[t.index("fn table") : t.index("pub fn t(")]
+    out = {}
+    for k, arr in re.findall(r'"(\w+)" => \[\s*((?:"(?:[^"\\]|\\.)*",\s*)+)\]', body):
+        first = re.findall(r'"((?:[^"\\]|\\.)*)"', arr)[0]
+        out[f"x:cli_{k}"] = json.loads('"' + first + '"')
+    return out
+
+
 def source():
     """id -> English text for everything that has to be translated. ids: u:<key> (interface), d<n> (docs), x:<key>.
     A text that already has an id keeps it; new texts get the next free number."""
@@ -128,6 +139,7 @@ def source():
             src[f"d{nxt:04d}"] = s
             nxt += 1
     src.update(EXTRA)
+    src.update(cli_texts())
     return src
 
 

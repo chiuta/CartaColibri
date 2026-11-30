@@ -292,7 +292,7 @@ const D=__DATA__,N=__NAMES__,X=__NEW__,IDS=__IDS__;
 const $=id=>document.getElementById(id),sel=$('l'),root=document.documentElement;
 document.body.classList.remove('no-js');
 /* screenshots, video and tutorial exist in 8 languages; the other 19 show the English ones */
-const ML=['en','ro','fr','it','es','pt','de','hu'],M=l=>ML.includes(l)?l:'en',RTLS=['yi'];
+const ML=['en','ro','fr','it','es','pt','de','hu'],M=l=>ML.includes(l)?l:'en',MI=l=>(ML.includes(l)||['uk','tr','crh','ru','sr','sk','bg','hr','el','yi','cs','pl','hy','rue','sq','mk','rmy','eo','la'].includes(l))?l:'en',RTLS=['yi'];
 let L=(()=>{try{const s=localStorage.getItem('cc.lang');if(s&&N[s])return s}catch(e){}for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(x).toLowerCase(),n=c.split('-')[0];if(N[c])return c;if(N[n])return n}return 'en'})();
 sel.innerHTML=Object.entries(N).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
 /* theme */
@@ -314,7 +314,7 @@ c.textContent=D.copy[L]})}
 let cur=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,userStopped=false;const DUR=6500;
 function buildTabs(){$('tabs').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].map((n,i)=>'<button type="button" role="tab" id="tab'+n+'" aria-selected="'+(i===cur)+'" aria-controls="tour_img" tabindex="'+(i===cur?0:-1)+'"><em>'+n+'</em>'+X['t'+n][L]+'<span class="pg"></span></button>').join('');
 document.querySelectorAll('#tabs button').forEach((b,i)=>{b.onclick=()=>{userStopped=true;show(i)};b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();userStopped=true;show((cur+(e.key==='ArrowRight'?1:13))%14);$('tab'+(cur+1)).focus()}}})}
-function show(i,auto){cur=i;const n=i+1;const im=$('tour_img');im.style.opacity=.15;im.onload=()=>{im.style.opacity=1};im.src='img/'+M(L)+'-'+n+'.webp';im.alt=X['c'+n][L];$('tour_cap').textContent=X['c'+n][L];
+function show(i,auto){cur=i;const n=i+1;const im=$('tour_img');im.style.opacity=.15;im.onload=()=>{im.style.opacity=1};im.src='img/'+MI(L)+'-'+n+'.webp';im.alt=X['c'+n][L];$('tour_cap').textContent=X['c'+n][L];
 document.querySelectorAll('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;b.classList.remove('run');void b.offsetWidth});
 const b=$('tab'+n);if(b&&b.scrollIntoView&&!auto)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 clearTimeout(timer);if(playing&&!userStopped&&inView){b.style.setProperty('--dur',DUR+'ms');b.classList.add('run');timer=setTimeout(()=>show((cur+1)%19,true),DUR)}}
@@ -333,9 +333,9 @@ $('clih').innerHTML=D.cli_th[L].map(x=>'<th>'+x+'</th>').join('');
 $('clib').innerHTML=D.cli[L].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
 $('gloss').innerHTML=D.gloss[L].map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('');
 $('priv').innerHTML=D.priv[L].map(x=>'<li>'+x+'</li>').join('');
-const tp=$('tutpdf');tp.textContent='📄 '+D.tut[L];tp.href='media/CartaColibri-Tutorial.'+M(L)+'.pdf';
-$('hero_img').src='img/'+M(L)+'-2.webp';$('hero_img').alt=X.alt_desktop[L];
-for(const [id,f,a] of [['hero_t','t1','alt_tablet'],['hero_p','m1','alt_phone'],['dv_t','t1','alt_tablet'],['dv_p','m2','alt_phone'],['dv_d','1','alt_desktop']]){const e=$(id);e.alt=X[a][L];e.src='img/'+M(L)+'-'+f+'.webp';e.onerror=()=>{(e.closest('.dev')||e).style.display='none'};e.onload=()=>{(e.closest('.dev')||e).style.display=''}}
+const tp=$('tutpdf');tp.textContent='📄 '+D.tut[L];tp.href='media/CartaColibri-Tutorial.'+L+'.pdf';
+$('hero_img').src='img/'+MI(L)+'-2.webp';$('hero_img').alt=X.alt_desktop[L];
+for(const [id,f,a] of [['hero_t','t1','alt_tablet'],['hero_p','m1','alt_phone'],['dv_t','t1','alt_tablet'],['dv_p','m2','alt_phone'],['dv_d','1','alt_desktop']]){const e=$(id);e.alt=X[a][L];e.src='img/'+MI(L)+'-'+f+'.webp';e.onerror=()=>{(e.closest('.dev')||e).style.display='none'};e.onload=()=>{(e.closest('.dev')||e).style.display=''}}
 const v=$('vid');v.innerHTML='';const pv=v.paused;v.poster='video/'+M(L)+'-demo.jpg';v.src='video/'+M(L)+'-demo.mp4';v.setAttribute('aria-label',X.h_video[L]);v.onerror=()=>{const s=$('video');if(s)s.style.display='none'};v.load();
 $('dl_sub').innerHTML=D.dl_sub[L];$('dl_sub2').innerHTML=D.dl_sub[L];buildTabs();show(cur,true);icons();addCopy()}
 sel.onchange=()=>{L=sel.value;try{localStorage.setItem('cc.lang',L)}catch(e){}go()};

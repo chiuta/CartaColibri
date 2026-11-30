@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:06.599
+A dokumentumaid, kereshetően és érthetően — 100 %-ban helyben.
+
+00:00:07.400 --> 00:00:13.599
+Nyisd meg a Könyvtárat és adj hozzá egy mappát: minden dokumentum a helyével együtt megjelenik.
+
+00:00:14.400 --> 00:00:20.600
+Keress szavakra, kifejezésekre, előtag*-ra és AND / OR / NOT-tal; szűrj típus, méret és hely szerint.
+
+00:00:21.399 --> 00:00:27.600
+Jelöld ki a szükséges fájlokat és hozz létre újrafelhasználható csoportot — az indexed egy feladathoz.
+
+00:00:28.399 --> 00:00:34.600
+A RAG-CARTA összefoglal, kinyer vagy szintetizál — minden válasz megadja a forrásait.
+
+00:00:35.399 --> 00:00:41.600
+A CartaColibri magától megtalálja a Colibrì motort; a ⚙ mutatja, mit talált.
+
+00:00:42.399 --> 00:00:48.600
+Illessz be egy címet, és mentsd az egész oldalt a könyvtárba.
+
+00:00:49.399 --> 00:00:55.600
+Írj szűrőket közvetlenül a keresőmezőbe; a találatok mutatják, hány van az egyes fájltípusokból.
+
+00:00:56.399 --> 00:01:02.600
+A tématérkép téma szerint csoportosítja a dokumentumokat; kattints egy buborékra, és megjelennek.
+
+00:01:03.399 --> 00:01:09.599
+Az Ellentmondások olyan mondatokat mutat különböző dokumentumokból, amelyek egy számban vagy dátumban térnek el.
+
+00:01:10.400 --> 00:01:16.599
+Szövegem ellenőrzése: minden mondatodat ellenőrzöm a dokumentumaidban.
+
+00:01:17.400 --> 00:01:23.599
+Jelölj be két dokumentumot, és nyomd meg a 2 összehasonlítása gombot: mondatonként látod, mi tér el.
+
+00:01:24.400 --> 00:01:30.599
+A Duplikátumok felsorolja az egymás másolatának vagy majdnem másolatának számító dokumentumokat.
+
+00:01:31.400 --> 00:01:37.599
+A Kronológia időrendbe teszi a könyvtár összes dátumos mondatát.
+
+00:01:38.400 --> 00:01:44.599
+A Nevek és számok felsorol minden e-mailt, linket, összeget, dátumot és telefonszámot.
+
+00:01:45.400 --> 00:01:51.599
+A dosszié összegyűjt mindent, amit a könyvtár egy kifejezésről mond.
+
+00:01:52.400 --> 00:01:58.599
+A Mi az új felsorolja a egy dátum óta hozzáadott vagy módosított dokumentumokat.
+
+00:01:59.400 --> 00:02:05.599
+Minden működik parancssorból is — és hordozható alkalmazásként.
+

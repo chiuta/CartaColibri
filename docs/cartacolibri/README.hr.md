@@ -261,4 +261,4 @@ CartaColibri je objavljen pod **licencom MIT**. Riječ je o clean-room implement
 
 ## Više
 
-[Cjelovita dokumentacija](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Doprinos](../../CONTRIBUTING.md) · [📄 Ilustrirani PDF vodič](CartaColibri-Tutorial.en.pdf)
+[Cjelovita dokumentacija](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Doprinos](../../CONTRIBUTING.md) · [📄 Ilustrirani PDF vodič](CartaColibri-Tutorial.hr.pdf)

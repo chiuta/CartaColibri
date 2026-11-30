@@ -261,4 +261,4 @@ CartaColibri се разпространява под **лиценза MIT**. Т
 
 ## Още
 
-[Пълна документация](../cartacolibri.md) · [Двигател Colibrì](https://github.com/JustVugg/colibri) · [Принос](../../CONTRIBUTING.md) · [📄 Илюстриран PDF урок](CartaColibri-Tutorial.en.pdf)
+[Пълна документация](../cartacolibri.md) · [Двигател Colibrì](https://github.com/JustVugg/colibri) · [Принос](../../CONTRIBUTING.md) · [📄 Илюстриран PDF урок](CartaColibri-Tutorial.bg.pdf)

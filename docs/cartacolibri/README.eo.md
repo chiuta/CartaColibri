@@ -261,4 +261,4 @@ CartaColibri estas eldonita sub la **MIT-licenco**. Ĝi estas clean-room Rust-re
 
 ## Pli
 
-[Plena dokumentaro](../cartacolibri.md) · [Motoro Colibrì](https://github.com/JustVugg/colibri) · [Kontribui](../../CONTRIBUTING.md) · [📄 Ilustrita PDF-lernilo](CartaColibri-Tutorial.en.pdf)
+[Plena dokumentaro](../cartacolibri.md) · [Motoro Colibrì](https://github.com/JustVugg/colibri) · [Kontribui](../../CONTRIBUTING.md) · [📄 Ilustrita PDF-lernilo](CartaColibri-Tutorial.eo.pdf)

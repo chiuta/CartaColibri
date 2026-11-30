@@ -261,4 +261,4 @@ CartaColibri випускається за **ліцензією MIT**. Це ре
 
 ## Ще
 
-[Повна документація](../cartacolibri.md) · [Рушій Colibrì](https://github.com/JustVugg/colibri) · [Як долучитися](../../CONTRIBUTING.md) · [📄 Ілюстрований PDF-посібник](CartaColibri-Tutorial.en.pdf)
+[Повна документація](../cartacolibri.md) · [Рушій Colibrì](https://github.com/JustVugg/colibri) · [Як долучитися](../../CONTRIBUTING.md) · [📄 Ілюстрований PDF-посібник](CartaColibri-Tutorial.uk.pdf)

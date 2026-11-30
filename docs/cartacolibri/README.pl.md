@@ -261,4 +261,4 @@ CartaColibri jest wydany na **licencji MIT**. To implementacja w Rust typu clean
 
 ## Więcej
 
-[Pełna dokumentacja](../cartacolibri.md) · [Silnik Colibrì](https://github.com/JustVugg/colibri) · [Współtworzenie](../../CONTRIBUTING.md) · [📄 Ilustrowany samouczek w PDF](CartaColibri-Tutorial.en.pdf)
+[Pełna dokumentacja](../cartacolibri.md) · [Silnik Colibrì](https://github.com/JustVugg/colibri) · [Współtworzenie](../../CONTRIBUTING.md) · [📄 Ilustrowany samouczek w PDF](CartaColibri-Tutorial.pl.pdf)

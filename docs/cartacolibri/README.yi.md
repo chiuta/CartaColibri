@@ -261,4 +261,4 @@ CartaColibri ווערט פֿאַרעפֿנטלעכט אונטער דער **MIT־
 
 ## מער
 
-[פֿולע דאָקומענטאַציע](../cartacolibri.md) · [Colibrì־מאָטאָר](https://github.com/JustVugg/colibri) · [מיטהעלפֿן](../../CONTRIBUTING.md) · [📄 אילוסטרירטער PDF־טוטאָריאַל](CartaColibri-Tutorial.en.pdf)
+[פֿולע דאָקומענטאַציע](../cartacolibri.md) · [Colibrì־מאָטאָר](https://github.com/JustVugg/colibri) · [מיטהעלפֿן](../../CONTRIBUTING.md) · [📄 אילוסטרירטער PDF־טוטאָריאַל](CartaColibri-Tutorial.yi.pdf)

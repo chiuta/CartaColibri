@@ -261,4 +261,4 @@ CartaColibri publikohet nën **licencën MIT**. Është një implementim clean-r
 
 ## Më shumë
 
-[Dokumentacioni i plotë](../cartacolibri.md) · [Motori Colibrì](https://github.com/JustVugg/colibri) · [Kontribuo](../../CONTRIBUTING.md) · [📄 Tutorial i ilustruar në PDF](CartaColibri-Tutorial.en.pdf)
+[Dokumentacioni i plotë](../cartacolibri.md) · [Motori Colibrì](https://github.com/JustVugg/colibri) · [Kontribuo](../../CONTRIBUTING.md) · [📄 Tutorial i ilustruar në PDF](CartaColibri-Tutorial.sq.pdf)

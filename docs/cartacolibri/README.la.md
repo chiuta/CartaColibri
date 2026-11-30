@@ -261,4 +261,4 @@ CartaColibri sub **licentia MIT** editur. Est exsecutio Rust clean-room: cum ins
 
 ## Plura
 
-[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md) · [📄 Tutorium PDF illustratum](CartaColibri-Tutorial.en.pdf)
+[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md) · [📄 Tutorium PDF illustratum](CartaColibri-Tutorial.la.pdf)

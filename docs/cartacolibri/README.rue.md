@@ -261,4 +261,4 @@ CartaColibri выходит под **ліцензіёв MIT**. То clean-room �
 
 ## Веце
 
-[Повна документація](../cartacolibri.md) · [Двигун Colibrì](https://github.com/JustVugg/colibri) · [Участь у проєкті](../../CONTRIBUTING.md) · [📄 Ілюстрованый PDF-підручник](CartaColibri-Tutorial.en.pdf)
+[Повна документація](../cartacolibri.md) · [Двигун Colibrì](https://github.com/JustVugg/colibri) · [Участь у проєкті](../../CONTRIBUTING.md) · [📄 Ілюстрованый PDF-підручник](CartaColibri-Tutorial.rue.pdf)

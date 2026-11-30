@@ -261,4 +261,4 @@ CartaColibri-ն թողարկվում է **MIT արտոնագրով**։ Այն cl
 
 ## Ավելին
 
-[Լրիվ փաստաթղթեր](../cartacolibri.md) · [Colibrì շարժիչ](https://github.com/JustVugg/colibri) · [Ներդրում](../../CONTRIBUTING.md) · [📄 Պատկերազարդ PDF ձեռնարկ](CartaColibri-Tutorial.en.pdf)
+[Լրիվ փաստաթղթեր](../cartacolibri.md) · [Colibrì շարժիչ](https://github.com/JustVugg/colibri) · [Ներդրում](../../CONTRIBUTING.md) · [📄 Պատկերազարդ PDF ձեռնարկ](CartaColibri-Tutorial.hy.pdf)

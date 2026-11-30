@@ -261,4 +261,4 @@ CartaColibri **MIT lisansı** ile yayımlanmıştır. Bu, clean-room bir Rust uy
 
 ## Daha fazla
 
-[Tam belgeler](../cartacolibri.md) · [Colibrì motoru](https://github.com/JustVugg/colibri) · [Katkıda bulun](../../CONTRIBUTING.md) · [📄 Resimli PDF eğitimi](CartaColibri-Tutorial.en.pdf)
+[Tam belgeler](../cartacolibri.md) · [Colibrì motoru](https://github.com/JustVugg/colibri) · [Katkıda bulun](../../CONTRIBUTING.md) · [📄 Resimli PDF eğitimi](CartaColibri-Tutorial.tr.pdf)

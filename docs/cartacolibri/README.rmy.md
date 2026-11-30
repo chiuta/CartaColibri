@@ -261,4 +261,4 @@ CartaColibri si ankaldo tela **MIT licenca**. Si jekh clean-room Rust implementa
 
 ## Maj but
 
-[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md) · [📄 Ilustrime PDF tutorial](CartaColibri-Tutorial.en.pdf)
+[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md) · [📄 Ilustrime PDF tutorial](CartaColibri-Tutorial.rmy.pdf)
