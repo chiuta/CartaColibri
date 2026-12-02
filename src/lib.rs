@@ -1,4 +1,4 @@
-//! CartaColibri — a 100% local AI library. MIT licensed, clean-room.
+//! CartaColibri — a 100% local AI library. Apache-2.0 licensed, clean-room.
 //!
 //! * [`library`] — RAG-fetch: incremental SQLite-FTS5 index, filters, groups
 //! * [`carta`]   — RAG-CARTA: summarize / extract / synthesize with citations

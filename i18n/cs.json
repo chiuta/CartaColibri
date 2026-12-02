@@ -58,7 +58,7 @@
 "d0057": "Jak do sebe vše zapadá",
 "d0058": "Vrstva 0 — tvé složky (jen pro čtení) → RAG-fetch — index, hledání, skupiny → RAG-CARTA — úlohy s AI přes engine Colibrì.",
 "d0059": "Licence a poděkování",
-"d0060": "CartaColibri je vydána pod **licencí MIT**. Je to implementace v Rustu typu clean-room: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) komunikuje jen přes jeho veřejnou bránu HTTP a neobsahuje nic z jeho kódu. Vrstva indexu a hledání se řídí chováním popsaným ve veřejné příručce DocFetcheru; žádný kód z DocFetcheru se nepoužívá. Prohlížeč web-grab je postaven na vlastním webview operačního systému a neobsahuje žádný kód z Falkonu.",
+"d0060": "CartaColibri je vydána pod **licencí Apache-2.0**. Je to implementace v Rustu typu clean-room: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) komunikuje jen přes jeho veřejnou bránu HTTP a neobsahuje nic z jeho kódu. Vrstva indexu a hledání se řídí chováním popsaným ve veřejné příručce DocFetcheru; žádný kód z DocFetcheru se nepoužívá. Prohlížeč web-grab je postaven na vlastním webview operačního systému a neobsahuje žádný kód z Falkonu.",
 "d0061": "Více",
 "d0062": "[Úplná dokumentace](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Přispívání](../../CONTRIBUTING.md)",
 "d0063": "Stáhnout",

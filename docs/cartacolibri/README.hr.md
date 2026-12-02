@@ -255,7 +255,7 @@ Jesi li pronašao/pronašla ranjivost? Prijavi je privatno, kako je opisano u [S
 
 ## Licenca i zasluge
 
-CartaColibri je objavljen pod **licencom MIT**. Riječ je o clean-room implementaciji u Rustu: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) razgovara samo preko njegova javnog HTTP pristupnika i ne sadrži nijedan njegov kod. Sloj indeksa i pretraživanja prati ponašanje opisano u javnom priručniku DocFetchera; nikakav kod DocFetchera nije korišten. Preglednik web-grab izgrađen je na vlastitom webviewu operacijskog sustava i ne sadrži kod Falkona.
+CartaColibri je objavljen pod **licencom Apache-2.0**. Riječ je o clean-room implementaciji u Rustu: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) razgovara samo preko njegova javnog HTTP pristupnika i ne sadrži nijedan njegov kod. Sloj indeksa i pretraživanja prati ponašanje opisano u javnom priručniku DocFetchera; nikakav kod DocFetchera nije korišten. Preglednik web-grab izgrađen je na vlastitom webviewu operacijskog sustava i ne sadrži kod Falkona.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (koautor)
 

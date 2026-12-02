@@ -10,4 +10,4 @@
 **PT** - Versão portátil para Linux, Windows e macOS: descompacta, duplo clique no lançador e pronto. Os teus dados ficam em Data/. Verifica com SHA256SUMS.
 **HU** - Hordozható változat Linuxra, Windowsra és macOS-re: kicsomagolás, dupla kattintás az indítóra, kész. Az adataid a Data/ mappában maradnak. Ellenőrzés: SHA256SUMS.
 
-Files: `CartaColibriPortable-{version}-linux-x86_64.zip`, `-windows-x86_64.zip`, `-macos-arm64.zip`, `SHA256SUMS`. MIT licence, 100% local, no telemetry.
+Files: `CartaColibriPortable-{version}-linux-x86_64.zip`, `-windows-x86_64.zip`, `-macos-arm64.zip`, `SHA256SUMS`. Apache-2.0 licence, 100% local, no telemetry.

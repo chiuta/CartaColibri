@@ -255,7 +255,7 @@ Arakhlan jekh slabipe ando sigurancia? Mangav, phen o privatnones, sar si pisime
 
 ## Licenca thaj mulatimata
 
-CartaColibri si ankaldo tela **MIT licenca**. Si jekh clean-room Rust implementacia: vorbil le engineosa [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) numa prik lako putardo HTTP gateway thaj naj ande leste khanci lesko kodo. O indexo thaj o rodipe džan pal o ćirdipe so si pisime ando putardo manualo le DocFetcheresko; naj hasnavdo khanci DocFetcher kodo. O brauzeri web-grab si ćerdo pe o webview le operacionalo sistemosko korkoro thaj naj ande leste khanci Falkon kodo.
+CartaColibri si ankaldo tela **Apache-2.0 licenca**. Si jekh clean-room Rust implementacia: vorbil le engineosa [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) numa prik lako putardo HTTP gateway thaj naj ande leste khanci lesko kodo. O indexo thaj o rodipe džan pal o ćirdipe so si pisime ando putardo manualo le DocFetcheresko; naj hasnavdo khanci DocFetcher kodo. O brauzeri web-grab si ćerdo pe o webview le operacionalo sistemosko korkoro thaj naj ande leste khanci Falkon kodo.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (kolautori)
 

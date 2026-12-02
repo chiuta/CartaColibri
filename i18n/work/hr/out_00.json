@@ -58,7 +58,7 @@
  "d0057": "Kako se sve slaže",
  "d0058": "Sloj 0 — tvoje mape (samo za čitanje) → RAG-fetch — indeks, pretraživanje, grupe → RAG-CARTA — AI zadaci putem enginea Colibrì.",
  "d0059": "Licenca i zasluge",
- "d0060": "CartaColibri je objavljen pod **licencom MIT**. Riječ je o clean-room implementaciji u Rustu: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) razgovara samo preko njegova javnog HTTP pristupnika i ne sadrži nijedan njegov kod. Sloj indeksa i pretraživanja prati ponašanje opisano u javnom priručniku DocFetchera; nikakav kod DocFetchera nije korišten. Preglednik web-grab izgrađen je na vlastitom webviewu operacijskog sustava i ne sadrži kod Falkona.",
+ "d0060": "CartaColibri je objavljen pod **licencom Apache-2.0**. Riječ je o clean-room implementaciji u Rustu: s enginem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) razgovara samo preko njegova javnog HTTP pristupnika i ne sadrži nijedan njegov kod. Sloj indeksa i pretraživanja prati ponašanje opisano u javnom priručniku DocFetchera; nikakav kod DocFetchera nije korišten. Preglednik web-grab izgrađen je na vlastitom webviewu operacijskog sustava i ne sadrži kod Falkona.",
  "d0061": "Više",
  "d0062": "[Cjelovita dokumentacija](../cartacolibri.md) · [Engine Colibrì](https://github.com/JustVugg/colibri) · [Doprinos](../../CONTRIBUTING.md)",
  "d0063": "Preuzimanje",

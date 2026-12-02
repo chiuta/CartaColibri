@@ -58,7 +58,7 @@
 "d0057": "Kiel ĉio kuniĝas",
 "d0058": "Tavolo 0 — viaj dosierujoj (nurlegaj) → RAG-fetch — indekso, serĉo, grupoj → RAG-CARTA — AI-taskoj per la motoro Colibrì.",
 "d0059": "Licenco kaj dankoj",
-"d0060": "CartaColibri estas eldonita sub la **MIT-licenco**. Ĝi estas clean-room Rust-realigo: ĝi parolas kun la motoro [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) nur tra ĝia publika HTTP-pordego kaj enhavas neniom da ĝia kodo. La indeksa kaj serĉa tavolo sekvas la konduton priskribitan en la publika manlibro de DocFetcher; neniu kodo de DocFetcher estas uzata. La retumilo web-grab estas konstruita sur la propra webview de la operaciumo kaj enhavas neniom da Falkon-kodo.",
+"d0060": "CartaColibri estas eldonita sub la **Apache-2.0-licenco**. Ĝi estas clean-room Rust-realigo: ĝi parolas kun la motoro [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) nur tra ĝia publika HTTP-pordego kaj enhavas neniom da ĝia kodo. La indeksa kaj serĉa tavolo sekvas la konduton priskribitan en la publika manlibro de DocFetcher; neniu kodo de DocFetcher estas uzata. La retumilo web-grab estas konstruita sur la propra webview de la operaciumo kaj enhavas neniom da Falkon-kodo.",
 "d0061": "Pli",
 "d0062": "[Plena dokumentaro](../cartacolibri.md) · [Motoro Colibrì](https://github.com/JustVugg/colibri) · [Kontribui](../../CONTRIBUTING.md)",
 "d0063": "Elŝuti",

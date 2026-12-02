@@ -255,7 +255,7 @@ Znalazłeś lukę w zabezpieczeniach? Zgłoś ją prywatnie, jak opisano w [SECU
 
 ## Licencja i podziękowania
 
-CartaColibri jest wydany na **licencji MIT**. To implementacja w Rust typu clean-room: łączy się z silnikiem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) wyłącznie przez jego publiczną bramę HTTP i nie zawiera żadnego jego kodu. Warstwa indeksu i wyszukiwania opiera się na zachowaniu opisanym w publicznym podręczniku DocFetcher; kod DocFetcher nie jest używany. Przeglądarka web-grab jest zbudowana na własnym webview systemu operacyjnego i nie zawiera kodu Falkon.
+CartaColibri jest wydany na **licencji Apache-2.0**. To implementacja w Rust typu clean-room: łączy się z silnikiem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) wyłącznie przez jego publiczną bramę HTTP i nie zawiera żadnego jego kodu. Warstwa indeksu i wyszukiwania opiera się na zachowaniu opisanym w publicznym podręczniku DocFetcher; kod DocFetcher nie jest używany. Przeglądarka web-grab jest zbudowana na własnym webview systemu operacyjnego i nie zawiera kodu Falkon.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (współautor)
 

@@ -58,7 +58,7 @@
 "d0057": "Jak to się składa w całość",
 "d0058": "Warstwa 0 — Twoje foldery (tylko do odczytu) → RAG-fetch — indeks, wyszukiwanie, grupy → RAG-CARTA — zadania AI przez silnik Colibrì.",
 "d0059": "Licencja i podziękowania",
-"d0060": "CartaColibri jest wydany na **licencji MIT**. To implementacja w Rust typu clean-room: łączy się z silnikiem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) wyłącznie przez jego publiczną bramę HTTP i nie zawiera żadnego jego kodu. Warstwa indeksu i wyszukiwania opiera się na zachowaniu opisanym w publicznym podręczniku DocFetcher; kod DocFetcher nie jest używany. Przeglądarka web-grab jest zbudowana na własnym webview systemu operacyjnego i nie zawiera kodu Falkon.",
+"d0060": "CartaColibri jest wydany na **licencji Apache-2.0**. To implementacja w Rust typu clean-room: łączy się z silnikiem [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) wyłącznie przez jego publiczną bramę HTTP i nie zawiera żadnego jego kodu. Warstwa indeksu i wyszukiwania opiera się na zachowaniu opisanym w publicznym podręczniku DocFetcher; kod DocFetcher nie jest używany. Przeglądarka web-grab jest zbudowana na własnym webview systemu operacyjnego i nie zawiera kodu Falkon.",
 "d0061": "Więcej",
 "d0062": "[Pełna dokumentacja](../cartacolibri.md) · [Silnik Colibrì](https://github.com/JustVugg/colibri) · [Współtworzenie](../../CONTRIBUTING.md)",
 "d0063": "Pobierz",

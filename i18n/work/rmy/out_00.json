@@ -58,7 +58,7 @@
  "d0057": "Sar phandel pe sa",
  "d0058": "Sluji 0 — ćire folderi (numa vaš genipe) → RAG-fetch — indexo, rodipe, grupe → RAG-CARTA — AI taskuri prik o engine Colibrì.",
  "d0059": "Licenca thaj mulatimata",
- "d0060": "CartaColibri si ankaldo tela **MIT licenca**. Si jekh clean-room Rust implementacia: vorbil le engineosa [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) numa prik lako putardo HTTP gateway thaj naj ande leste khanci lesko kodo. O indexo thaj o rodipe džan pal o ćirdipe so si pisime ando putardo manualo le DocFetcheresko; naj hasnavdo khanci DocFetcher kodo. O brauzeri web-grab si ćerdo pe o webview le operacionalo sistemosko korkoro thaj naj ande leste khanci Falkon kodo.",
+ "d0060": "CartaColibri si ankaldo tela **Apache-2.0 licenca**. Si jekh clean-room Rust implementacia: vorbil le engineosa [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) numa prik lako putardo HTTP gateway thaj naj ande leste khanci lesko kodo. O indexo thaj o rodipe džan pal o ćirdipe so si pisime ando putardo manualo le DocFetcheresko; naj hasnavdo khanci DocFetcher kodo. O brauzeri web-grab si ćerdo pe o webview le operacionalo sistemosko korkoro thaj naj ande leste khanci Falkon kodo.",
  "d0061": "Maj but",
  "d0062": "[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md)",
  "d0063": "Ankal tele",

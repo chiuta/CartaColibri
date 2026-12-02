@@ -1,6 +1,6 @@
 # Contributing
 
-CartaColibri is a **clean-room** Rust project under the MIT licence. Keep it that way:
+CartaColibri is a **clean-room** Rust project under the Apache-2.0 licence. Keep it that way:
 
 - Do not copy code from Colibrì (Apache-2.0), DocFetcher (EPL), Falkon (GPL-3.0) or any other project.
   Work from public specifications and documented behaviour, and say in the PR what you based a feature on.

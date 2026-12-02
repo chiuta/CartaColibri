@@ -255,7 +255,7 @@ Ak objavíš zraniteľnosť, nahlás ju prosím súkromne, ako je opísané v [S
 
 ## Licencia a poďakovanie
 
-CartaColibri je vydaný pod **licenciou MIT**. Je to implementácia v Ruste postavená clean-room: s enginom [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) komunikuje iba cez jeho verejnú bránu HTTP a neobsahuje nič z jeho kódu. Vrstva indexu a vyhľadávania sa riadi správaním opísaným vo verejnej príručke DocFetcher; nepoužíva sa žiadny kód DocFetcher. Prehliadač web-grab je postavený na vlastnom webview operačného systému a neobsahuje žiadny kód Falkon.
+CartaColibri je vydaný pod **licenciou Apache-2.0**. Je to implementácia v Ruste postavená clean-room: s enginom [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) komunikuje iba cez jeho verejnú bránu HTTP a neobsahuje nič z jeho kódu. Vrstva indexu a vyhľadávania sa riadi správaním opísaným vo verejnej príručke DocFetcher; nepoužíva sa žiadny kód DocFetcher. Prehliadač web-grab je postavený na vlastnom webview operačného systému a neobsahuje žiadny kód Falkon.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (spoluautor)
 

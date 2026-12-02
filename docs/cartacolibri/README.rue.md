@@ -255,7 +255,7 @@ CartaColibri є проґрам **alpha** (верзія 0.2.0-alpha): робит,
 
 ## Ліцензія і подякы
 
-CartaColibri выходит под **ліцензіёв MIT**. То clean-room реалізація в Rust: говорит з двигуном [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) лем через єго публічный HTTP-ґейтвей і не містит ніякого єго кода. Шар індексу і пошуку слїдує поведіню, описаному в публічнім мануалї DocFetcher; ніякый код DocFetcher ся не хоснує. Браузер web-grab є збудованый на властнім webview операційной системы і не містит кода Falkon.
+CartaColibri выходит под **ліцензіёв Apache-2.0**. То clean-room реалізація в Rust: говорит з двигуном [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) лем через єго публічный HTTP-ґейтвей і не містит ніякого єго кода. Шар індексу і пошуку слїдує поведіню, описаному в публічнім мануалї DocFetcher; ніякый код DocFetcher ся не хоснує. Браузер web-grab є збудованый на властнім webview операційной системы і не містит кода Falkon.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (співавтор)
 

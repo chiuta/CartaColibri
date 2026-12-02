@@ -58,7 +58,7 @@
  "d0057": "Si përshtatet gjithçka",
  "d0058": "Shtresa 0 — dosjet e tua (vetëm lexim) → RAG-fetch — indeksim, kërkim, grupe → RAG-CARTA — detyra AI përmes motorit Colibrì.",
  "d0059": "Licenca dhe kredite",
- "d0060": "CartaColibri publikohet nën **licencën MIT**. Është një implementim clean-room në Rust: flet me motorin [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) vetëm përmes gateway-t të tij publik HTTP dhe nuk përmban asnjë kod të tij. Shtresa e indeksimit dhe e kërkimit ndjek sjelljen e përshkruar në manualin publik të DocFetcher; nuk përdoret asnjë kod i DocFetcher. Shfletuesi web-grab ndërtohet mbi webview-n e vetë sistemit operativ dhe nuk përmban kod të Falkon.",
+ "d0060": "CartaColibri publikohet nën **licencën Apache-2.0**. Është një implementim clean-room në Rust: flet me motorin [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) vetëm përmes gateway-t të tij publik HTTP dhe nuk përmban asnjë kod të tij. Shtresa e indeksimit dhe e kërkimit ndjek sjelljen e përshkruar në manualin publik të DocFetcher; nuk përdoret asnjë kod i DocFetcher. Shfletuesi web-grab ndërtohet mbi webview-n e vetë sistemit operativ dhe nuk përmban kod të Falkon.",
  "d0061": "Më shumë",
  "d0062": "[Dokumentacioni i plotë](../cartacolibri.md) · [Motori Colibrì](https://github.com/JustVugg/colibri) · [Kontribuo](../../CONTRIBUTING.md)",
  "d0063": "Shkarko",

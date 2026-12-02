@@ -255,7 +255,7 @@ CartaColibri estas **alpha**-programaro (versio 0.2.0-alpha): ĝi funkcias, sed 
 
 ## Licenco kaj dankoj
 
-CartaColibri estas eldonita sub la **MIT-licenco**. Ĝi estas clean-room Rust-realigo: ĝi parolas kun la motoro [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) nur tra ĝia publika HTTP-pordego kaj enhavas neniom da ĝia kodo. La indeksa kaj serĉa tavolo sekvas la konduton priskribitan en la publika manlibro de DocFetcher; neniu kodo de DocFetcher estas uzata. La retumilo web-grab estas konstruita sur la propra webview de la operaciumo kaj enhavas neniom da Falkon-kodo.
+CartaColibri estas eldonita sub la **Apache-2.0-licenco**. Ĝi estas clean-room Rust-realigo: ĝi parolas kun la motoro [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) nur tra ĝia publika HTTP-pordego kaj enhavas neniom da ĝia kodo. La indeksa kaj serĉa tavolo sekvas la konduton priskribitan en la publika manlibro de DocFetcher; neniu kodo de DocFetcher estas uzata. La retumilo web-grab estas konstruita sur la propra webview de la operaciumo kaj enhavas neniom da Falkon-kodo.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (kunaŭtoro)
 
