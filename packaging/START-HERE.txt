@@ -57,5 +57,5 @@ Everything runs on your computer only. No account, no cloud, no telemetry.
 4. Leállítás: Stop-CartaColibri.bat (Windows) vagy "./cartacolibri.sh stop". Választható telepítés: install.sh / install.ps1.
 5. Az MI-összefoglalókhoz indítsd el a helyi Colibri motort (alapértelmezett: http://127.0.0.1:8000).
 
-MIT licence - github.com/chiuta/CartaColibri
+Apache License 2.0 - github.com/chiuta/CartaColibri
 Alexandru-Ionuț Chiuță & Alexandru Dumbrava
