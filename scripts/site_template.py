@@ -7,10 +7,10 @@ LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
 # key -> language -> text.  Informal "tu" everywhere it applies.
 NEW = {
     "badge": {
-        "en": "Open source · MIT · 100 % on your computer", "ro": "Open source · MIT · 100 % pe calculatorul tău",
-        "fr": "Open source · MIT · 100 % sur ton ordinateur", "it": "Open source · MIT · 100 % sul tuo computer",
-        "es": "Código abierto · MIT · 100 % en tu ordenador", "pt": "Código aberto · MIT · 100 % no teu computador",
-        "de": "Open Source · MIT · 100 % auf deinem Rechner", "hu": "Nyílt forrás · MIT · 100 % a te gépeden"},
+        "en": "Open source · Apache-2.0 · 100 % on your computer", "ro": "Open source · Apache-2.0 · 100 % pe calculatorul tău",
+        "fr": "Open source · Apache-2.0 · 100 % sur ton ordinateur", "it": "Open source · Apache-2.0 · 100 % sul tuo computer",
+        "es": "Código abierto · Apache-2.0 · 100 % en tu ordenador", "pt": "Código aberto · Apache-2.0 · 100 % no teu computador",
+        "de": "Open Source · Apache-2.0 · 100 % auf deinem Rechner", "hu": "Nyílt forrás · Apache-2.0 · 100 % a te gépeden"},
     "st_lang": {"en": "languages", "ro": "limbi", "fr": "langues", "it": "lingue", "es": "idiomas", "pt": "idiomas", "de": "Sprachen", "hu": "nyelv"},
     "st_tasks": {"en": "AI tasks", "ro": "sarcini AI", "fr": "tâches IA", "it": "attività IA", "es": "tareas de IA", "pt": "tarefas de IA", "de": "KI-Aufgaben", "hu": "MI-feladat"},
     "st_cloud": {"en": "bytes sent to a cloud", "ro": "octeți trimiși în cloud", "fr": "octet envoyé au cloud", "it": "byte inviati al cloud", "es": "bytes enviados a la nube",
@@ -120,7 +120,7 @@ __FFF_COMPAT__<meta name="author" content="Alexandru-Ionuț Chiuță, Alexandru 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0b0e14">
 <title>CartaColibri — Local AI Library</title>
-<meta name="description" content="Local AI library on the Colibrì engine: index, search, summarize, extract, synthesize — 100% on your computer. Open source, MIT.">
+<meta name="description" content="Local AI library on the Colibrì engine: index, search, summarize, extract, synthesize — 100% on your computer. Open source, Apache-2.0.">
 <meta property="og:title" content="CartaColibri — Local AI Library"><meta property="og:description" content="Your documents, searchable and explained — 100% local.">
 <meta property="og:type" content="website"><meta property="og:image" content="cartacolibri-logo.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="cartacolibri-mark.png">
@@ -286,7 +286,7 @@ cartacolibri-browser https://example.org</pre></div>
 <section class="sec rv center" id="download"><h2 id="h_dl"></h2><p><a class="btn a" href="__REPO__/releases" id="dl2"></a><a class="btn g" href="__REPO__">GitHub</a></p><p id="dl_sub2" style="color:var(--mute)"></p>
 <div style="text-align:left"><h2 id="h_status" style="margin-top:1.4em"></h2><p class="note" id="status"></p><h2 id="h_lic" style="margin-top:1.4em"></h2><p id="lic"></p></div></section>
 </main>
-<footer>© 2026 Alexandru-Ionuț Chiuță &amp; Alexandru Dumbrava (<span id="coauth"></span>) · CartaColibri · MIT · <a href="__REPO__">__REPOHOST__</a></footer>
+<footer>© 2026 Alexandru-Ionuț Chiuță &amp; Alexandru Dumbrava (<span id="coauth"></span>) · CartaColibri · Apache-2.0 · <a href="__REPO__">__REPOHOST__</a></footer>
 <script>
 const D=__DATA__,N=__NAMES__,X=__NEW__,IDS=__IDS__;
 const $=id=>document.getElementById(id),sel=$('l'),root=document.documentElement;

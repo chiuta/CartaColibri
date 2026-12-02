@@ -255,7 +255,7 @@ Zayıflıq tapqan olsañ? Bildirmeñni [SECURITY.md](../../SECURITY.md)'te tasvi
 
 ## Lisenziya ve minnetdarlıqlar
 
-CartaColibri **MIT lisenziyası** altında çıqarıla. O clean-room Rust tatbiqatıdır: [Colibrì](https://github.com/JustVugg/colibri) motorı (JustVugg, Apache-2.0) ile yalñız onıñ açıq HTTP geytvey'i vasıtasınen sözleşe ve onıñ kodundan hiç birini ihtiva etmey. İndeks ve qıdıruv qatı DocFetcher'niñ açıq qullanma kitabında tasvirlengen davranışnı taqip ete; DocFetcher kodu qullanılmay. Web-grab brauzeri operatsion sistemanıñ öz webview'ı üzerine qurulğan ve Falkon kodunı ihtiva etmey.
+CartaColibri **Apache-2.0 lisenziyası** altında çıqarıla. O clean-room Rust tatbiqatıdır: [Colibrì](https://github.com/JustVugg/colibri) motorı (JustVugg, Apache-2.0) ile yalñız onıñ açıq HTTP geytvey'i vasıtasınen sözleşe ve onıñ kodundan hiç birini ihtiva etmey. İndeks ve qıdıruv qatı DocFetcher'niñ açıq qullanma kitabında tasvirlengen davranışnı taqip ete; DocFetcher kodu qullanılmay. Web-grab brauzeri operatsion sistemanıñ öz webview'ı üzerine qurulğan ve Falkon kodunı ihtiva etmey.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (ortaq müellif)
 

@@ -1,4 +1,4 @@
-//! OCR through LegatorOCR (github.com/chiuta/LegatorOCR, MIT), the clean-room scan post-processor
+//! OCR through LegatorOCR (github.com/chiuta/LegatorOCR, Apache-2.0), the clean-room scan post-processor
 //! with built-in OCR. CartaColibri only ever *runs* it as an external command, never links it.
 //!
 //! This is the same small module Colibri Companion uses (`crates/core/src/legatorocr.rs` there,

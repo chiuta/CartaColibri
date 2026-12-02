@@ -331,7 +331,7 @@
 "d0330": "Čo je nové",
 "d0331": "Čo je nové vypíše dokumenty pridané alebo zmenené od určitého dátumu.",
 "d0332": "Stlač „Čo je nové“, vyber dátum a pozri si dokumenty pridané alebo upravené odvtedy, najnovšie prvé. V príkazovom riadku: `changes --since DATE`; `digest` hlási iba to, čo je nové pre uložené vyhľadávanie.",
-"d0333": "Open source · MIT · 100 % na tvojom počítači",
+"d0333": "Open source · Apache-2.0 · 100 % na tvojom počítači",
 "d0334": "jazyky",
 "d0335": "úlohy AI",
 "d0336": "bajtov odoslaných do cloudu",

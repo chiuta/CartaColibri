@@ -8,7 +8,7 @@
 //! * 🗂 save every open tab as one library group; words in the address bar search your library
 //! * the session (open tabs) is restored next time
 //!
-//! Clean-room, MIT. It reuses no Falkon (GPL-3.0) or other browser code. Nothing leaves your machine
+//! Clean-room, Apache-2.0. It reuses no Falkon (GPL-3.0) or other browser code. Nothing leaves your machine
 //! except the page fetches you ask for. The bar and the app authenticate each other with per-webview
 //! secrets that never touch page-reachable state (see the header of `overlay.js` for the threat model).
 

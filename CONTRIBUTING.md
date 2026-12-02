@@ -4,7 +4,7 @@ CartaColibri is a **clean-room** Rust project under the Apache-2.0 licence. Keep
 
 - Do not copy code from Colibrì (Apache-2.0), DocFetcher (EPL), Falkon (GPL-3.0) or any other project.
   Work from public specifications and documented behaviour, and say in the PR what you based a feature on.
-- By sending a contribution you agree to license it under MIT.
+- By sending a contribution you agree to license it under Apache-2.0.
 
 ## New here?
 

@@ -331,7 +331,7 @@
 "d0330": "Kio novas",
 "d0331": "Kio novas listigas la dokumentojn aldonitajn aŭ ŝanĝitajn ekde dato.",
 "d0332": "Premu “Kio novas”, elektu daton kaj vidu la dokumentojn aldonitajn aŭ modifitajn ekde tiam, plej novaj unue. En la komandlinio: `changes --since DATE`; `digest` raportas nur tion, kio estas nova por konservita serĉo.",
-"d0333": "Malferma fonto · MIT · 100 % en via komputilo",
+"d0333": "Malferma fonto · Apache-2.0 · 100 % en via komputilo",
 "d0334": "lingvoj",
 "d0335": "AI-taskoj",
 "d0336": "bajtoj senditaj al nubo",

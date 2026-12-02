@@ -255,7 +255,7 @@ CartaColibri-ն **alpha** ծրագիր է (տարբերակ 0.2.0-alpha). այն
 
 ## Արտոնագիր և շնորհակալություններ
 
-CartaColibri-ն թողարկվում է **MIT արտոնագրով**։ Այն clean-room Rust իրականացում է. այն խոսում է [Colibrì](https://github.com/JustVugg/colibri) շարժիչի (JustVugg, Apache-2.0) հետ միայն նրա հանրային HTTP դարպասով և չի պարունակում նրա ոչ մի կոդ։ Ինդեքսի և որոնման շերտը հետևում է DocFetcher-ի հանրային ձեռնարկում նկարագրված վարքին. DocFetcher-ի ոչ մի կոդ չի օգտագործվում։ web-grab դիտարկիչը կառուցված է օպերացիոն համակարգի սեփական webview-ի վրա և չի պարունակում Falkon-ի կոդ։
+CartaColibri-ն թողարկվում է **Apache-2.0 արտոնագրով**։ Այն clean-room Rust իրականացում է. այն խոսում է [Colibrì](https://github.com/JustVugg/colibri) շարժիչի (JustVugg, Apache-2.0) հետ միայն նրա հանրային HTTP դարպասով և չի պարունակում նրա ոչ մի կոդ։ Ինդեքսի և որոնման շերտը հետևում է DocFetcher-ի հանրային ձեռնարկում նկարագրված վարքին. DocFetcher-ի ոչ մի կոդ չի օգտագործվում։ web-grab դիտարկիչը կառուցված է օպերացիոն համակարգի սեփական webview-ի վրա և չի պարունակում Falkon-ի կոդ։
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (համահեղինակ)
 
