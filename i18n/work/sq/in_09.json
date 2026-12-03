@@ -1,4 +1,12 @@
 {
+ "u:indexing_of": "{n} of {t} files",
+ "u:k_add": "Add a folder",
+ "u:k_big": "Larger or normal text",
+ "u:k_carta": "Open or close RAG-CARTA",
+ "u:k_close": "Close a window",
+ "u:k_date": "date",
+ "u:k_email": "e-mail",
+ "u:k_help": "Show this list",
  "u:k_lib": "Go to Library",
  "u:k_money": "amount",
  "u:k_open": "On a result: read the document",
@@ -60,13 +68,5 @@
  "u:ren_btn": "Rename",
  "u:ren_done": "Renamed to {name}. The file on disk has the new name too.",
  "u:ren_need1": "Select exactly one document to rename.",
- "u:ren_prompt": "New file name (the extension is kept):",
- "u:res_hint": "Press Enter or double-click a result to read the document.",
- "u:results_n": "results",
- "u:retry": "Try again",
- "u:rg_from": "Documents from",
- "u:rg_to": "to",
- "u:rm_aria": "Remove folder {x} from the library",
- "u:run": "Run",
- "u:running": "Working…"
+ "u:ren_prompt": "New file name (the extension is kept):"
 }

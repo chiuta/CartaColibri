@@ -1,4 +1,12 @@
 {
+ "u:td_summarize": "A short overview of what the documents say.",
+ "u:td_synthesize": "Combine several documents into one answer.",
+ "u:td_timeline": "List the events in date order.",
+ "u:td_translate": "Translate the documents into the language you type below.",
+ "u:text_size": "Larger text",
+ "u:theme_auto": "Theme: automatic (click to change)",
+ "u:theme_dark": "Theme: dark (click to change)",
+ "u:theme_light": "Theme: light (click to change)",
  "u:tn_actions": "Action items",
  "u:tn_compare": "Compare",
  "u:tn_contradictions": "Find contradictions",
@@ -60,13 +68,5 @@
  "u:wg_mhtml": "Single file (MHTML)",
  "u:wg_open": "Open the web-grab browser",
  "u:wg_open_ok": "The web-grab browser is opening — it may take a moment.",
- "u:wg_ph": "https://example.org/article",
- "x:cli_ask_folder": "Which folder holds your documents?",
- "x:cli_do_doctor": "check that everything works",
- "x:cli_do_search": "search your documents",
- "x:cli_do_ui": "open the web interface",
- "x:cli_doctor_bad": "{0} problem(s) must be fixed first (see FAIL above).",
- "x:cli_doctor_good": "Everything important works.",
- "x:cli_doctor_title": "CartaColibri health check",
- "x:cli_doctor_warns": "Works, with {0} optional suggestion(s) above."
+ "u:wg_ph": "https://example.org/article"
 }

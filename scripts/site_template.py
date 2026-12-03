@@ -6,6 +6,14 @@ LANGS = ["en", "ro", "fr", "it", "es", "pt", "de", "hu"]
 
 # key -> language -> text.  Informal "tu" everywhere it applies.
 NEW = {
+    "sl_open": {"en": "Slides", "ro": "Slide-uri", "fr": "Diaporama", "it": "Presentazione", "es": "Diapositivas", "pt": "Diapositivos", "de": "Folien", "hu": "Diák"},
+    "sl_close": {"en": "Close slides (Esc)", "ro": "Închide slide-urile (Esc)", "fr": "Fermer le diaporama (Échap)", "it": "Chiudi la presentazione (Esc)", "es": "Cerrar diapositivas (Esc)", "pt": "Fechar diapositivos (Esc)", "de": "Folien schließen (Esc)", "hu": "Diák bezárása (Esc)"},
+    "sl_prev": {"en": "Previous slide", "ro": "Slide-ul anterior", "fr": "Diapositive précédente", "it": "Slide precedente", "es": "Diapositiva anterior", "pt": "Diapositivo anterior", "de": "Vorherige Folie", "hu": "Előző dia"},
+    "sl_next": {"en": "Next slide", "ro": "Slide-ul următor", "fr": "Diapositive suivante", "it": "Slide successiva", "es": "Diapositiva siguiente", "pt": "Diapositivo seguinte", "de": "Nächste Folie", "hu": "Következő dia"},
+    "sl_menu": {"en": "Slide menu", "ro": "Meniul slide-urilor", "fr": "Menu des diapositives", "it": "Menu delle slide", "es": "Menú de diapositivas", "pt": "Menu dos diapositivos", "de": "Folienmenü", "hu": "Diamenü"},
+    "sl_full": {"en": "Full screen (F)", "ro": "Ecran complet (F)", "fr": "Plein écran (F)", "it": "Schermo intero (F)", "es": "Pantalla completa (F)", "pt": "Ecrã inteiro (F)", "de": "Vollbild (F)", "hu": "Teljes képernyő (F)"},
+    "sl_contents": {"en": "Contents", "ro": "Cuprins", "fr": "Sommaire", "it": "Indice", "es": "Contenido", "pt": "Conteúdo", "de": "Inhalt", "hu": "Tartalom"},
+    "sl_hint": {"en": "← → navigate · F full screen · Esc close", "ro": "← → navigare · F ecran complet · Esc închide", "fr": "← → naviguer · F plein écran · Échap fermer", "it": "← → naviga · F schermo intero · Esc chiudi", "es": "← → navegar · F pantalla completa · Esc cerrar", "pt": "← → navegar · F ecrã inteiro · Esc fechar", "de": "← → blättern · F Vollbild · Esc schließen", "hu": "← → lapozás · F teljes képernyő · Esc bezárás"},
     "badge": {
         "en": "Open source · Apache-2.0 · 100 % on your computer", "ro": "Open source · Apache-2.0 · 100 % pe calculatorul tău",
         "fr": "Open source · Apache-2.0 · 100 % sur ton ordinateur", "it": "Open source · Apache-2.0 · 100 % sul tuo computer",
@@ -131,7 +139,7 @@ __FFF_COMPAT__<meta name="author" content="Alexandru-Ionuț Chiuță, Alexandru 
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:hidden}
 a{color:var(--cyan)}code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em;overflow-wrap:anywhere}
 img,video{max-width:100%}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;transform:translateY(-300%);background:var(--amber);color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{transform:none}
 nav{display:flex;gap:4px 16px;align-items:center;padding:10px max(4vw,env(safe-area-inset-left));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
 nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.2px;margin-right:auto;color:var(--ink);text-decoration:none}nav .brand img{width:28px;height:28px}
 nav .links{display:flex;gap:2px 14px;flex-wrap:wrap}nav .links a{color:var(--ink);text-decoration:none;padding:6px 4px;opacity:.85;border-bottom:2px solid transparent}nav .links a:hover{opacity:1;border-color:var(--cyan)}
@@ -216,19 +224,73 @@ footer{border-top:1px solid var(--line);padding:30px 5vw 50px;text-align:center;
 @media(max-width:560px){body{font-size:16px}.tablet{display:none}.phone{width:30%;right:3%;bottom:-6px}.hero{padding-top:34px}.btn{padding:13px 20px}th,td{padding:7px}.tabs{justify-content:flex-start;flex-wrap:nowrap}.win .bar u{display:none}ol.steps li{padding-left:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media print{nav,.aurora,.grain,.stage,.vwrap{display:none}body{background:#fff;color:#000}}
+
+/* slides mode */
+.sl-open{display:inline-flex}.sl-open:before{content:"▶";font-size:.8em;margin-inline-end:8px}
+#sl{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 50% -10%,color-mix(in srgb,var(--cyan) 14%,var(--bg)),var(--bg));color:var(--ink);font-size:clamp(14px,min(2.25vh,1.55vw),23px);line-height:1.5;outline:0}
+#sl[hidden]{display:none}
+.sl-top,.sl-bot{display:flex;align-items:center;gap:10px;padding:8px max(14px,env(safe-area-inset-left));flex:none}
+.sl-top b{font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sl-main{position:relative;flex:1;min-height:0}
+#sl_stage,#sl_meas{position:absolute;inset:0;overflow:hidden}
+#sl_meas{visibility:hidden;pointer-events:none}
+.sl-s{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(10px,2.4vh,30px) clamp(16px,6vw,84px) clamp(10px,2vh,24px);opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+html[dir=rtl] .sl-s{transform:translateX(-26px)}
+.sl-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+#sl_meas .sl-s{opacity:1;visibility:hidden;transform:none;transition:none}
+.sl-s h2{flex:none;margin:0 0 .5em;font-size:clamp(22px,4.6vh,42px);line-height:1.15}
+.sl-s h2 small{font-size:.5em;font-weight:600;color:var(--mute);margin-inline-start:.6em;white-space:nowrap}
+.sl-b{flex:1;min-height:0;overflow:auto;padding:4px 2px 6px}
+.sl-s .sub{font-size:1.05em;max-width:none;margin:0 0 .8em}
+.sl-s .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:.9em}
+.sl-s .card{padding:1em 1.1em;border-radius:16px}.sl-s .card:hover{transform:none}
+.sl-s .card svg.ic{width:2em;height:2em;margin-bottom:.4em}
+.sl-s table{font-size:1em}.sl-s th,.sl-s td{padding:.45em .7em}
+.sl-s .tw{margin:0 0 .8em}
+.sl-s pre{font-size:.82em;padding:.8em}
+.sl-s dl{margin:0}.sl-s dt{margin-top:.7em}
+.sl-s ol.steps{margin:0 0 .8em;gap:.6em}.sl-s ol.steps li{padding:.7em .9em .7em 3.4em}
+.sl-s details{margin:.5em 0}
+.sl-s .stage{max-width:min(100%,calc(var(--imgh,60vh)*1.4));margin:.3em auto 0;padding-bottom:0}.sl-s .stage .main{transform:none}.sl-s .dev.float1,.sl-s .dev.float2{animation:none}
+.sl-s.cover{align-items:center;justify-content:center;text-align:center}
+.sl-s.cover .sl-b{flex:none;display:flex;flex-direction:column;align-items:center;overflow:visible}
+.sl-s.cover h1{font-size:clamp(28px,7.5vh,64px);line-height:1.1;margin:.3em 0;max-width:16em;background:linear-gradient(120deg,var(--ink) 20%,var(--cyan) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sl-s.cover .logo{width:min(150px,22vh);height:auto}
+.sl-s.cover .lead{max-width:44em;color:var(--mute);margin:0 0 .6em}
+.sl-b.img{display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.sl-s .win{display:inline-block;width:auto;max-width:100%;flex:0 1 auto;min-height:0}
+.sl-s .win img{width:auto;max-width:100%;height:auto;max-height:var(--imgh,60vh);aspect-ratio:auto;margin:0 auto}
+.sl-s .cap{margin:.7em auto 0;text-align:center;color:var(--mute);max-width:50em;min-height:0}
+.sl-s video{max-height:var(--imgh,60vh);max-width:100%;width:auto;aspect-ratio:16/9;background:#000;border-radius:12px;display:block;margin:0 auto}
+.sl-bot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#sl_bar{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}#sl_bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width .3s}
+html[dir=rtl] #sl_bar i{margin-inline-start:auto}
+#sl_cnt{min-width:5.5em;text-align:center;color:var(--mute);font-size:14px;direction:ltr}
+#sl_hint{position:absolute;left:0;right:0;bottom:2px;margin:0;text-align:center;font-size:11.5px;color:var(--mute);opacity:.7;pointer-events:none}
+html[dir=rtl] #sl_pv svg,html[dir=rtl] #sl_nx svg{transform:scaleX(-1)}
+#sl_menu{position:absolute;z-index:3;top:0;bottom:0;inset-inline-start:0;width:min(86vw,320px);overflow:auto;background:var(--s);border-inline-end:1px solid var(--line);padding:12px;box-shadow:var(--sh)}
+#sl_menu[hidden]{display:none}
+#sl_menu b{display:block;margin:2px 6px 8px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+#sl_list{list-style:none;margin:0;padding:0;counter-reset:m}
+#sl_list button{display:flex;gap:10px;width:100%;text-align:start;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer}
+#sl_list button:hover{background:var(--s2)}#sl_list button[aria-current=true]{background:color-mix(in srgb,var(--cyan) 16%,var(--s));font-weight:700}
+#sl_list em{font-style:normal;color:var(--mute);min-width:2em;font-size:13px;padding-top:1px}
+@media(max-width:560px){#sl_hint{display:none}#sl_l{max-width:34vw}.sl-s{padding-inline:14px}}
+@media print{#sl{display:none}}
 </style></head><body class="no-js">
 <a class="skip" href="#start" data-n="skip"></a>
 <nav><a class="brand" href="#top"><img src="cartacolibri-mark.png" alt="" width="28" height="28">CartaColibri</a>
 <div class="links"><a href="#tour" id="n_tour"></a><a href="#start" id="n_start"></a><a href="#features" id="n_features"></a><a href="#faq" id="n_faq"></a><a href="#privacy" id="n_privacy"></a><a href="#download" id="n_download"></a></div>
+<button class="ib" id="sl_nav" type="button" data-nlabel="sl_open" aria-label="Slides"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
 <button class="ib" id="th" type="button" data-nlabel="theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <select id="l" aria-label="Language"></select></nav>
 <header class="hero" id="top"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
 <span class="badge" data-n="badge"></span>
 <img class="logo" src="cartacolibri-mark.png" alt="" width="150" height="150">
 <h1 id="tagline"></h1><p class="lead" id="intro"></p>
-<a class="btn a" href="#download" id="dl"></a><a class="btn g" href="#tour" id="h_first_btn"></a><a class="btn g" href="__REPO__">GitHub</a>
+<a class="btn a" href="#download" id="dl"></a><a class="btn g" href="#tour" id="h_first_btn"></a><a class="btn g" href="__REPO__">GitHub</a><button class="btn g sl-open" id="sl_open" type="button" data-n="sl_open"></button>
 <p id="dl_sub" style="font-size:15px;color:var(--mute);margin:6px 0 0"></p>
-<ul class="stats"><li><b>8</b><span data-n="st_lang"></span></li><li><b>14</b><span data-n="st_tasks"></span></li><li><b>0</b><span data-n="st_cloud"></span></li><li><b>100%</b><span data-n="st_local"></span></li></ul>
+<ul class="stats"><li><b>27</b><span data-n="st_lang"></span></li><li><b>14</b><span data-n="st_tasks"></span></li><li><b>0</b><span data-n="st_cloud"></span></li><li><b>100%</b><span data-n="st_local"></span></li></ul>
 <div class="stage" id="stage">
 <div class="win main"><div class="bar"><i></i><i></i><i></i><u>127.0.0.1:8765</u></div><img id="hero_img" alt="" width="1360" height="820" fetchpriority="high" decoding="async"></div>
 <div class="dev tablet float2" id="hero_tab"><img id="hero_t" alt="" loading="lazy" decoding="async"></div>
@@ -337,7 +399,7 @@ const tp=$('tutpdf');tp.textContent='📄 '+D.tut[L];tp.href='media/CartaColibri
 $('hero_img').src='img/'+MI(L)+'-2.webp';$('hero_img').alt=X.alt_desktop[L];
 for(const [id,f,a] of [['hero_t','t1','alt_tablet'],['hero_p','m1','alt_phone'],['dv_t','t1','alt_tablet'],['dv_p','m2','alt_phone'],['dv_d','1','alt_desktop']]){const e=$(id);e.alt=X[a][L];e.src='img/'+MI(L)+'-'+f+'.webp';e.onerror=()=>{(e.closest('.dev')||e).style.display='none'};e.onload=()=>{(e.closest('.dev')||e).style.display=''}}
 const v=$('vid');v.innerHTML='';const pv=v.paused;v.poster='video/'+M(L)+'-demo.jpg';v.src='video/'+M(L)+'-demo.mp4';v.setAttribute('aria-label',X.h_video[L]);v.onerror=()=>{const s=$('video');if(s)s.style.display='none'};v.load();
-$('dl_sub').innerHTML=D.dl_sub[L];$('dl_sub2').innerHTML=D.dl_sub[L];buildTabs();show(cur,true);icons();addCopy()}
+$('dl_sub').innerHTML=D.dl_sub[L];$('dl_sub2').innerHTML=D.dl_sub[L];buildTabs();show(cur,true);icons();addCopy();if(typeof slidesOn!=='undefined'&&slidesOn)slRebuild()}
 sel.onchange=()=>{L=sel.value;try{localStorage.setItem('cc.lang',L)}catch(e){}go()};
 /* reveal + autoplay only while the tour is visible */
 const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
@@ -346,6 +408,87 @@ if('IntersectionObserver'in window){new IntersectionObserver(es=>{inView=es[0].i
 /* gentle pointer tilt on the hero (desktop only) */
 const st=$('stage');if(matchMedia('(hover:hover) and (min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const m=st.querySelector('.main');
 st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.transform='rotateX('+(3-y*5)+'deg) rotateY('+(-2+x*6)+'deg)'});st.addEventListener('pointerleave',()=>m.style.transform='')}
+
+/* slides: the page as a PowerPoint-style deck. Built from the live DOM, fitted to the screen:
+   grids, tables (header repeated on each slide), FAQ, glossary and lists are split over as many slides as the screen needs. */
+let slidesOn=false,slides=[],si=0,opener=null,slTimer=null;
+const SL=document.createElement('div');SL.id='sl';SL.hidden=true;SL.tabIndex=-1;SL.setAttribute('role','dialog');SL.setAttribute('aria-modal','true');
+const ICO=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+SL.innerHTML='<div class="sl-top"><button class="ib" id="sl_mb" type="button" data-nlabel="sl_menu" aria-expanded="false" aria-controls="sl_menu">'+ICO('<path d="M4 6h16M4 12h16M4 18h16"/>')+'</button><b id="sl_ttl"></b><span style="flex:1"></span><select id="sl_l" aria-label="Language"></select><button class="ib" id="sl_fb" type="button" data-nlabel="sl_full">'+ICO('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v-5h-5"/>')+'</button><button class="ib" id="sl_x" type="button" data-nlabel="sl_close">'+ICO('<path d="M6 6l12 12M18 6 6 18"/>')+'</button></div>'+
+'<div class="sl-main"><div id="sl_menu" role="navigation" hidden><b data-n="sl_contents"></b><ol id="sl_list"></ol></div><div id="sl_stage"></div><div id="sl_meas" aria-hidden="true"></div></div>'+
+'<div class="sl-bot"><button class="ib" id="sl_pv" type="button" data-nlabel="sl_prev">'+ICO('<path d="m15 5-7 7 7 7"/>')+'</button><div id="sl_bar"><i></i></div><span id="sl_cnt"></span><button class="ib" id="sl_nx" type="button" data-nlabel="sl_next">'+ICO('<path d="m9 5 7 7-7 7"/>')+'</button></div><p id="sl_hint" data-n="sl_hint"></p>';
+document.body.appendChild(SL);
+$('sl_l').innerHTML=sel.innerHTML;
+function slClone(n){const c=n.cloneNode(true);const f=e=>{e.removeAttribute('id');e.classList.remove('rv','in')};f(c);c.querySelectorAll('[id],.rv').forEach(f);c.querySelectorAll('.cp').forEach(e=>e.remove());if(c.tagName==='DETAILS')c.open=true;c.querySelectorAll('details').forEach(e=>e.open=true);c.querySelectorAll('[style*="display: none"],[style*="display:none"]').forEach(e=>e.remove());return c}
+function slBuild(){
+const st=$('sl_stage'),me=$('sl_meas');st.innerHTML='';me.innerHTML='';slides=[];
+const H=st.clientHeight;st.style.setProperty('--imgh',Math.max(120,H-250)+'px');me.style.setProperty('--imgh',Math.max(120,H-250)+'px');
+let title='',key='',slide=null,body=null,gi=0;
+const mk=(k,t,cls)=>{const s=document.createElement('section');s.className='sl-s'+(cls?' '+cls:'');s.dataset.k=k;s.dataset.t=t;s.setAttribute('aria-label',t);if(cls!=='cover'){const h=document.createElement('h2');h.textContent=t;s.appendChild(h)}const b=document.createElement('div');b.className='sl-b';s.appendChild(b);me.appendChild(s);slides.push(s);return s};
+const open=(k,t,cls)=>{slide=mk(k,t,cls);body=slide.lastChild;return body};
+const fits=()=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
+const atom=n=>{if(!slide)open(key,title);const c=slClone(n);body.appendChild(c);if(!fits()&&body.children.length>1){c.remove();open(key,title);body.appendChild(c)}};
+const chunk=(items,mkBox,hostOf)=>{if(!slide)open(key,title);let done=0,box=mkBox(0),host=hostOf(box);body.appendChild(box);
+for(const it of items){host.appendChild(slClone(it));if(fits()){done++;continue}
+if(host.children.length>1){host.lastChild.remove();open(key,title);box=mkBox(done);host=hostOf(box);body.appendChild(box);host.appendChild(slClone(it))}
+else if(body.children.length>1){box.remove();open(key,title);body.appendChild(box)}
+done++}};
+const shallow=(n,off)=>{const c=n.cloneNode(false);c.removeAttribute('id');c.classList.remove('rv','in');if(off&&n.tagName==='OL')c.style.counterReset='s '+off;return c};
+const walk=el=>{for(const n of [...el.children]){
+if(n.tagName==='H2'){title=n.textContent;key=(el.closest('section')||n).id+'#'+(gi++);slide=null;continue}
+if(n.matches('.grid')){chunk([...n.children],o=>shallow(n),b=>b);continue}
+if(n.matches('.tw')){const tb=n.querySelector('tbody'),th=n.querySelector('thead');if(!tb||!tb.children.length)continue;chunk([...tb.children],()=>{const w=shallow(n),t=document.createElement('table'),h=th?slClone(th):null,b=document.createElement('tbody');if(h)t.appendChild(h);t.appendChild(b);w.appendChild(t);return w},w=>w.querySelector('tbody'));continue}
+if(n.tagName==='DL'){const pairs=[];let cur=null;for(const x of n.children){if(x.tagName==='DT'){cur=document.createElement('div');cur.className='pair';pairs.push(cur)}if(cur)cur.appendChild(x.cloneNode(true))}chunk(pairs,()=>shallow(n),b=>b);continue}
+if(n.tagName==='UL'||n.tagName==='OL'){if(n.children.length)chunk([...n.children],o=>shallow(n,o),b=>b);continue}
+if(n.querySelector('details')&&!n.matches('details')){chunk([...n.children],()=>shallow(n),b=>b);continue}
+if(!n.matches('.cb,.flow,.note,.stage')&&n.querySelector('h2,.grid,.tw,dl,ul,ol')){walk(n);continue}
+if(!n.textContent.trim()&&!n.querySelector('img,svg,video'))continue;
+atom(n)}};
+/* cover */
+{const cov=open('top',$('tagline').textContent,'cover');for(const q of ['.badge','.hero .logo','#tagline','#intro','.stats']){const e=document.querySelector(q);if(e)cov.appendChild(slClone(e))}
+const bs=document.createElement('p');bs.innerHTML='<a class="btn a" href="#download"></a>';bs.firstChild.textContent=D.dl[L];bs.firstChild.onclick=()=>slOff();cov.appendChild(bs);
+const dlb=cov.querySelector('.btn');dlb.href='__REPO__/releases';dlb.target='_blank';dlb.rel='noopener'}
+for(const sec of document.querySelectorAll('main > section')){title='';key=sec.id;slide=null;gi=0;
+if(sec.id==='tour'){const tt=sec.querySelector('h2').textContent;for(let n=1;n<=19;n++){const b=open('tour',n+' · '+X['t'+n][L]);slide.dataset.np='1';slide.dataset.m=tt;b.className='sl-b img';b.innerHTML='<div class="win"><div class="bar"><i></i><i></i><i></i><u>127.0.0.1:8765</u></div><img alt="" loading="lazy" decoding="async"></div><p class="cap"></p>';const im=b.querySelector('img');im.src='img/'+MI(L)+'-'+n+'.webp';im.alt=X['c'+n][L];b.querySelector('.cap').textContent=X['c'+n][L]}continue}
+if(sec.id==='video'){const v=$('vid'),b=open('video',sec.querySelector('h2').textContent);b.className='sl-b img';const nv=document.createElement('video');nv.controls=true;nv.playsInline=true;nv.preload='none';nv.poster=v.poster;nv.src=v.src;nv.setAttribute('aria-label',v.getAttribute('aria-label')||'');b.appendChild(nv);const pdf=$('tutpdf');if(pdf){const a=slClone(pdf);a.style.marginTop='.8em';b.appendChild(a)};slide.dataset.np='1';continue}
+walk(sec)}
+/* titles with k/n, move the finished slides to the stage */
+const cnt={};slides.forEach(s=>cnt[s.dataset.k]=(cnt[s.dataset.k]||0)+1);const seen={};
+for(const s of slides){const k=s.dataset.k;seen[k]=(seen[k]||0)+1;const h=s.querySelector('h2');if(h&&cnt[k]>1&&!s.dataset.np){const m=document.createElement('small');m.textContent=seen[k]+'/'+cnt[k];h.appendChild(m)}
+if(!seen['_'+k]){seen['_'+k]=1;s.dataset.first='1'}}
+slides.forEach(s=>st.appendChild(s));me.innerHTML='';
+/* menu: one entry per heading */
+const list=$('sl_list');list.innerHTML='';slides.forEach((s,i)=>{if(!s.dataset.first)return;const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML='<em></em><span></span>';b.firstChild.textContent=i+1;b.lastChild.textContent=s.dataset.m||s.dataset.t;b.onclick=()=>{slGo(i);slMenu(false)};li.appendChild(b);list.appendChild(li)});
+}
+function slGo(i,quiet){si=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('on',j===si);s.setAttribute('aria-hidden',j!==si);if(j!==si)s.querySelectorAll('video').forEach(v=>v.pause())});
+const s=slides[si];$('sl_ttl').textContent=(s.dataset.m||'CartaColibri')+(s.dataset.k==='top'?'':' · '+s.dataset.t);$('sl_cnt').textContent=(si+1)+' / '+slides.length;$('sl_bar').firstChild.style.width=((si+1)/slides.length*100)+'%';
+$('sl_pv').disabled=si===0;$('sl_nx').disabled=si===slides.length-1;$('sl_pv').style.opacity=si===0?.35:1;$('sl_nx').style.opacity=si===slides.length-1?.35:1;
+document.querySelectorAll('#sl_list button').forEach(b=>{const cur=+b.dataset.i<=si&&(!b.parentNode.nextSibling||+b.parentNode.nextSibling.firstChild.dataset.i>si);b.setAttribute('aria-current',cur);if(cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
+if(!quiet)try{history.replaceState(null,'','#slides/'+(si+1))}catch(e){}}
+function slMenu(on){const m=$('sl_menu');m.hidden=on===undefined?!m.hidden:!on;$('sl_mb').setAttribute('aria-expanded',!m.hidden)}
+function slOn(at){if(slidesOn)return;slidesOn=true;opener=document.activeElement;SL.hidden=false;document.body.style.overflow='hidden';
+for(const e of document.querySelectorAll('body > :not(#sl):not(script)'))e.inert=true;
+$('sl_l').value=L;slBuild();slGo(at||0,!at&&false);SL.focus()}
+function slOff(){if(!slidesOn)return;slidesOn=false;slides.forEach(s=>s.querySelectorAll('video').forEach(v=>v.pause()));SL.hidden=true;document.body.style.overflow='';
+for(const e of document.querySelectorAll('body > [inert]'))e.inert=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(opener&&opener.focus)opener.focus()}
+function slRebuild(){if(!slidesOn)return;const s=slides[si],k=s&&s.dataset.k,off=slides.filter(x=>x.dataset.k===k).indexOf(s);$('sl_l').value=L;slBuild();let j=slides.findIndex(x=>x.dataset.k===k);if(j<0)j=0;else j=Math.min(j+Math.max(0,off),slides.length-1);slGo(j,true)}
+const slDir=()=>root.dir==='rtl'?-1:1;
+$('sl_open').onclick=()=>slOn(0);$('sl_nav').onclick=()=>slOn(0);$('sl_x').onclick=slOff;$('sl_mb').onclick=()=>slMenu();
+$('sl_pv').onclick=()=>slGo(si-1);$('sl_nx').onclick=()=>slGo(si+1);
+$('sl_fb').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(SL.requestFullscreen)SL.requestFullscreen().catch(()=>{})};
+$('sl_l').onchange=()=>{L=$('sl_l').value;try{localStorage.setItem('cc.lang',L)}catch(e){}go()};
+document.addEventListener('keydown',e=>{if(!slidesOn||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target&&e.target.tagName;if(t==='SELECT'||t==='VIDEO')return;const k=e.key;
+if(k==='Escape'){e.preventDefault();if(!$('sl_menu').hidden)slMenu(false);else if(!document.fullscreenElement)slOff()}
+else if(k==='ArrowRight'||k==='PageDown'||(k===' '&&t!=='BUTTON')){e.preventDefault();slGo(si+(k==='ArrowRight'?slDir():1))}
+else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();slGo(si-(k==='ArrowLeft'?slDir():1))}
+else if(k==='Home'){e.preventDefault();slGo(0)}else if(k==='End'){e.preventDefault();slGo(slides.length-1)}
+else if(k==='f'||k==='F'){$('sl_fb').click()}else if(k==='m'||k==='M'){slMenu()}});
+{let x0=null;const stg=$('sl_stage');stg.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+stg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)slGo(si+(dx<0?1:-1)*slDir())},{passive:true})}
+addEventListener('resize',()=>{clearTimeout(slTimer);slTimer=setTimeout(slRebuild,250)});
+addEventListener('popstate',()=>{});
+{const m=/^#slides(?:\/(\d+))?$/.exec(location.hash);if(m)addEventListener('load',()=>setTimeout(()=>slOn(Math.max(0,(+m[1]||1)-1)),400))}
 go();
 </script></body></html>
 """

@@ -1,4 +1,12 @@
 {
+ "u:dp_saving": "Saving…",
+ "u:dp_star": "Star this document",
+ "u:dp_tag_ph": "Add a tag",
+ "u:dp_tags": "Tags",
+ "u:drop": "Drop files or whole folders here",
+ "u:drop_note": "Dropped folders are copied into CartaColibri. To follow a folder that changes, type its path instead.",
+ "u:drop_overlay": "Drop files or folders to add them to your library",
+ "u:ds_btn": "Dossier",
  "u:ds_dates": "Dates",
  "u:ds_money": "Amounts",
  "u:ds_need": "Type a word or name in the search box first.",
@@ -60,13 +68,5 @@
  "u:fd_lead": "Subscribe to a site’s feed. New posts are saved as notes you can search.",
  "u:fd_none": "No feeds yet.",
  "u:fd_opml_done": "{n} new feeds added.",
- "u:fd_opml_in": "Import OPML",
- "u:fd_opml_out": "Export OPML",
- "u:fd_ph": "Feed address, https://…",
- "u:fd_poll": "Check now",
- "u:fd_polling": "Checking your feeds…",
- "u:fd_result": "{new} new items from {ok} feeds; {bad} could not be reached.",
- "u:fd_rm": "Unsubscribe from {x}",
- "u:feeds": "News feeds",
- "u:fetch": "RAG-fetch"
+ "u:fd_opml_in": "Import OPML"
 }

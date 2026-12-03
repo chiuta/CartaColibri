@@ -255,7 +255,7 @@ Vulnerabilitatem invenisti? Quaeso, eam privatim refer, ut in [SECURITY.md](../.
 
 ## Licentia et grates
 
-CartaColibri sub **licentia Apache-2.0** editur. Est exsecutio Rust clean-room: cum instrumento [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) per solam portam HTTP publicam eius loquitur et nihil codicis eius continet. Stratum indicis et quaestionis morem in manuali publico DocFetcher descriptum sequitur; nullus codex DocFetcher adhibetur. Navigatrum web-grab in webview ipsius systematis operativi aedificatum est et nullum codicem Falkon continet.
+CartaColibri sub **licentia MIT** editur. Est exsecutio Rust clean-room: cum instrumento [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) per solam portam HTTP publicam eius loquitur et nihil codicis eius continet. Stratum indicis et quaestionis morem in manuali publico DocFetcher descriptum sequitur; nullus codex DocFetcher adhibetur. Navigatrum web-grab in webview ipsius systematis operativi aedificatum est et nullum codicem Falkon continet.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (coauctor)
 

@@ -1,4 +1,12 @@
 {
+ "u:res_hint": "Press Enter or double-click a result to read the document.",
+ "u:results_n": "results",
+ "u:retry": "Try again",
+ "u:rg_from": "Documents from",
+ "u:rg_to": "to",
+ "u:rm_aria": "Remove folder {x} from the library",
+ "u:run": "Run",
+ "u:running": "Working…",
  "u:save_fmt": "File type",
  "u:save_out": "Save result to outputs/",
  "u:saved": "Saved",
@@ -60,13 +68,5 @@
  "u:td_glossary": "Explain the key terms the documents use.",
  "u:td_letters": "Read letters (also handwritten ones) and keep only what happened: who, what, when, where. Greetings, feelings and opinions are left out.",
  "u:td_outline": "Give the structure: headings and main points.",
- "u:td_quiz": "Write a short quiz with the answers at the end.",
- "u:td_summarize": "A short overview of what the documents say.",
- "u:td_synthesize": "Combine several documents into one answer.",
- "u:td_timeline": "List the events in date order.",
- "u:td_translate": "Translate the documents into the language you type below.",
- "u:text_size": "Larger text",
- "u:theme_auto": "Theme: automatic (click to change)",
- "u:theme_dark": "Theme: dark (click to change)",
- "u:theme_light": "Theme: light (click to change)"
+ "u:td_quiz": "Write a short quiz with the answers at the end."
 }

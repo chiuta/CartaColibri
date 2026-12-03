@@ -1,4 +1,12 @@
 {
+ "u:cf_btn": "Conflicts",
+ "u:cf_none": "No sentences with clashing numbers or dates were found.",
+ "u:ch_btn": "What's new",
+ "u:ch_hist": "Chat history",
+ "u:ch_hist_bad": "That file is not a chat history.",
+ "u:ch_hist_big": "The file is too big.",
+ "u:ch_hist_clear": "Delete all",
+ "u:ch_hist_clear_q": "Delete every saved chat from this browser?",
  "u:ch_hist_del": "Delete this conversation",
  "u:ch_hist_empty": "Your conversations will appear here.",
  "u:ch_hist_export": "Export history",
@@ -60,13 +68,5 @@
  "u:dp_panel": "Document details",
  "u:dp_related": "Related documents",
  "u:dp_rm_tag": "Remove tag {x}",
- "u:dp_saved": "Note saved",
- "u:dp_saving": "Saving…",
- "u:dp_star": "Star this document",
- "u:dp_tag_ph": "Add a tag",
- "u:dp_tags": "Tags",
- "u:drop": "Drop files or whole folders here",
- "u:drop_note": "Dropped folders are copied into CartaColibri. To follow a folder that changes, type its path instead.",
- "u:drop_overlay": "Drop files or folders to add them to your library",
- "u:ds_btn": "Dossier"
+ "u:dp_saved": "Note saved"
 }

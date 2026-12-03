@@ -51,7 +51,7 @@
  "d0330": "What's new",
  "d0331": "What's new lists the documents added or changed since a date.",
  "d0332": "Press “What's new”, pick a date and see the documents added or modified since then, newest first. On the command line: `changes --since DATE`; `digest` reports only what is new for a saved search.",
- "d0333": "Open source · MIT · 100 % on your computer",
+ "d0333": "Open source · Apache-2.0 · 100 % on your computer",
  "d0334": "languages",
  "d0335": "AI tasks",
  "d0336": "bytes sent to a cloud",

@@ -255,7 +255,7 @@ Bir güvenlik açığı mı buldun? Lütfen [SECURITY.md](../../SECURITY.md) iç
 
 ## Lisans ve katkıda bulunanlar
 
-CartaColibri **Apache-2.0 lisansı** ile yayımlanmıştır. Bu, clean-room bir Rust uygulamasıdır: [Colibrì](https://github.com/JustVugg/colibri) motoruyla (JustVugg, Apache-2.0) yalnızca herkese açık HTTP ağ geçidi üzerinden konuşur ve onun hiçbir kodunu içermez. Dizin ve arama katmanı DocFetcher’ın herkese açık kılavuzunda anlatılan davranışı izler; DocFetcher kodu kullanılmamıştır. web-grab tarayıcısı işletim sisteminin kendi webview bileşeni üzerine kuruludur ve hiçbir Falkon kodu içermez.
+CartaColibri **MIT lisansı** ile yayımlanmıştır. Bu, clean-room bir Rust uygulamasıdır: [Colibrì](https://github.com/JustVugg/colibri) motoruyla (JustVugg, Apache-2.0) yalnızca herkese açık HTTP ağ geçidi üzerinden konuşur ve onun hiçbir kodunu içermez. Dizin ve arama katmanı DocFetcher’ın herkese açık kılavuzunda anlatılan davranışı izler; DocFetcher kodu kullanılmamıştır. web-grab tarayıcısı işletim sisteminin kendi webview bileşeni üzerine kuruludur ve hiçbir Falkon kodu içermez.
 
 **Alexandru-Ionuț Chiuță** · **Alexandru Dumbrava** (ortak yazar)
 

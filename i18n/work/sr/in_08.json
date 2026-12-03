@@ -1,4 +1,12 @@
 {
+ "u:fd_opml_out": "Export OPML",
+ "u:fd_ph": "Feed address, https://…",
+ "u:fd_poll": "Check now",
+ "u:fd_polling": "Checking your feeds…",
+ "u:fd_result": "{new} new items from {ok} feeds; {bad} could not be reached.",
+ "u:fd_rm": "Unsubscribe from {x}",
+ "u:feeds": "News feeds",
+ "u:fetch": "RAG-fetch",
  "u:fields_ph": "Fields to extract, comma-separated (parties, value, deadline…)",
  "u:filters": "Filters",
  "u:fmt_csv": "CSV: opens in a spreadsheet",
@@ -60,13 +68,5 @@
  "u:indexing": "Reading your documents…",
  "u:indexing_files": "Indexing {seen}/{total} files",
  "u:indexing_keep": "You can keep working while this runs.",
- "u:indexing_n": "{n} files read so far",
- "u:indexing_of": "{n} of {t} files",
- "u:k_add": "Add a folder",
- "u:k_big": "Larger or normal text",
- "u:k_carta": "Open or close RAG-CARTA",
- "u:k_close": "Close a window",
- "u:k_date": "date",
- "u:k_email": "e-mail",
- "u:k_help": "Show this list"
+ "u:indexing_n": "{n} files read so far"
 }
