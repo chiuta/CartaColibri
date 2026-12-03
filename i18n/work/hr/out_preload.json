@@ -1,0 +1,12 @@
+{
+"u:tp_call": "poziv modela {i}",
+"u:tp_docs": "{n} dokumenata · {c} znakova",
+"u:tp_local": "Sve ostaje na tvojem računalu. Veći odabiri traju dulje.",
+"u:tp_s1": "Čitanje dokumenata",
+"u:tp_s2": "Odabir odlomaka i izrada konteksta",
+"u:tp_s3": "AI model piše odgovor",
+"u:tp_s4": "Provjera citata",
+"u:tp_time": "proteklo {t}",
+"u:tp_title": "Priprema tvojeg odgovora",
+"u:h_ocr": "OCR pretvara skenirane stranice i fotografije teksta u tekst koji se može pretraživati; potreban mu je LegatorOCR ili tesseract. Ova dva okvira vrijede samo za slike koje povučeš ili odabereš pod „Učitaj u biblioteku”: „TXT” sprema prepoznati tekst kao name.ocr.txt, „PDF s mogućnošću pretraživanja” sprema kopiju slike kao name.ocr.pdf s nevidljivim slojem teksta. Oba se pohranjuju u CartaColibrijevu mapu za učitavanje i indeksiraju se. Mape dodane putanjom ne utječu na to."
+}

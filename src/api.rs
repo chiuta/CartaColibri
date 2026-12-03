@@ -692,6 +692,7 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             }
         }
         ("GET", "progress") => progress_json(&lib.home.to_string_lossy()),
+        ("GET", "task_progress") => carta::task_progress(),
         ("GET", "search") => {
             let f = Filter {
                 ext: csv(&r.query, "ext"),
@@ -776,6 +777,11 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
                         .unwrap_or_default(),
                 ),
             };
+            let _progress = carta::task_begin(
+                docs.len(),
+                docs.iter().map(|d| d.chars.max(0) as u64).sum(),
+                j["verify"].as_bool().unwrap_or(false),
+            );
             let be = if j["mock"].as_bool().unwrap_or(false) {
                 carta::Backend::mock()
             } else {

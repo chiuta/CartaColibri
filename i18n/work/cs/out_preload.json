@@ -1,0 +1,12 @@
+{
+"u:tp_call": "volání modelu {i}",
+"u:tp_docs": "{n} dokumentů · {c} znaků",
+"u:tp_local": "Vše zůstává na tvém počítači. Větší výběr trvá déle.",
+"u:tp_s1": "Čtení dokumentů",
+"u:tp_s2": "Výběr pasáží a sestavování kontextu",
+"u:tp_s3": "Model AI píše odpověď",
+"u:tp_s4": "Kontrola citací",
+"u:tp_time": "uplynulo {t}",
+"u:tp_title": "Připravuji tvou odpověď",
+"u:h_ocr": "OCR převádí naskenované stránky a fotografie textu na prohledávatelný text; vyžaduje LegatorOCR nebo tesseract. Tato dvě políčka se týkají jen obrázků, které přetáhneš nebo vybereš v části „Nahrát do knihovny“: „TXT“ uloží rozpoznaný text jako name.ocr.txt, „prohledávatelné PDF“ uloží kopii obrázku jako name.ocr.pdf s neviditelnou textovou vrstvou. Obojí se ukládá do složky nahrávání CartaColibri a indexuje se. Složky přidané podle cesty se tím neovlivní."
+}

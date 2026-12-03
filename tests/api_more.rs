@@ -1035,6 +1035,25 @@ fn the_handwriting_switch_needs_a_real_yes_or_no() {
 }
 
 #[test]
+fn task_progress_reports_stage_and_calls_of_a_finished_run() {
+    let (s, ids) = indexed();
+    let idle = get(&s, "/carta/task_progress").json();
+    assert_eq!(idle["running"], false);
+    let r = post(
+        &s,
+        "/carta/run",
+        json!({"task": "summarize", "ids": [ids["contract.txt"]], "mock": true}),
+    );
+    assert_eq!(r.code, 200, "{}", r.text());
+    let p = get(&s, "/carta/task_progress").json();
+    assert_eq!(p["running"], false, "the run is over");
+    assert_eq!(p["docs"], 1);
+    assert!(p["stage"].as_u64().unwrap() >= 3, "{p}");
+    assert!(p["calls_done"].as_u64().unwrap() >= 1, "{p}");
+    assert_eq!(p["calls_started"], p["calls_done"], "{p}");
+}
+
+#[test]
 fn translation_bundles_are_served_for_the_new_languages_only() {
     let s = start();
     for code in ["uk", "yi", "la", "rue", "crh"] {

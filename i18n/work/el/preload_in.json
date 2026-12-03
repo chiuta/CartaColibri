@@ -1,0 +1,12 @@
+{
+"u:tp_call": "model call {i}",
+"u:tp_docs": "{n} documents · {c} characters",
+"u:tp_local": "Everything stays on your computer. Large selections take longer.",
+"u:tp_s1": "Reading the documents",
+"u:tp_s2": "Selecting passages and building the context",
+"u:tp_s3": "The AI model is writing the answer",
+"u:tp_s4": "Checking the citations",
+"u:tp_time": "elapsed {t}",
+"u:tp_title": "Preparing your answer",
+"u:h_ocr": "OCR turns scanned pages and photos of text into searchable text; it needs LegatorOCR or tesseract. These two boxes apply only to pictures you drop or choose under “Upload to library”: “TXT” saves the recognised text as name.ocr.txt, “searchable PDF” saves a copy of the picture as name.ocr.pdf with an invisible text layer. Both are stored in CartaColibri’s upload folder and indexed. Folders added by path are not affected."
+}

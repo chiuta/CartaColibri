@@ -1,0 +1,12 @@
+{
+"u:tp_call": "model çağrısı {i}",
+"u:tp_docs": "{n} belge · {c} karakter",
+"u:tp_local": "Her şey bilgisayarında kalır. Büyük seçimler daha uzun sürer.",
+"u:tp_s1": "Belgeler okunuyor",
+"u:tp_s2": "Pasajlar seçiliyor ve bağlam oluşturuluyor",
+"u:tp_s3": "Yapay zekâ modeli yanıtı yazıyor",
+"u:tp_s4": "Alıntılar denetleniyor",
+"u:tp_time": "geçen süre {t}",
+"u:tp_title": "Yanıtın hazırlanıyor",
+"u:h_ocr": "OCR, taranmış sayfaları ve metin fotoğraflarını aranabilir metne dönüştürür; LegatorOCR veya tesseract gerekir. Bu iki kutu yalnızca “Kitaplığa yükle” altında bıraktığın veya seçtiğin resimler için geçerlidir: “TXT”, tanınan metni name.ocr.txt olarak kaydeder, “aranabilir PDF” ise resmin bir kopyasını görünmez bir metin katmanıyla name.ocr.pdf olarak kaydeder. İkisi de CartaColibri’nin yükleme klasöründe saklanır ve dizinlenir. Yol belirterek eklenen klasörler etkilenmez."
+}

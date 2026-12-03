@@ -1,0 +1,12 @@
+{
+"u:tp_call": "vocatio exemplaris {i}",
+"u:tp_docs": "{n} documenta · {c} litterae",
+"u:tp_local": "Omnia in computatro tuo manent. Magnae selectiones diutius durant.",
+"u:tp_s1": "Documenta leguntur",
+"u:tp_s2": "Loci eliguntur et contextus struitur",
+"u:tp_s3": "Exemplar intellegentiae artificialis responsum scribit",
+"u:tp_s4": "Citationes examinantur",
+"u:tp_time": "tempus peractum {t}",
+"u:tp_title": "Responsum tuum paratur",
+"u:h_ocr": "OCR paginas scrutatas et imagines textus in textum quaerendum convertit; LegatorOCR vel tesseract requirit. Hae duae arculae ad imagines tantum pertinent, quas sub “Upload to library” trahis vel eligis: “TXT” textum agnitum ut name.ocr.txt servat, “searchable PDF” exemplar imaginis ut name.ocr.pdf cum strato textus invisibili servat. Ambo in plico impositionum CartaColibri reponuntur et indicantur. Plici via additi non afficiuntur."
+}

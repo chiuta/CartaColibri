@@ -1,4 +1,13 @@
 {
+ "u:wg_done": "Saved to your library",
+ "u:wg_go": "Grab the page",
+ "u:wg_h": "Web grab",
+ "u:wg_html": "Self-contained HTML",
+ "u:wg_lead": "Paste a page address and save the page itself — with its images and styles — into your library, where you can search it.",
+ "u:wg_mhtml": "Single file (MHTML)",
+ "u:wg_open": "Open the web-grab browser",
+ "u:wg_open_ok": "The web-grab browser is opening — it may take a moment.",
+ "u:wg_ph": "https://example.org/article",
  "x:cli_ask_folder": "Which folder holds your documents?",
  "x:cli_do_doctor": "check that everything works",
  "x:cli_do_search": "search your documents",

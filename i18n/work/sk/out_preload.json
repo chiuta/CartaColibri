@@ -1,0 +1,12 @@
+{
+"u:tp_call": "volanie modelu {i}",
+"u:tp_docs": "{n} dokumentov · {c} znakov",
+"u:tp_local": "Všetko zostáva na tvojom počítači. Väčšie výbery trvajú dlhšie.",
+"u:tp_s1": "Čítanie dokumentov",
+"u:tp_s2": "Výber pasáží a zostavenie kontextu",
+"u:tp_s3": "Model umelej inteligencie píše odpoveď",
+"u:tp_s4": "Kontrola citácií",
+"u:tp_time": "uplynulo {t}",
+"u:tp_title": "Pripravuje sa tvoja odpoveď",
+"u:h_ocr": "OCR mení naskenované stránky a fotografie textu na text, v ktorom sa dá vyhľadávať; potrebuje LegatorOCR alebo tesseract. Tieto dve polia platia iba pre obrázky, ktoré presunieš alebo vyberieš v časti „Nahrať do knižnice“: „TXT“ uloží rozpoznaný text ako name.ocr.txt, „PDF s vyhľadávaním“ uloží kópiu obrázka ako name.ocr.pdf s neviditeľnou textovou vrstvou. Obe sa ukladajú do priečinka nahraných súborov CartaColibri a indexujú sa. Priečinky pridané cestou sa nijako nemenia."
+}

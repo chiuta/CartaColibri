@@ -54,7 +54,7 @@
  "u:h_groups": "A group is a saved list of files, for example everything about one project. You can point a summary at a whole group later.",
  "u:h_hw": "Photos and scans of handwritten letters are sent to your own AI engine, which looks at the picture and writes the text down; nothing leaves your computer unless your engine is a cloud one. If the model cannot see pictures, the ordinary OCR is used. Then pick Letters: events only. Each page is read twice and compared (slower, more accurate); doubtful words show as [?word].",
  "u:h_mock": "Offline mode makes a simple extract without the AI engine. Handy to try the screen; real summaries need the engine.",
- "u:h_ocr": "OCR turns scanned pages and photos of text into searchable text. It needs one of the free programs LegatorOCR or tesseract.",
+ "u:h_ocr": "OCR turns scanned pages and photos of text into searchable text; it needs LegatorOCR or tesseract. These two boxes apply only to pictures you drop or choose under “Upload to library”: “TXT” saves the recognised text as name.ocr.txt, “searchable PDF” saves a copy of the picture as name.ocr.pdf with an invisible text layer. Both are stored in CartaColibri’s upload folder and indexed. Folders added by path are not affected.",
  "u:h_reindex": "Use this after you add or change files in your folders, so searches see the latest version.",
  "u:h_save": "Also saves the answer as a file in the outputs folder, so you can find it later.",
  "u:help_btn": "Help and keyboard shortcuts (?)",

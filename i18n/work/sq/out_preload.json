@@ -1,0 +1,12 @@
+{
+"u:tp_call": "thirrja e modelit {i}",
+"u:tp_docs": "{n} dokumente · {c} shkronja",
+"u:tp_local": "Gjithçka mbetet në kompjuterin tënd. Përzgjedhjet e mëdha zgjasin më shumë.",
+"u:tp_s1": "Po lexohen dokumentet",
+"u:tp_s2": "Po zgjidhen pjesët dhe po ndërtohet konteksti",
+"u:tp_s3": "Modeli i IA-së po shkruan përgjigjen",
+"u:tp_s4": "Po kontrollohen citimet",
+"u:tp_time": "kaluan {t}",
+"u:tp_title": "Po përgatitet përgjigjja jote",
+"u:h_ocr": "OCR i kthen faqet e skanuara dhe fotot e tekstit në tekst të kërkueshëm; kërkon LegatorOCR ose tesseract. Këto dy kuti vlejnë vetëm për figurat që hedh ose zgjedh te “Ngarko në bibliotekë”: “TXT” ruan tekstin e njohur si name.ocr.txt, “PDF i kërkueshëm” ruan një kopje të figurës si name.ocr.pdf me një shtresë teksti të padukshme. Të dyja ruhen në dosjen e ngarkimeve të CartaColibri dhe indeksohen. Dosjet e shtuara me rrugë nuk preken."
+}

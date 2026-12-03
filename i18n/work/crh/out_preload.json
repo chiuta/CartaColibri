@@ -1,0 +1,12 @@
+{
+"u:tp_call": "model çağırısı {i}",
+"u:tp_docs": "{n} vesika · {c} işaret",
+"u:tp_local": "Er şey kompyuteriñde qala. Büyük saylavlar daa uzun sürer.",
+"u:tp_s1": "Vesikalar oqula",
+"u:tp_s2": "Parçalar saylana ve kontekst azırlana",
+"u:tp_s3": "AI modeli cevap yaza",
+"u:tp_s4": "Havalelerniñ doğrulığı teşkerile",
+"u:tp_time": "keçti {t}",
+"u:tp_title": "Cevabıñ azırlana",
+"u:h_ocr": "OCR taramalı saifelerni ve metin fotoğraflarını araştırılabilir metinge çevire; LegatorOCR yahut tesseract kerek. Bu eki quticik yalıñız “Kütüphanege yükle” altında taşlağan yahut saylağan resimlerge tatbiq oluna: “TXT” tanılğan metinni name.ocr.txt olaraq saqlay, “araştırılabilir PDF” resimniñ nüshasını körünmegen metin qatlamı ile name.ocr.pdf olaraq saqlay. İkisi de CartaColibri’niñ yükleme papkasında saqlana ve endekslene. Yol ile qoşulğan papkalarğa tesir etmey."
+}

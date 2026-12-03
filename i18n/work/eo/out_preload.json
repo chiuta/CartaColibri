@@ -1,0 +1,12 @@
+{
+"u:tp_call": "voko de modelo {i}",
+"u:tp_docs": "{n} dokumentoj · {c} signoj",
+"u:tp_local": "Ĉio restas en via komputilo. Grandaj elektoj bezonas pli da tempo.",
+"u:tp_s1": "Legado de la dokumentoj",
+"u:tp_s2": "Elekto de pasaĵoj kaj konstruo de la kunteksto",
+"u:tp_s3": "La AI-modelo verkas la respondon",
+"u:tp_s4": "Kontrolo de la citaĵoj",
+"u:tp_time": "pasis {t}",
+"u:tp_title": "Preparado de via respondo",
+"u:h_ocr": "OCR igas skanitajn paĝojn kaj fotojn de teksto serĉeblaj tekstoj; ĝi bezonas LegatorOCR aŭ tesseract. Tiuj ĉi du kestoj validas nur por bildoj, kiujn vi demetas aŭ elektas sub “Alŝuti al biblioteko”: “TXT” konservas la rekonitan tekston kiel name.ocr.txt, “serĉebla PDF” konservas kopion de la bildo kiel name.ocr.pdf kun nevidebla teksta tavolo. Ambaŭ estas konservataj en la alŝuta dosierujo de CartaColibri kaj indeksataj. Dosierujoj aldonitaj per vojo ne estas tuŝataj."
+}

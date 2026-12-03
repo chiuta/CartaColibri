@@ -5,7 +5,7 @@
 use crate::library::{Doc, Library};
 use regex::Regex;
 use serde_json::{Value, json};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 pub const TASKS: &[&str] = &[
     "summarize",
@@ -215,6 +215,13 @@ impl Backend {
 
     /// One completion with retries (short back-off) on failure or timeout.
     pub fn complete(&self, system: &str, user: &str) -> Result<String, String> {
+        task_call_begin();
+        let r = self.complete_counted(system, user);
+        task_call_end();
+        r
+    }
+
+    fn complete_counted(&self, system: &str, user: &str) -> Result<String, String> {
         if self.mock {
             return Ok(mock(user));
         }
@@ -579,6 +586,102 @@ impl Backend {
     }
 }
 
+// ---------------------------------------------------------------- live progress of the running task
+// The UI shows an installer-style panel while a task runs. Only facts are reported: which stage the run is in,
+// how many model calls were planned / started / finished, and how long it has been going.
+
+#[derive(Default, Clone)]
+struct TaskState {
+    running: bool,
+    /// 1 reading the documents, 2 selecting passages and building the context, 3 the model writes, 4 checking citations
+    stage: u8,
+    docs: u32,
+    chars: u64,
+    planned: u32,
+    started: u32,
+    done: u32,
+    verify: bool,
+    t0: Option<Instant>,
+    call_t0: Option<Instant>,
+}
+
+fn tstate() -> std::sync::MutexGuard<'static, TaskState> {
+    TSTATE.lock().unwrap_or_else(|e| e.into_inner())
+}
+static TSTATE: std::sync::Mutex<TaskState> = std::sync::Mutex::new(TaskState {
+    running: false,
+    stage: 0,
+    docs: 0,
+    chars: 0,
+    planned: 0,
+    started: 0,
+    done: 0,
+    verify: false,
+    t0: None,
+    call_t0: None,
+});
+
+/// Starts the progress of a task run; the returned guard ends it (also on an error or a panic).
+pub fn task_begin(docs: usize, chars: u64, verify: bool) -> TaskGuard {
+    *tstate() = TaskState {
+        running: true,
+        stage: 1,
+        docs: docs as u32,
+        chars,
+        verify,
+        t0: Some(Instant::now()),
+        ..Default::default()
+    };
+    TaskGuard
+}
+
+pub struct TaskGuard;
+impl Drop for TaskGuard {
+    fn drop(&mut self) {
+        let mut t = tstate();
+        t.running = false;
+        t.call_t0 = None;
+    }
+}
+
+fn task_stage(s: u8) {
+    let mut t = tstate();
+    if t.running {
+        t.stage = t.stage.max(s);
+    }
+}
+fn task_plan(batches: usize) {
+    let mut t = tstate();
+    if t.running {
+        t.planned += batches as u32;
+        t.stage = t.stage.max(2);
+    }
+}
+fn task_call_begin() {
+    let mut t = tstate();
+    if t.running {
+        t.started += 1;
+        t.stage = t.stage.max(3);
+        t.call_t0 = Some(Instant::now());
+    }
+}
+fn task_call_end() {
+    let mut t = tstate();
+    if t.running {
+        t.done += 1;
+        t.call_t0 = None;
+    }
+}
+
+/// What the UI polls while a task runs.
+pub fn task_progress() -> Value {
+    let t = tstate().clone();
+    let ms = |i: Option<Instant>| i.map(|x| x.elapsed().as_millis() as u64).unwrap_or(0);
+    json!({"running": t.running, "stage": t.stage, "docs": t.docs, "chars": t.chars, "planned": t.planned,
+           "calls_started": t.started, "calls_done": t.done, "verify": t.verify,
+           "elapsed_ms": ms(t.t0), "call_ms": ms(t.call_t0)})
+}
+
 static GATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
 static LAST_USAGE: std::sync::Mutex<Option<Usage>> = std::sync::Mutex::new(None);
 
@@ -895,6 +998,7 @@ fn blocks<'a>(
     if !cur.is_empty() {
         batches.push(cur);
     }
+    task_plan(batches.len());
     batches
 }
 
@@ -1200,6 +1304,7 @@ fn run_inner(
         return Ok(with_source_paths(&body, docs));
     }
     if x.verify {
+        task_stage(4);
         let srcs = sources_of(lib, docs);
         body = mark_unsupported(&body, &srcs);
     }

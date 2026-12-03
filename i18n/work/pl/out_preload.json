@@ -1,0 +1,12 @@
+{
+"u:tp_call": "wywołanie modelu {i}",
+"u:tp_docs": "{n} dokumentów · {c} znaków",
+"u:tp_local": "Wszystko zostaje na Twoim komputerze. Duże wybory trwają dłużej.",
+"u:tp_s1": "Czytanie dokumentów",
+"u:tp_s2": "Wybieranie fragmentów i budowanie kontekstu",
+"u:tp_s3": "Model AI pisze odpowiedź",
+"u:tp_s4": "Sprawdzanie cytatów",
+"u:tp_time": "upłynęło {t}",
+"u:tp_title": "Przygotowuję Twoją odpowiedź",
+"u:h_ocr": "OCR zamienia zeskanowane strony i zdjęcia tekstu na tekst z możliwością wyszukiwania; potrzebuje LegatorOCR lub tesseract. Te dwa pola dotyczą tylko obrazów, które upuszczasz lub wybierasz w sekcji „Upload to library”: „TXT” zapisuje rozpoznany tekst jako name.ocr.txt, „searchable PDF” zapisuje kopię obrazu jako name.ocr.pdf z niewidoczną warstwą tekstową. Oba pliki trafiają do folderu przesłanych plików CartaColibri i są indeksowane. Foldery dodane przez ścieżkę nie są objęte."
+}
