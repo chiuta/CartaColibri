@@ -1186,9 +1186,46 @@ impl Library {
         }
     }
 
+    /// The path as the library stores it. A path typed or resolved another way (a symlinked
+    /// temp folder on macOS, the `\\?\` prefix on Windows, other letter case) is matched by
+    /// its canonical form; with no match the path is returned unchanged.
+    pub fn stored_path(&self, path: &str) -> String {
+        let exists = |p: &str| {
+            self.db
+                .query_row("SELECT 1 FROM docs WHERE path=?", [p], |_| Ok(()))
+                .is_ok()
+        };
+        if exists(path) {
+            return path.to_string();
+        }
+        let norm = |p: &str| -> String {
+            let c = std::fs::canonicalize(p)
+                .map(|c| c.to_string_lossy().into_owned())
+                .unwrap_or_else(|_| p.to_string());
+            let c = c.strip_prefix(r"\\?\").unwrap_or(&c).to_string();
+            if cfg!(windows) {
+                c.to_lowercase().replace('/', r"\")
+            } else {
+                c
+            }
+        };
+        let want = norm(path);
+        let Ok(mut q) = self.db.prepare("SELECT path FROM docs") else {
+            return path.to_string();
+        };
+        let Ok(rows) = q.query_map([], |r| r.get::<_, String>(0)) else {
+            return path.to_string();
+        };
+        rows.flatten()
+            .find(|stored| norm(stored) == want)
+            .unwrap_or_else(|| path.to_string())
+    }
+
     /// Marks a document as changed, so the next index update reads the file again (used after a
     /// handwriting correction). Returns false when the path is not in the library.
     pub fn mark_stale(&self, path: &str) -> Res<bool> {
+        let path = self.stored_path(path);
+        let path = path.as_str();
         self.db
             .execute("UPDATE docs SET sha1='', mtime_ns=0 WHERE path=?", [path])
             .map(|n| n > 0)
@@ -1197,6 +1234,8 @@ impl Library {
 
     /// When each document was first indexed (Unix seconds), by path.
     pub fn indexed_at(&self, path: &str) -> Option<i64> {
+        let path = self.stored_path(path);
+        let path = path.as_str();
         self.db
             .query_row("SELECT indexed_at FROM docs WHERE path=?", [path], |r| {
                 r.get::<_, f64>(0)

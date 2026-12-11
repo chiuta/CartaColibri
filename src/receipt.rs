@@ -37,6 +37,8 @@ pub struct Receipt {
     pub seal: String,
 }
 
+const MAX_CHECKED: u64 = 512 * 1024 * 1024;
+
 fn hex256(b: &[u8]) -> String {
     hex::encode(Sha256::digest(b))
 }
@@ -195,7 +197,13 @@ pub fn check(r: &Receipt, root: Option<&Path>, ocr: bool) -> Check {
         let (file, passage) = match &at {
             None => ("missing", "not checked"),
             Some(p) => {
-                let file = match std::fs::read(p) {
+                // a receipt may come from anyone: a huge file is not read into memory
+                let big = std::fs::metadata(p).is_ok_and(|m| m.len() > MAX_CHECKED);
+                let file = match if big {
+                    Err(std::io::Error::other("too large"))
+                } else {
+                    std::fs::read(p)
+                } {
                     Ok(_) if s.sha256.is_empty() => "not recorded",
                     Ok(d) if hex256(&d) == s.sha256 => "same",
                     Ok(_) => "changed",
@@ -205,14 +213,19 @@ pub fn check(r: &Receipt, root: Option<&Path>, ocr: bool) -> Check {
                     .extension()
                     .map(|e| format!(".{}", e.to_string_lossy().to_lowercase()))
                     .unwrap_or_default();
-                let passage = match crate::extract::extract_safe(p, &ext, ocr) {
+                let passage = match if big {
+                    Err("too large".to_string())
+                } else {
+                    crate::extract::extract_safe(p, &ext, ocr)
+                } {
                     Ok(parts) => {
                         let text: String = parts
                             .iter()
                             .map(|(_, t)| t.as_str())
                             .collect::<Vec<_>>()
                             .join("\n");
-                        if passage_in(&text, &s.passage) {
+                        let cut: String = s.passage.chars().take(20_000).collect();
+                        if passage_in(&text, &cut) {
                             "found"
                         } else {
                             "not found"

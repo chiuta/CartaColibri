@@ -60,8 +60,12 @@ pub fn queue(home: &Path) -> Vec<Request> {
     v
 }
 
+fn lock() -> std::sync::MutexGuard<'static, ()> {
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Written while the caller holds [`lock`], so two requests never overwrite each other.
 fn store(home: &Path, v: &[Request]) -> Res<()> {
-    let _lock = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let f = file(home);
     let tmp = f.with_extension("tmp");
     std::fs::write(&tmp, serde_json::to_string_pretty(v).unwrap()).map_err(|e| e.to_string())?;
@@ -80,17 +84,30 @@ pub fn token(home: &Path) -> Res<String> {
     let mut b = [0u8; 24];
     getrandom::fill(&mut b).map_err(|e| format!("no random numbers for a token: {e}"))?;
     let t = hex::encode(b);
-    std::fs::write(&p, &t).map_err(|e| e.to_string())?;
+    // made private from the first byte, never world-readable even for an instant
+    let mut o = std::fs::OpenOptions::new();
+    o.write(true).create(true).truncate(true);
     #[cfg(unix)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+        use std::os::unix::fs::OpenOptionsExt;
+        o.mode(0o600);
     }
+    use std::io::Write;
+    o.open(&p)
+        .and_then(|mut f| f.write_all(t.as_bytes()))
+        .map_err(|e| e.to_string())?;
     Ok(t)
 }
 
 fn same(a: &str, b: &str) -> bool {
     a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0u8, |d, (x, y)| d | (x ^ y)) == 0
+}
+
+/// Text from another machine is shown in a terminal and a page: control characters go.
+pub fn clean(t: &str) -> String {
+    t.chars()
+        .map(|c| if c.is_control() && c != '\n' { ' ' } else { c })
+        .collect()
 }
 
 fn base(p: &str) -> String {
@@ -100,6 +117,8 @@ fn base(p: &str) -> String {
 /// Looks up passages for a question and queues them for the owner. Nothing is returned to the
 /// asker but the id of the request.
 pub fn ask(lib: &Library, from: &str, question: &str) -> Res<String> {
+    let _lock = lock();
+    let question = clean(question);
     let question = question.trim();
     if question.is_empty() || question.chars().count() > MAX_QUESTION {
         return Err(format!("ask a question of up to {MAX_QUESTION} characters"));
@@ -137,7 +156,7 @@ pub fn ask(lib: &Library, from: &str, question: &str) -> Res<String> {
         .take(MAX_PASSAGES)
         .map(|h| Passage {
             name: base(&h.path),
-            passage: h.snippet.chars().take(1500).collect(),
+            passage: clean(&h.snippet).chars().take(1500).collect(),
             approved: false,
         })
         .collect();
@@ -147,17 +166,27 @@ pub fn ask(lib: &Library, from: &str, question: &str) -> Res<String> {
     q.push(Request {
         id: id.clone(),
         t: now(),
-        from: from.chars().take(80).collect(),
+        from: clean(from).chars().take(80).collect(),
         question: question.to_string(),
         status: "pending".into(),
         passages,
     });
+    // the queue stays small: the oldest decided requests make room
+    while q.len() > 500 {
+        match q.iter().position(|r| r.status != "pending") {
+            Some(i) => {
+                q.remove(i);
+            }
+            None => break,
+        }
+    }
     store(&lib.home, &q)?;
     Ok(id)
 }
 
 /// The owner's decision. `only` = the 1-based passages to hand over (None = all of them).
 pub fn approve(home: &Path, id: &str, only: Option<&[usize]>) -> Res<usize> {
+    let _lock = lock();
     let mut q = queue(home);
     let r = q
         .iter_mut()
@@ -174,6 +203,7 @@ pub fn approve(home: &Path, id: &str, only: Option<&[usize]>) -> Res<usize> {
 }
 
 pub fn deny(home: &Path, id: &str) -> Res<()> {
+    let _lock = lock();
     let mut q = queue(home);
     let r = q
         .iter_mut()
@@ -259,53 +289,69 @@ pub fn route(
     }
 }
 
+fn handle(mut req: tiny_http::Request, home: Option<&str>, tok: &str) {
+    let mut body = Vec::new();
+    let too_big = req.body_length().is_some_and(|n| n > 16 * 1024)
+        || req
+            .as_reader()
+            .take(16 * 1024 + 1)
+            .read_to_end(&mut body)
+            .is_err()
+        || body.len() > 16 * 1024;
+    if too_big {
+        reply(req, 413, json!({"error": "request too large"}));
+        return;
+    }
+    let auth = req
+        .headers()
+        .iter()
+        .find(|h| {
+            h.field
+                .as_str()
+                .as_str()
+                .eq_ignore_ascii_case("authorization")
+        })
+        .map(|h| h.value.as_str().to_string());
+    let from = req
+        .remote_addr()
+        .map(|a| a.ip().to_string())
+        .unwrap_or_default();
+    let (code, v) = route(
+        home,
+        tok,
+        req.method().as_str(),
+        req.url(),
+        auth.as_deref(),
+        &from,
+        &body,
+    );
+    // a wrong token is answered slowly, so guessing is not worth trying
+    if code == 401 {
+        std::thread::sleep(Duration::from_millis(500));
+    }
+    reply(req, code, v);
+}
+
 /// Listens for borrowers until the process is stopped.
 pub fn serve(addr: &str, home: Option<String>) -> Res<()> {
     let h = crate::library::state_dir(home.as_deref())?;
     let tok = token(&h)?;
     let server =
         tiny_http::Server::http(addr).map_err(|e| format!("cannot listen on {addr}: {e}"))?;
-    for mut req in server.incoming_requests() {
-        let mut body = Vec::new();
-        let too_big = req.body_length().is_some_and(|n| n > 16 * 1024)
-            || req
-                .as_reader()
-                .take(16 * 1024 + 1)
-                .read_to_end(&mut body)
-                .is_err()
-            || body.len() > 16 * 1024;
-        if too_big {
-            reply(req, 413, json!({"error": "request too large"}));
+    let active = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    for req in server.incoming_requests() {
+        use std::sync::atomic::Ordering::SeqCst;
+        // every borrower gets a thread, so one that never finishes sending cannot hold the others
+        if active.fetch_add(1, SeqCst) >= 16 {
+            active.fetch_sub(1, SeqCst);
+            reply(req, 503, json!({"error": "too many borrowers at once"}));
             continue;
         }
-        let auth = req
-            .headers()
-            .iter()
-            .find(|h| {
-                h.field
-                    .as_str()
-                    .as_str()
-                    .eq_ignore_ascii_case("authorization")
-            })
-            .map(|h| h.value.as_str().to_string());
-        let from = req
-            .remote_addr()
-            .map(|a| a.ip().to_string())
-            .unwrap_or_default();
-        let (code, v) = route(
-            home.as_deref(),
-            &tok,
-            req.method().as_str(),
-            req.url(),
-            auth.as_deref(),
-            &from,
-            &body,
-        );
-        // a wrong token is answered slowly, so guessing is not worth trying
-        if code == 401 {
-            std::thread::sleep(Duration::from_millis(500));
-        }
-        reply(req, code, v);
+        let (active, tok, home) = (active.clone(), tok.clone(), home.clone());
+        std::thread::spawn(move || {
+            handle(req, home.as_deref(), &tok);
+            active.fetch_sub(1, SeqCst);
+        });
     }
     Ok(())
 }

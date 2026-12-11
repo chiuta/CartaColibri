@@ -497,7 +497,7 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                     s.made, s.failed, s.left, s.ended, s.seconds
                 );
             }
-            NightCmd::Show { path } => match night::card_of(lib, &abs(&path)) {
+            NightCmd::Show { path } => match night::card_of(lib, &lib.stored_path(&abs(&path))) {
                 Some(c) => {
                     println!("{}\n", c.summary);
                     c.questions.iter().for_each(|q| println!("? {q}"));
@@ -717,7 +717,7 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
         }
         Ideas::Hand(h) => match h {
             HandCmd::Assign { path, hand } => {
-                let path = abs(&path);
+                let path = lib.stored_path(&abs(&path));
                 hands::assign(&lib.home, &path, &hand)?;
                 println!("{path} → {hand}");
             }
@@ -746,7 +746,7 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 }
             }
             HandCmd::Reread { path } => {
-                let path = abs(&path);
+                let path = lib.stored_path(&abs(&path));
                 if !lib.mark_stale(&path)? {
                     return Err(format!("not in the library: {path}"));
                 }
@@ -760,7 +760,7 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
             }
         },
         Ideas::Trail { path, json } => {
-            let path = abs(&path);
+            let path = lib.stored_path(&abs(&path));
             let t = trail::trail(lib, &path);
             if json {
                 pretty(&t);
