@@ -1,0 +1,17 @@
+{
+ "d0406": "Novo u 0.2.0-alpha.14",
+ "d0407": "Novo u 0.2.0-alpha.3 do alpha.13",
+ "d0404": "Bočni gumbi za LegatorOCR, povijest razgovora i sigurnosnu kopiju knjižnice; brže s velikim knjižnicama",
+ "d0405": "Tri nova gumba u bočnoj traci: „Otvori LegatorOCR” (premješten onamo iz ploče knjižnice), „Povijest razgovora” (otvara chat kod tvojih prijašnjih razgovora) i „Sigurnosna kopija knjižnice”. Prozor sigurnosne kopije preuzima kopiju, a sada je može i vratiti: odaberi zip, odmah se provjerava i vraća pri sljedećem pokretanju CartaColibrija; dotad možeš odustati. Knjižnica s tisućama dokumenata otvara se brže: popis gradi prvih 300 redaka i dodaje nove dok se pomičeš, a dvije slike stranice mnogo su manje.",
+ "u:bk_rail": "Sigurnosna kopija knjižnice",
+ "u:bk_open": "Sigurnosna kopija knjižnice…",
+ "u:bk_sel": "Izvezi odabrane dokumente…",
+ "u:bk_restore_t": "Vrati iz sigurnosne kopije",
+ "u:bk_restore_lead": "Odaberi zip sigurnosne kopije. Provjerava se sada i vraća pri sljedećem pokretanju CartaColibrija. Grupe, oznake, bilješke i spremljena pretraživanja iz kopije zamjenjuju sadašnje.",
+ "u:bk_pick": "Odaberi datoteku kopije",
+ "u:bk_cancel": "Odustani od vraćanja",
+ "u:bk_staged": "Kopija provjerena: {n} datoteka, izrađena {d}. Zatvori CartaColibri i pokreni ga ponovno da dovršiš vraćanje.",
+ "u:bk_cancelled": "Vraćanje je otkazano.",
+ "u:bk_bad": "Ta datoteka nije sigurnosna kopija CartaColibrija.",
+ "d0408": "**Bočni gumbi za LegatorOCR, povijest razgovora i sigurnosnu kopiju knjižnice; brže s velikim knjižnicama** — Tri nova gumba u bočnoj traci: „Otvori LegatorOCR” (premješten onamo iz ploče knjižnice), „Povijest razgovora” (otvara chat kod tvojih prijašnjih razgovora) i „Sigurnosna kopija knjižnice”. Prozor sigurnosne kopije preuzima kopiju, a sada je može i vratiti: odaberi zip, odmah se provjerava i vraća pri sljedećem pokretanju CartaColibrija; dotad možeš odustati. Knjižnica s tisućama dokumenata otvara se brže: popis gradi prvih 300 redaka i dodaje nove dok se pomičeš, a dvije slike stranice mnogo su manje."
+}

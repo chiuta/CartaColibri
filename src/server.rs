@@ -10,8 +10,8 @@ use std::io::Read;
 use tiny_http::{Header, Method, Request, Response, Server};
 
 const UI: &str = include_str!("../assets/carta.html");
-const LOGO: &[u8] = include_bytes!("../assets/cartacolibri-logo.png");
-const MARK: &[u8] = include_bytes!("../assets/cartacolibri-mark.png");
+const LOGO: &[u8] = include_bytes!("../assets/cartacolibri-logo-web.png");
+const MARK: &[u8] = include_bytes!("../assets/cartacolibri-mark-web.png");
 const MAX_UPLOAD: u64 = 100 * 1024 * 1024;
 const MAX_JSON: u64 = 2 * 1024 * 1024;
 const MAX_CONCURRENT: usize = 32;
@@ -154,8 +154,11 @@ pub fn token(home: &std::path::Path) -> String {
 fn respond(r: Request, code: u16, ctype: &str, body: Vec<u8>, extra: &[Header]) {
     let mut resp = Response::from_data(body)
         .with_status_code(code)
-        .with_header(hdr("Content-Type", ctype))
-        .with_header(hdr("Cache-Control", "no-store"));
+        .with_header(hdr("Content-Type", ctype));
+    // everything is fresh on every request, except what the caller marks as cacheable (the two pictures)
+    if !extra.iter().any(|h| h.field.equiv("Cache-Control")) {
+        resp = resp.with_header(hdr("Cache-Control", "no-store"));
+    }
     resp = resp
         .with_header(hdr("X-Content-Type-Options", "nosniff"))
         .with_header(hdr("X-Frame-Options", "DENY"))
@@ -288,8 +291,20 @@ fn handle(mut r: Request, home: Option<String>, backend: String) {
                     None => json(r, 404, serde_json::json!({"error": "not found"}), &[]),
                 }
             }
-            (Method::Get, "/carta-logo.png") => respond(r, 200, "image/png", LOGO.to_vec(), &[]),
-            (Method::Get, "/carta-mark.png") => respond(r, 200, "image/png", MARK.to_vec(), &[]),
+            (Method::Get, "/carta-logo.png") => respond(
+                r,
+                200,
+                "image/png",
+                LOGO.to_vec(),
+                &[hdr("Cache-Control", "max-age=86400")],
+            ),
+            (Method::Get, "/carta-mark.png") => respond(
+                r,
+                200,
+                "image/png",
+                MARK.to_vec(),
+                &[hdr("Cache-Control", "max-age=86400")],
+            ),
             (Method::Get, "/health") => {
                 let (up, v) = crate::api::engine_health(home.as_deref(), &backend);
                 json(r, if up { 200 } else { 503 }, v, &[])

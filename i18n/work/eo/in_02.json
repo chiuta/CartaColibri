@@ -1,6 +1,4 @@
 {
- "d0141": "Group",
- "d0142": "A named list of files (a project, a theme) that you can search or ask about again and again.",
  "d0143": "Gateway",
  "d0144": "The small web address (default `http://127.0.0.1:8000`) through which CartaColibri talks to the Colibrì engine.",
  "d0145": "Snapshot",
@@ -68,5 +66,7 @@
  "d0207": "The index looks broken: odd results, missing files, an error about the database",
  "d0208": "The index file was damaged (for example by a crash or a full disk), or fell out of step with your folders.",
  "d0209": "Open **Stats**, press **Check the index** and then **Repair the index**, or run `cartacolibri verify --repair`. It rebuilds the index from your files; your tags, notes and groups are kept.",
- "d0210": "A file was skipped because it was “too slow”"
+ "d0210": "A file was skipped because it was “too slow”",
+ "d0211": "Reading it took longer than the time limit (default 120 seconds), usually a huge or damaged PDF or a very large scan.",
+ "d0212": "Raise the limit, for example `CARTACOLIBRI_EXTRACT_TIMEOUT=600`, then **Update index**. Or split / re-export the file. The reason is shown under “Files skipped”."
 }

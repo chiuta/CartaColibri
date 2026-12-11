@@ -1,0 +1,17 @@
+{
+ "d0406": "Nova en 0.2.0-alpha.14",
+ "d0407": "Nova en 0.2.0-alpha.3 ĝis alpha.13",
+ "d0404": "Flankaj butonoj por LegatorOCR, babilhistorio kaj sekurkopio de la biblioteko; pli rapide kun grandaj bibliotekoj",
+ "d0405": "Tri novaj butonoj en la flanka strio: “Malfermi LegatorOCR” (movita tien el la panelo de la biblioteko), “Babilhistorio” (malfermas la babilon ĉe viaj antaŭaj konversacioj) kaj “Sekurkopio de la biblioteko”. La fenestro de sekurkopio elŝutas kopion kaj nun ankaŭ povas remeti ĝin: elektu la zip-dosieron, ĝi estas tuj kontrolata kaj restaŭrata je la sekva starto de CartaColibri; ĝis tiam vi povas nuligi. Biblioteko kun miloj da dokumentoj malfermiĝas pli rapide: la listo konstruas la unuajn 300 vicojn kaj aldonas pliajn dum vi rulumas, kaj la du bildoj de la paĝo estas multe pli malgrandaj.",
+ "u:bk_rail": "Sekurkopio de la biblioteko",
+ "u:bk_open": "Sekurkopio de la biblioteko…",
+ "u:bk_sel": "Eksporti la elektitajn dokumentojn…",
+ "u:bk_restore_t": "Restaŭri el sekurkopio",
+ "u:bk_restore_lead": "Elektu zip-dosieron de sekurkopio. Ĝi estas kontrolata nun kaj remetata je la sekva starto de CartaColibri. La grupoj, etikedoj, notoj kaj konservitaj serĉoj el la kopio anstataŭas la nunajn.",
+ "u:bk_pick": "Elekti dosieron de kopio",
+ "u:bk_cancel": "Nuligi la restaŭron",
+ "u:bk_staged": "Kopio kontrolita: {n} dosieroj, farita je {d}. Fermu CartaColibri kaj startigu ĝin denove por fini la restaŭron.",
+ "u:bk_cancelled": "La restaŭro estis nuligita.",
+ "u:bk_bad": "Tiu dosiero ne estas sekurkopio de CartaColibri.",
+ "d0408": "**Flankaj butonoj por LegatorOCR, babilhistorio kaj sekurkopio de la biblioteko; pli rapide kun grandaj bibliotekoj** — Tri novaj butonoj en la flanka strio: “Malfermi LegatorOCR” (movita tien el la panelo de la biblioteko), “Babilhistorio” (malfermas la babilon ĉe viaj antaŭaj konversacioj) kaj “Sekurkopio de la biblioteko”. La fenestro de sekurkopio elŝutas kopion kaj nun ankaŭ povas remeti ĝin: elektu la zip-dosieron, ĝi estas tuj kontrolata kaj restaŭrata je la sekva starto de CartaColibri; ĝis tiam vi povas nuligi. Biblioteko kun miloj da dokumentoj malfermiĝas pli rapide: la listo konstruas la unuajn 300 vicojn kaj aldonas pliajn dum vi rulumas, kaj la du bildoj de la paĝo estas multe pli malgrandaj."
+}

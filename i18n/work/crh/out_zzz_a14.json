@@ -1,0 +1,17 @@
+{
+ "d0406": "0.2.0-alpha.14'te yañılıq",
+ "d0407": "0.2.0-alpha.3'ten alpha.13'ge qadar yañılıq",
+ "d0404": "LegatorOCR, sohbet tarihi ve kitaphane yedegi içün yan dögmeler; büyük kitaphanelernen daa tez",
+ "d0405": "Yan çubuqta üç yañı dögme: “LegatorOCR'ni aç” (kitaphane panelinden anda avuştırıldı), “Sohbet tarihi” (sohbetni evelki laqırdılarıñda aça) ve “Kitaphane yedegi”. Yedek penceresi yedekni endire ve endi yedekni keri de qaytara bile: zip faylını sayla, o deral teşkerile ve CartaColibri kelecek sefer açılğanda keri qaytarıla; o vaqıtqace lâğu etip olasıñ. Biñlernen vesiqası olğan kitaphane daa tez açıla: cedvel ilk 300 satırnı qura ve aylandırğan sayın yañılarını qoşa, saifeniñ eki resimi de çoq daa kiçik.",
+ "u:bk_rail": "Kitaphane yedegi",
+ "u:bk_open": "Kitaphane yedegi…",
+ "u:bk_sel": "Saylanğan vesiqalarnı eksport et…",
+ "u:bk_restore_t": "Yedekten keri qaytar",
+ "u:bk_restore_lead": "Bir yedek zip faylını sayla. Şimdi teşkerile ve CartaColibri kelecek sefer açılğanda keri qaytarıla. Yedekteki gruppalar, etiketler, qaydlar ve saqlanğan qıdıruvlar şimdikilerniñ yerini ala.",
+ "u:bk_pick": "Yedek faylını sayla",
+ "u:bk_cancel": "Keri qaytaruvnı lâğu et",
+ "u:bk_staged": "Yedek teşkerildi: {n} fayl, {d} künü yapılğan. Keri qaytaruvnı bitirmek içün CartaColibri'ni qapatıp yañıdan aç.",
+ "u:bk_cancelled": "Keri qaytaruv lâğu etildi.",
+ "u:bk_bad": "Bu fayl CartaColibri yedegi degil.",
+ "d0408": "**LegatorOCR, sohbet tarihi ve kitaphane yedegi içün yan dögmeler; büyük kitaphanelernen daa tez** — Yan çubuqta üç yañı dögme: “LegatorOCR'ni aç” (kitaphane panelinden anda avuştırıldı), “Sohbet tarihi” (sohbetni evelki laqırdılarıñda aça) ve “Kitaphane yedegi”. Yedek penceresi yedekni endire ve endi yedekni keri de qaytara bile: zip faylını sayla, o deral teşkerile ve CartaColibri kelecek sefer açılğanda keri qaytarıla; o vaqıtqace lâğu etip olasıñ. Biñlernen vesiqası olğan kitaphane daa tez açıla: cedvel ilk 300 satırnı qura ve aylandırğan sayın yañılarını qoşa, saifeniñ eki resimi de çoq daa kiçik."
+}

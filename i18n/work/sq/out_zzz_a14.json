@@ -1,0 +1,17 @@
+{
+ "d0406": "E re në 0.2.0-alpha.14",
+ "d0407": "E re nga 0.2.0-alpha.3 deri në alpha.13",
+ "d0404": "Butona anësorë për LegatorOCR, historikun e bisedës dhe kopjen rezervë të bibliotekës; më i shpejtë me biblioteka të mëdha",
+ "d0405": "Tre butona të rinj në shiritin anësor: “Hap LegatorOCR” (i zhvendosur atje nga paneli i bibliotekës), “Historiku i bisedës” (e hap bisedën te bisedat e tua të mëparshme) dhe “Kopje rezervë e bibliotekës”. Dritarja e kopjes rezervë shkarkon një kopje dhe tani mund edhe ta rikthejë: zgjidh zip-in, kontrollohet menjëherë dhe rikthehet herën tjetër që niset CartaColibri; deri atëherë mund ta anulosh. Një bibliotekë me mijëra dokumente hapet më shpejt: lista ndërton 300 rreshtat e parë dhe shton të tjerë ndërsa lëviz, dhe dy figurat e faqes janë shumë më të vogla.",
+ "u:bk_rail": "Kopje rezervë e bibliotekës",
+ "u:bk_open": "Kopje rezervë e bibliotekës…",
+ "u:bk_sel": "Eksporto dokumentet e përzgjedhura…",
+ "u:bk_restore_t": "Rikthe nga një kopje rezervë",
+ "u:bk_restore_lead": "Zgjidh një zip kopjeje rezervë. Kontrollohet tani dhe rikthehet herën tjetër që niset CartaColibri. Grupet, etiketat, shënimet dhe kërkimet e ruajtura të kopjes zëvendësojnë të tanishmet.",
+ "u:bk_pick": "Zgjidh një skedar kopjeje",
+ "u:bk_cancel": "Anulo rikthimin",
+ "u:bk_staged": "Kopja u kontrollua: {n} skedarë, bërë më {d}. Mbylle CartaColibri-n dhe nise sërish për ta përfunduar rikthimin.",
+ "u:bk_cancelled": "Rikthimi u anulua.",
+ "u:bk_bad": "Ky skedar nuk është kopje rezervë e CartaColibri-t.",
+ "d0408": "**Butona anësorë për LegatorOCR, historikun e bisedës dhe kopjen rezervë të bibliotekës; më i shpejtë me biblioteka të mëdha** — Tre butona të rinj në shiritin anësor: “Hap LegatorOCR” (i zhvendosur atje nga paneli i bibliotekës), “Historiku i bisedës” (e hap bisedën te bisedat e tua të mëparshme) dhe “Kopje rezervë e bibliotekës”. Dritarja e kopjes rezervë shkarkon një kopje dhe tani mund edhe ta rikthejë: zgjidh zip-in, kontrollohet menjëherë dhe rikthehet herën tjetër që niset CartaColibri; deri atëherë mund ta anulosh. Një bibliotekë me mijëra dokumente hapet më shpejt: lista ndërton 300 rreshtat e parë dhe shton të tjerë ndërsa lëviz, dhe dy figurat e faqes janë shumë më të vogla."
+}

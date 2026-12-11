@@ -1,6 +1,4 @@
 {
- "d0211": "Reading it took longer than the time limit (default 120 seconds), usually a huge or damaged PDF or a very large scan.",
- "d0212": "Raise the limit, for example `CARTACOLIBRI_EXTRACT_TIMEOUT=600`, then **Update index**. Or split / re-export the file. The reason is shown under “Files skipped”.",
  "d0213": "“AI engine not running … (404)”",
  "d0214": "The address points at something that is not the engine, or no model is loaded.",
  "d0215": "Open ⚙, press “Find the engine” and choose the address it lists; both `…:8000` and `…:8000/v1` work. Make sure a model is loaded in Colibri Companion.",
@@ -68,5 +66,7 @@
  "d0277": "Three buttons in the web-grab browser",
  "d0278": "“Save to folder” keeps the text copy in your library, “Grab website HTML” saves the page (Shift+click for MHTML), “PDF” prints it to PDF. PDF is silent on Linux; on Windows and macOS the print dialog opens and you choose “Save as PDF”.",
  "d0279": "Saved pages are searchable",
- "d0280": "`.mhtml` and `.html` files are indexed with the right character set, so a saved page is found like any document. Pieces of a page that live on private addresses are never fetched or linked."
+ "d0280": "`.mhtml` and `.html` files are indexed with the right character set, so a saved page is found like any document. Pieces of a page that live on private addresses are never fetched or linked.",
+ "d0281": "8 · Connect your AI engine",
+ "d0282": "Engine"
 }

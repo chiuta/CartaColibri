@@ -1,0 +1,17 @@
+{
+ "d0406": "0.2.0-alpha.14’te yeni",
+ "d0407": "0.2.0-alpha.3’ten alpha.13’ye yeni",
+ "d0404": "LegatorOCR, sohbet geçmişi ve kitaplık yedeği için yan düğmeler; büyük kitaplıklarda daha hızlı",
+ "d0405": "Yan çubukta üç yeni düğme: “LegatorOCR'yi aç” (kitaplık panelinden oraya taşındı), “Sohbet geçmişi” (sohbeti önceki konuşmalarında açar) ve “Kitaplık yedeği”. Yedek penceresi bir yedek indirir ve artık bir yedeği geri de yükleyebilir: zip dosyasını seç, hemen denetlenir ve CartaColibri bir sonraki açılışında geri yüklenir; o zamana kadar iptal edebilirsin. Binlerce belgeli bir kitaplık daha hızlı açılır: liste ilk 300 satırı oluşturur ve kaydırdıkça yenilerini ekler, sayfanın iki resmi de çok daha küçüktür.",
+ "u:bk_rail": "Kitaplık yedeği",
+ "u:bk_open": "Kitaplık yedeği…",
+ "u:bk_sel": "Seçili belgeleri dışa aktar…",
+ "u:bk_restore_t": "Yedekten geri yükle",
+ "u:bk_restore_lead": "Bir yedek zip dosyası seç. Şimdi denetlenir ve CartaColibri bir sonraki açılışında geri yüklenir. Yedekteki gruplar, etiketler, notlar ve kayıtlı aramalar şimdikilerin yerini alır.",
+ "u:bk_pick": "Yedek dosyası seç",
+ "u:bk_cancel": "Geri yüklemeyi iptal et",
+ "u:bk_staged": "Yedek denetlendi: {n} dosya, {d} tarihinde oluşturuldu. Geri yüklemeyi bitirmek için CartaColibri'yi kapatıp yeniden başlat.",
+ "u:bk_cancelled": "Geri yükleme iptal edildi.",
+ "u:bk_bad": "Bu dosya bir CartaColibri yedeği değil.",
+ "d0408": "**LegatorOCR, sohbet geçmişi ve kitaplık yedeği için yan düğmeler; büyük kitaplıklarda daha hızlı** — Yan çubukta üç yeni düğme: “LegatorOCR'yi aç” (kitaplık panelinden oraya taşındı), “Sohbet geçmişi” (sohbeti önceki konuşmalarında açar) ve “Kitaplık yedeği”. Yedek penceresi bir yedek indirir ve artık bir yedeği geri de yükleyebilir: zip dosyasını seç, hemen denetlenir ve CartaColibri bir sonraki açılışında geri yüklenir; o zamana kadar iptal edebilirsin. Binlerce belgeli bir kitaplık daha hızlı açılır: liste ilk 300 satırı oluşturur ve kaydırdıkça yenilerini ekler, sayfanın iki resmi de çok daha küçüktür."
+}

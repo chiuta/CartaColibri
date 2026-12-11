@@ -3,8 +3,6 @@
  "d0072": "**Web pages from the import dialog** — In “Bring things in” the news feeds gave way to web-grab: paste an address and save the page as one self-contained HTML or MHTML file in your library. Feeds are still there, folded away.",
  "d0073": "**Three buttons in the web-grab browser** — “Save to folder” keeps the text copy in your library, “Grab website HTML” saves the page (Shift+click for MHTML), “PDF” prints it to PDF. PDF is silent on Linux; on Windows and macOS the print dialog opens and you choose “Save as PDF”.",
  "d0074": "**Saved pages are searchable** — `.mhtml` and `.html` files are indexed with the right character set, so a saved page is found like any document. Pieces of a page that live on private addresses are never fetched or linked.",
- "d0075": "New in 0.2.0-alpha.13",
- "d0076": "New in 0.2.0-alpha.3 to alpha.12",
  "d0077": "**Handwriting: crooked, upside-down and lined pages read better** — A page photographed at a slant is straightened first, the ruled lines of a notebook are taken out, and desk and empty margins are cropped, so the writing fills the picture. If the first strip does not read like language, the page is tried turned by a quarter, a half and three quarters and the best position is kept: a photo taken sideways or a scan fed upside down no longer comes back as nonsense. Tall pages are cut between the lines of text, never through one, and the readings of each strip are compared on their own, so a long page is checked line by line. Names from `handwriting-words.txt` are put back to your spelling when the reading wrote them without diacritics or one letter off, Romanian ș and ț always come out with the comma (never the cedilla), the model’s chatter, endless repetition and invisible characters are removed, and the prompt now knows the script and old spelling of the language (Kurrent for German, older Romanian). For the most careful reading set `COLI_HANDWRITING_QUALITY=max`: a third, high-contrast reading, each of the three asked in a different way (letter by letter, digits and dates first), and a vote.",
  "d0078": "**Filters right in the search box** — Type `ext:pdf`, `path:contracts`, `size:>1mb`, `after:2025-01`, `before:2025-06-30` or `re:INV-\\d+` (a regular expression) next to your words and the results narrow down. They work in the web page, on the command line and through the API.",
  "d0079": "**Smart search** — Tick “Smart search” and your local AI adds a few synonyms and related words (as a plain OR, so exact matches still rank first). The extra words are shown under the box. With no engine running, you simply get the normal search.",
@@ -68,5 +66,7 @@
  "d0137": "RAG",
  "d0138": "“Retrieval-augmented generation”: first find the relevant passages in your files, then let the AI answer using only those.",
  "d0139": "Citation [S1]",
- "d0140": "A marker like [S1] or [S2] in an answer. It points to the source file the sentence came from, so you can check it."
+ "d0140": "A marker like [S1] or [S2] in an answer. It points to the source file the sentence came from, so you can check it.",
+ "d0141": "Group",
+ "d0142": "A named list of files (a project, a theme) that you can search or ask about again and again."
 }

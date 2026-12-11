@@ -1,0 +1,17 @@
+{
+ "d0406": "Novinky vo verzii 0.2.0-alpha.14",
+ "d0407": "Novinky vo verziách 0.2.0-alpha.3 až alpha.13",
+ "d0404": "Bočné tlačidlá pre LegatorOCR, históriu chatu a zálohu knižnice; rýchlejšie pri veľkých knižniciach",
+ "d0405": "Tri nové tlačidlá v bočnom paneli: „Otvoriť LegatorOCR“ (presunuté tam z panela knižnice), „História chatu“ (otvorí chat pri tvojich predchádzajúcich rozhovoroch) a „Záloha knižnice“. Okno zálohy stiahne zálohu a teraz ju vie aj vrátiť: vyber zip, hneď sa skontroluje a obnoví sa pri ďalšom spustení CartaColibri; dovtedy môžeš obnovenie zrušiť. Knižnica s tisíckami dokumentov sa otvára rýchlejšie: zoznam vytvorí prvých 300 riadkov a ďalšie pridáva pri posúvaní, a dva obrázky stránky sú oveľa menšie.",
+ "u:bk_rail": "Záloha knižnice",
+ "u:bk_open": "Záloha knižnice…",
+ "u:bk_sel": "Exportovať vybrané dokumenty…",
+ "u:bk_restore_t": "Obnoviť zo zálohy",
+ "u:bk_restore_lead": "Vyber zip zálohy. Teraz sa skontroluje a obnoví sa pri ďalšom spustení CartaColibri. Skupiny, značky, poznámky a uložené vyhľadávania zo zálohy nahradia terajšie.",
+ "u:bk_pick": "Vybrať súbor zálohy",
+ "u:bk_cancel": "Zrušiť obnovenie",
+ "u:bk_staged": "Záloha skontrolovaná: {n} súborov, vytvorená {d}. Zavri CartaColibri a spusti ho znova, aby sa obnovenie dokončilo.",
+ "u:bk_cancelled": "Obnovenie bolo zrušené.",
+ "u:bk_bad": "Tento súbor nie je záloha CartaColibri.",
+ "d0408": "**Bočné tlačidlá pre LegatorOCR, históriu chatu a zálohu knižnice; rýchlejšie pri veľkých knižniciach** — Tri nové tlačidlá v bočnom paneli: „Otvoriť LegatorOCR“ (presunuté tam z panela knižnice), „História chatu“ (otvorí chat pri tvojich predchádzajúcich rozhovoroch) a „Záloha knižnice“. Okno zálohy stiahne zálohu a teraz ju vie aj vrátiť: vyber zip, hneď sa skontroluje a obnoví sa pri ďalšom spustení CartaColibri; dovtedy môžeš obnovenie zrušiť. Knižnica s tisíckami dokumentov sa otvára rýchlejšie: zoznam vytvorí prvých 300 riadkov a ďalšie pridáva pri posúvaní, a dva obrázky stránky sú oveľa menšie."
+}
