@@ -225,8 +225,8 @@ def md_readme(lang, root=False):
     t = lambda k: X[k][lang]
     bg = md_beginner(lang)
     pre = "docs/cartacolibri/" if root else ""
-    langbar = " · ".join(f"<b>{NAMES[l]}</b>" if l == lang else f"[{NAMES[l]}]({pre}README.{l}.md)" if not (root and l == "en") else f"[{NAMES[l]}](README.md)"
-                         for l in LANGS) if not root else " · ".join("<b>English</b>" if l == "en" else f"[{NAMES[l]}](docs/cartacolibri/README.{l}.md)" for l in LANGS)
+    langbar = " · ".join(f"<b>{NAMES[l]}</b>" if l == lang else f'<a href="{pre}README.{l}.md">{NAMES[l]}</a>' if not (root and l == "en") else f'<a href="README.md">{NAMES[l]}</a>'
+                         for l in LANGS) if not root else " · ".join("<b>English</b>" if l == "en" else f'<a href="docs/cartacolibri/README.{l}.md">{NAMES[l]}</a>' for l in LANGS)
     logo = "assets/cartacolibri-logo.png" if root else "../../assets/cartacolibri-logo.png"
     t_docs = t("docs")
     news8 = "\n".join(f"- {t('n8w' + str(i))}" for i in range(1, len(NEWS8) + 1))
@@ -302,7 +302,12 @@ def site():
         s = html.escape(md, quote=False)
         s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
         s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
-        return re.sub(r"\[(.+?)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+        s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+        # relative links are written for docs/cartacolibri/: on the site they point to the repository
+        def rel(m):
+            tgt = os.path.normpath(os.path.join("docs/cartacolibri", m.group(2))).replace(os.sep, "/")
+            return f'<a href="{REPO}/blob/main/{tgt}">{m.group(1)}</a>'
+        return re.sub(r"\[([^\]]+)\]\((\.\./[^)\s]+)\)", rel, s)
     blocks = {k: {l: li(X[k][l]) for l in LANGS} for k in X}
     for k, v in B.L.items():
         blocks[k] = {l: ([li(c) for c in v[l]] if isinstance(v[l], list) else li(v[l])) for l in LANGS}
@@ -361,7 +366,10 @@ def main():
     os.makedirs(f"{ROOT}/docs/cartacolibri", exist_ok=True)
     for l in LANGS:
         open(f"{ROOT}/docs/cartacolibri/README.{l}.md", "w", encoding="utf-8").write(md_readme(l))
-    open(f"{ROOT}/README.md", "w", encoding="utf-8").write(md_readme("en", root=True))
+    import re as _r
+    # the root README lives two folders up from where the texts were written: re-point `../` links
+    fix = lambda m: "](" + os.path.normpath(os.path.join("docs/cartacolibri", m.group(1))).replace(os.sep, "/") + ")"
+    open(f"{ROOT}/README.md", "w", encoding="utf-8").write(_r.sub(r"\]\((\.\./[^)\s]+)\)", fix, md_readme("en", root=True)))
     os.makedirs(f"{ROOT}/site-carta", exist_ok=True)
     open(f"{ROOT}/site-carta/index.html", "w", encoding="utf-8").write(site())
     import shutil
