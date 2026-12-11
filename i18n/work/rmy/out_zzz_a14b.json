@@ -1,0 +1,15 @@
+{
+ "d0456": "Rigutne butonura vaš LegatorOCR, e historia le chatoski thaj o backup la bibliotekako; maj sigo le bare bibliotekencar",
+ "d0457": "Trin neve butonura ande rigutni bara: „Putar LegatorOCR” (ingerdo othe andar o panelo la bibliotekako), „Historia le chatoski” (putrel o chat paša tire purane vorbi) thaj „Backup la bibliotekako”. E fereastra le backuposki ladel jekh backup thaj akana šaj vi thovel les palem: alosar o zip, dikhel pes sigo thaj thovel pes palem kana CartaColibri astarel aver drom; ži atunči šaj ačhaves. Jekh biblioteka le mijencar dokumentura putrel pes maj sigo: e lista kerel e angle 300 linie thaj thovel aver kana tu cirdes tele, thaj le duj patreta la rigake si but maj cikne.",
+ "u:bk_rail": "Backup la bibliotekako",
+ "u:bk_open": "Backup la bibliotekako…",
+ "u:bk_sel": "Eksportisar e alosarde dokumentura…",
+ "u:bk_restore_t": "Palem-thovipen andar jekh backup",
+ "u:bk_restore_lead": "Alosar jekh zip backup. Dikhel pes akana thaj thovel pes palem kana CartaColibri astarel aver drom. E grupe, etikete, note thaj garavde rodimata andar o backup len o than e akanutnengo.",
+ "u:bk_pick": "Alosar jekh backup fajlo",
+ "u:bk_cancel": "Ačhav o palem-thovipen",
+ "u:bk_staged": "Backup dikhlo: {n} fajlura, kerdo ko {d}. Phand CartaColibri thaj putar les palem te agorisares o palem-thovipen.",
+ "u:bk_cancelled": "O palem-thovipen sas ačhavdo.",
+ "u:bk_bad": "Kado fajlo naj backup CartaColibri.",
+ "d0460": "**Rigutne butonura vaš LegatorOCR, e historia le chatoski thaj o backup la bibliotekako; maj sigo le bare bibliotekencar** — Trin neve butonura ande rigutni bara: „Putar LegatorOCR” (ingerdo othe andar o panelo la bibliotekako), „Historia le chatoski” (putrel o chat paša tire purane vorbi) thaj „Backup la bibliotekako”. E fereastra le backuposki ladel jekh backup thaj akana šaj vi thovel les palem: alosar o zip, dikhel pes sigo thaj thovel pes palem kana CartaColibri astarel aver drom; ži atunči šaj ačhaves. Jekh biblioteka le mijencar dokumentura putrel pes maj sigo: e lista kerel e angle 300 linie thaj thovel aver kana tu cirdes tele, thaj le duj patreta la rigake si but maj cikne."
+}

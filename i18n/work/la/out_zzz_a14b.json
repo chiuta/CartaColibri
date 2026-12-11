@@ -1,0 +1,15 @@
+{
+ "d0456": "Claves laterales pro LegatorOCR, historia colloquii et exemplari tutelae bibliothecae; celerius cum bibliothecis magnis",
+ "d0457": "Tres claves novae in taenia laterali: “LegatorOCR aperire” (illuc ex tabula bibliothecae translata), “Historia colloquii” (colloquium ad sermones tuos priores aperit) et “Exemplar tutelae bibliothecae”. Fenestra tutelae exemplar depromit et nunc etiam restituere potest: elige fasciculum zip, statim inspicitur et proximo CartaColibri initio restituitur; usque ad id tempus abrogare potes. Bibliotheca milium documentorum celerius aperitur: index primos 300 versus struit et plures addit dum volvis, et duae imagines paginae multo minores sunt.",
+ "u:bk_rail": "Exemplar tutelae bibliothecae",
+ "u:bk_open": "Exemplar tutelae bibliothecae…",
+ "u:bk_sel": "Documenta selecta exportare…",
+ "u:bk_restore_t": "Ex exemplari tutelae restituere",
+ "u:bk_restore_lead": "Elige fasciculum zip tutelae. Nunc inspicitur et proximo CartaColibri initio restituitur. Greges, notae, adnotationes et quaestiones servatae ex exemplari praesentia substituunt.",
+ "u:bk_pick": "Fasciculum exemplaris eligere",
+ "u:bk_cancel": "Restitutionem abrogare",
+ "u:bk_staged": "Exemplar inspectum: {n} fasciculi, factum {d}. Claude CartaColibri et iterum aperi ut restitutio perficiatur.",
+ "u:bk_cancelled": "Restitutio abrogata est.",
+ "u:bk_bad": "Hic fasciculus non est exemplar tutelae CartaColibri.",
+ "d0460": "**Claves laterales pro LegatorOCR, historia colloquii et exemplari tutelae bibliothecae; celerius cum bibliothecis magnis** — Tres claves novae in taenia laterali: “LegatorOCR aperire” (illuc ex tabula bibliothecae translata), “Historia colloquii” (colloquium ad sermones tuos priores aperit) et “Exemplar tutelae bibliothecae”. Fenestra tutelae exemplar depromit et nunc etiam restituere potest: elige fasciculum zip, statim inspicitur et proximo CartaColibri initio restituitur; usque ad id tempus abrogare potes. Bibliotheca milium documentorum celerius aperitur: index primos 300 versus struit et plures addit dum volvis, et duae imagines paginae multo minores sunt."
+}

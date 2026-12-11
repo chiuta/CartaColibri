@@ -1,0 +1,7 @@
+{
+ "d0456": "Boční tlačítka pro LegatorOCR, historii chatu a zálohu knihovny; rychlejší s velkými knihovnami",
+ "d0457": "Tři nová tlačítka v postranním panelu: „Otevřít LegatorOCR“ (přesunuto sem z panelu knihovny), „Historie chatu“ (otevře chat u tvých dřívějších konverzací) a „Záloha knihovny“. Okno zálohy stáhne zálohu a nově ji umí i vrátit: vyber zip, hned se zkontroluje a obnoví se při příštím spuštění CartaColibri; do té doby to můžeš zrušit. Knihovna s tisíci dokumenty se otevírá rychleji: seznam sestaví prvních 300 řádků a další přidává při posouvání a dva obrázky stránky jsou mnohem menší.",
+ "d0458": "Nové v 0.2.0-alpha.15",
+ "d0459": "Nové v 0.2.0-alpha.3 až alpha.14",
+ "d0460": "**Boční tlačítka pro LegatorOCR, historii chatu a zálohu knihovny; rychlejší s velkými knihovnami** — Tři nová tlačítka v postranním panelu: „Otevřít LegatorOCR“ (přesunuto sem z panelu knihovny), „Historie chatu“ (otevře chat u tvých dřívějších konverzací) a „Záloha knihovny“. Okno zálohy stáhne zálohu a nově ji umí i vrátit: vyber zip, hned se zkontroluje a obnoví se při příštím spuštění CartaColibri; do té doby to můžeš zrušit. Knihovna s tisíci dokumenty se otevírá rychleji: seznam sestaví prvních 300 řádků a další přidává při posouvání a dva obrázky stránky jsou mnohem menší."
+}

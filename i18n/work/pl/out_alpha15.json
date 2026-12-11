@@ -1,0 +1,7 @@
+{
+ "d0456": "Boczne przyciski dla LegatorOCR, historii czatu i kopii zapasowej biblioteki; szybciej przy dużych bibliotekach",
+ "d0457": "Trzy nowe przyciski na pasku bocznym: „Otwórz LegatorOCR” (przeniesiony tam z panelu biblioteki), „Historia czatu” (otwiera czat przy twoich dawnych rozmowach) i „Kopia zapasowa biblioteki”. Okno kopii zapasowej pobiera kopię, a teraz potrafi też ją przywrócić: wybierz zip, jest sprawdzany od razu i przywracany przy następnym uruchomieniu CartaColibri; do tego czasu możesz anulować. Biblioteka z tysiącami dokumentów otwiera się szybciej: lista buduje pierwsze 300 wierszy i dodaje kolejne podczas przewijania, a dwa obrazy strony są znacznie mniejsze.",
+ "d0458": "Nowość w 0.2.0-alpha.15",
+ "d0459": "Nowości od 0.2.0-alpha.3 do alpha.14",
+ "d0460": "**Boczne przyciski dla LegatorOCR, historii czatu i kopii zapasowej biblioteki; szybciej przy dużych bibliotekach** — Trzy nowe przyciski na pasku bocznym: „Otwórz LegatorOCR” (przeniesiony tam z panelu biblioteki), „Historia czatu” (otwiera czat przy twoich dawnych rozmowach) i „Kopia zapasowa biblioteki”. Okno kopii zapasowej pobiera kopię, a teraz potrafi też ją przywrócić: wybierz zip, jest sprawdzany od razu i przywracany przy następnym uruchomieniu CartaColibri; do tego czasu możesz anulować. Biblioteka z tysiącami dokumentów otwiera się szybciej: lista buduje pierwsze 300 wierszy i dodaje kolejne podczas przewijania, a dwa obrazy strony są znacznie mniejsze."
+}
