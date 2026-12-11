@@ -346,7 +346,7 @@ pub struct Download {
 
 /// Routes that answer with a file instead of JSON.
 pub fn is_download(method: &str, route: &str) -> bool {
-    method == "GET" && matches!(route, "export" | "backup" | "feeds/opml")
+    method == "GET" && matches!(route, "export" | "backup" | "feeds/opml" | "picture")
 }
 
 pub fn download(home: Option<&str>, r: &Req) -> Result<Download, (u16, String)> {
@@ -354,6 +354,35 @@ pub fn download(home: Option<&str>, r: &Req) -> Result<Download, (u16, String)> 
     let lib = Library::open(home, false).map_err(|m| (500, m))?;
     let q = &r.query;
     match r.route {
+        // a picture of the library as it is, so the page can draw where a cited passage stands
+        "picture" => {
+            let id = q
+                .get("id")
+                .and_then(|v| v.parse::<i64>().ok())
+                .ok_or(bad("give the document id".into()))?;
+            let d = lib
+                .docs_by_id(&[id])
+                .into_iter()
+                .next()
+                .ok_or((404, "no such document".to_string()))?;
+            let ctype = match d.ext.trim_start_matches('.').to_lowercase().as_str() {
+                "png" => "image/png",
+                "jpg" | "jpeg" => "image/jpeg",
+                "gif" => "image/gif",
+                "webp" => "image/webp",
+                "bmp" => "image/bmp",
+                _ => return Err((415, "only pictures can be shown".into())),
+            };
+            if d.size > 40 * 1024 * 1024 {
+                return Err((413, "this picture is too large to show".into()));
+            }
+            let bytes = std::fs::read(&d.path).map_err(|e| (404, e.to_string()))?;
+            Ok(Download {
+                name: "picture".into(),
+                ctype,
+                bytes,
+            })
+        }
         "backup" => {
             let out = tmp_path(&lib.home, "-backup.zip.tmp");
             let res = organize::backup(&lib, &out, q.get("index").is_some_and(|v| v == "1"));

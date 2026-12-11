@@ -714,7 +714,10 @@ fn tesseract_lang(want: &str) -> String {
 /// Word positions of one image, as tesseract's TSV (for showing where a cited passage stands).
 pub fn ocr_tsv(path: &Path) -> Res<String> {
     if !use_tesseract() {
-        return Err("showing the place of a passage on a scan needs tesseract (apt install tesseract-ocr)".into());
+        return Err(
+            "showing the place of a passage on a scan needs tesseract (apt install tesseract-ocr)"
+                .into(),
+        );
     }
     let mut c = Command::new("tesseract");
     c.arg(safe_arg(path))
@@ -726,7 +729,10 @@ pub fn ocr_tsv(path: &Path) -> Res<String> {
     if !o.status.success() {
         return Err(format!(
             "tesseract failed: {}",
-            String::from_utf8_lossy(&o.stderr).chars().take(200).collect::<String>()
+            String::from_utf8_lossy(&o.stderr)
+                .chars()
+                .take(200)
+                .collect::<String>()
         ));
     }
     Ok(String::from_utf8_lossy(&o.stdout).into_owned())
@@ -735,7 +741,10 @@ pub fn ocr_tsv(path: &Path) -> Res<String> {
 /// Word positions of a PDF with a text layer, as `pdftotext -bbox` XHTML.
 pub fn pdf_bbox(path: &Path) -> Res<String> {
     if !which("pdftotext") {
-        return Err("showing the place of a passage in a PDF needs poppler (apt install poppler-utils)".into());
+        return Err(
+            "showing the place of a passage in a PDF needs poppler (apt install poppler-utils)"
+                .into(),
+        );
     }
     let mut c = Command::new("pdftotext");
     c.arg("-bbox").arg(safe_arg(path)).arg("-");

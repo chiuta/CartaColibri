@@ -51,7 +51,8 @@ fn clean(w: &str) -> Res<String> {
     let w = w.trim();
     if w.is_empty()
         || w.chars().count() > 60
-        || w.chars().any(|c| c.is_control() || matches!(c, '<' | '>' | '[' | ']' | '{' | '}' | '`'))
+        || w.chars()
+            .any(|c| c.is_control() || matches!(c, '<' | '>' | '[' | ']' | '{' | '}' | '`'))
     {
         return Err("give a word or short phrase of up to 60 characters, without brackets".into());
     }
@@ -60,14 +61,20 @@ fn clean(w: &str) -> Res<String> {
 
 fn clean_name(n: &str) -> Res<String> {
     let n = n.trim();
-    if n.is_empty() || n.chars().count() > 40 || n.chars().any(|c| c.is_control() || c == '/' || c == '\\') {
+    if n.is_empty()
+        || n.chars().count() > 40
+        || n.chars().any(|c| c.is_control() || c == '/' || c == '\\')
+    {
         return Err("give the hand a name of up to 40 characters".into());
     }
     Ok(n.to_string())
 }
 
 pub fn hand_of(h: &Hands, path: &str) -> String {
-    h.docs.get(path).cloned().unwrap_or_else(|| DEFAULT_HAND.into())
+    h.docs
+        .get(path)
+        .cloned()
+        .unwrap_or_else(|| DEFAULT_HAND.into())
 }
 
 /// Says which writer a document belongs to.
@@ -95,7 +102,9 @@ pub fn correct(home: &Path, hand: &str, wrong: &str, right: &str) -> Res<u32> {
         }
         None => {
             if list.len() >= MAX_CORRECTIONS {
-                return Err(format!("a hand keeps at most {MAX_CORRECTIONS} corrections"));
+                return Err(format!(
+                    "a hand keeps at most {MAX_CORRECTIONS} corrections"
+                ));
             }
             list.push(Correction {
                 wrong,
@@ -124,7 +133,11 @@ pub fn forget(home: &Path, hand: &str, wrong: &str) -> Res<bool> {
 /// The right spellings of a hand, most corrected first: handed to the model as words that
 /// probably appear.
 pub fn known_words(h: &Hands, hand: &str) -> Vec<String> {
-    let mut c: Vec<&Correction> = h.hands.get(hand).map(|v| v.iter().collect()).unwrap_or_default();
+    let mut c: Vec<&Correction> = h
+        .hands
+        .get(hand)
+        .map(|v| v.iter().collect())
+        .unwrap_or_default();
     c.sort_by(|a, b| b.count.cmp(&a.count).then(a.right.cmp(&b.right)));
     let mut out: Vec<String> = vec![];
     for x in c {
@@ -176,7 +189,10 @@ pub fn apply(text: &str, corrections: &[Correction]) -> (String, usize) {
 pub fn for_document(home: &Path, path: &Path) -> (Vec<String>, Vec<Correction>) {
     let h = load(home);
     let hand = hand_of(&h, &path.to_string_lossy());
-    (known_words(&h, &hand), h.hands.get(&hand).cloned().unwrap_or_default())
+    (
+        known_words(&h, &hand),
+        h.hands.get(&hand).cloned().unwrap_or_default(),
+    )
 }
 
 #[cfg(test)]
@@ -186,8 +202,16 @@ mod tests {
     #[test]
     fn a_correction_is_applied_to_whole_words_only() {
         let c = vec![
-            Correction { wrong: "Marna".into(), right: "Mama".into(), count: 1 },
-            Correction { wrong: "rn".into(), right: "m".into(), count: 1 },
+            Correction {
+                wrong: "Marna".into(),
+                right: "Mama".into(),
+                count: 1,
+            },
+            Correction {
+                wrong: "rn".into(),
+                right: "m".into(),
+                count: 1,
+            },
         ];
         let (t, n) = apply("Dragă Marna, [?Marna] și Marnaia. rn", &c);
         assert_eq!(t, "Dragă Mama, [?Mama] și Marnaia. m");
@@ -197,8 +221,14 @@ mod tests {
     #[test]
     fn corrections_belong_to_a_hand_and_count_repeats() {
         let t = tempfile::tempdir().unwrap();
-        assert_eq!(correct(t.path(), "bunicul", "Bucuresci", "București").unwrap(), 1);
-        assert_eq!(correct(t.path(), "bunicul", "Bucuresci", "București").unwrap(), 2);
+        assert_eq!(
+            correct(t.path(), "bunicul", "Bucuresci", "București").unwrap(),
+            1
+        );
+        assert_eq!(
+            correct(t.path(), "bunicul", "Bucuresci", "București").unwrap(),
+            2
+        );
         correct(t.path(), "default", "x1", "xi").unwrap();
         assign(t.path(), "/a/letter.jpg", "bunicul").unwrap();
         let (words, corr) = for_document(t.path(), Path::new("/a/letter.jpg"));

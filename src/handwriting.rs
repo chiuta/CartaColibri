@@ -1015,10 +1015,20 @@ fn detect_orientation(
 /// Like [`transcribe_plain`], tuned to the writer: the words corrected before for this hand are
 /// given to the model as known spellings, and known misreadings are put right in the result.
 pub fn transcribe_cfg(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript> {
-    let Some(home) = home() else {
-        return transcribe_plain(be, path, cfg);
-    };
-    let (known, corrections) = crate::hands::for_document(&home, path);
+    match home() {
+        Some(home) => transcribe_for_hand(be, path, cfg, &home),
+        None => transcribe_plain(be, path, cfg),
+    }
+}
+
+/// [`transcribe_cfg`] with the state folder (where `hands.json` lives) given explicitly.
+pub fn transcribe_for_hand(
+    be: &Backend,
+    path: &Path,
+    cfg: &Config,
+    home: &Path,
+) -> Res<Transcript> {
+    let (known, corrections) = crate::hands::for_document(home, path);
     if known.is_empty() && corrections.is_empty() {
         return transcribe_plain(be, path, cfg);
     }

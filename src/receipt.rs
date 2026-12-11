@@ -163,7 +163,11 @@ fn locate(path: &str, root: Option<&Path>) -> Option<PathBuf> {
     let name = path.rsplit(['/', '\\']).next()?;
     // same file name anywhere under the root (first match in name order), a few levels deep
     fn walk(dir: &Path, name: &str, depth: u8) -> Option<PathBuf> {
-        let mut entries: Vec<_> = std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).collect();
+        let mut entries: Vec<_> = std::fs::read_dir(dir)
+            .ok()?
+            .flatten()
+            .map(|e| e.path())
+            .collect();
         entries.sort();
         for e in &entries {
             if e.is_file() && e.file_name().is_some_and(|n| n.to_string_lossy() == name) {
@@ -203,8 +207,11 @@ pub fn check(r: &Receipt, root: Option<&Path>, ocr: bool) -> Check {
                     .unwrap_or_default();
                 let passage = match crate::extract::extract_safe(p, &ext, ocr) {
                     Ok(parts) => {
-                        let text: String =
-                            parts.iter().map(|(_, t)| t.as_str()).collect::<Vec<_>>().join("\n");
+                        let text: String = parts
+                            .iter()
+                            .map(|(_, t)| t.as_str())
+                            .collect::<Vec<_>>()
+                            .join("\n");
                         if passage_in(&text, &s.passage) {
                             "found"
                         } else {
@@ -224,7 +231,9 @@ pub fn check(r: &Receipt, root: Option<&Path>, ocr: bool) -> Check {
             passage,
         });
     }
-    let all = sources.iter().all(|s| s.file == "same" && s.passage == "found");
+    let all = sources
+        .iter()
+        .all(|s| s.file == "same" && s.passage == "found");
     let any = sources.iter().any(|s| s.passage == "found");
     let verdict = if seal_ok && all {
         "holds"
@@ -268,8 +277,16 @@ mod tests {
     fn a_receipt_holds_until_the_file_or_the_receipt_changes() {
         let t = tempfile::tempdir().unwrap();
         let f = t.path().join("contract.txt");
-        std::fs::write(&f, "The payment terms are thirty days after the invoice date.").unwrap();
-        let r = make("when?", &reply(&f.to_string_lossy(), "payment terms are thirty days"), "mock");
+        std::fs::write(
+            &f,
+            "The payment terms are thirty days after the invoice date.",
+        )
+        .unwrap();
+        let r = make(
+            "when?",
+            &reply(&f.to_string_lossy(), "payment terms are thirty days"),
+            "mock",
+        );
         assert_eq!(check(&r, None, false).verdict, "holds");
 
         let mut edited = r.clone();
@@ -295,7 +312,14 @@ mod tests {
         let text = "The supplier delivers the goods within ten days.";
         std::fs::write(mine.join("offer.txt"), text).unwrap();
         std::fs::write(theirs.join("offer.txt"), text).unwrap();
-        let r = make("q", &reply(&mine.join("offer.txt").to_string_lossy(), "delivers the goods within ten days"), "mock");
+        let r = make(
+            "q",
+            &reply(
+                &mine.join("offer.txt").to_string_lossy(),
+                "delivers the goods within ten days",
+            ),
+            "mock",
+        );
         std::fs::remove_file(mine.join("offer.txt")).unwrap();
         assert_eq!(check(&r, None, false).sources[0].file, "missing");
         let c = check(&r, Some(&t.path().join("theirs")), false);
@@ -304,7 +328,13 @@ mod tests {
 
     #[test]
     fn a_passage_survives_different_line_breaks() {
-        assert!(passage_in("The  payment\nterms are thirty days after the invoice date, as agreed.", "payment terms are thirty days after the invoice date"));
-        assert!(!passage_in("The payment terms are sixty days.", "payment terms are thirty days after the invoice date"));
+        assert!(passage_in(
+            "The  payment\nterms are thirty days after the invoice date, as agreed.",
+            "payment terms are thirty days after the invoice date"
+        ));
+        assert!(!passage_in(
+            "The payment terms are sixty days.",
+            "payment terms are thirty days after the invoice date"
+        ));
     }
 }

@@ -1,0 +1,613 @@
+{
+ "h_new": {
+  "en": "New in 0.2.0-alpha.14",
+  "ro": "Noutăți în 0.2.0-alpha.14",
+  "fr": "Nouveautés de la 0.2.0-alpha.14",
+  "it": "Novità in 0.2.0-alpha.14",
+  "es": "Novedades de 0.2.0-alpha.14",
+  "pt": "Novidades da 0.2.0-alpha.14",
+  "de": "Neu in 0.2.0-alpha.14",
+  "hu": "Újdonságok a 0.2.0-alpha.14 verzióban"
+ },
+ "h_mid": {
+  "en": "New in 0.2.0-alpha.3 to alpha.13",
+  "ro": "Noutăți din 0.2.0-alpha.3 până la alpha.13",
+  "fr": "Nouveautés des 0.2.0-alpha.3 à alpha.13",
+  "it": "Novità da 0.2.0-alpha.3 ad alpha.13",
+  "es": "Novedades de 0.2.0-alpha.3 a alpha.13",
+  "pt": "Novidades da 0.2.0-alpha.3 à alpha.13",
+  "de": "Neu in 0.2.0-alpha.3 bis alpha.13",
+  "hu": "Újdonságok a 0.2.0-alpha.3 és alpha.13 közötti verziókban"
+ },
+ "power": {
+  "en": "**More analyses** — the exam of the library, what is missing, the answer ladder, the night shift, receipts, standing questions, the devil’s advocate, search in all languages, handwriting corrections and lending between libraries; plus the thread of each document and “Show on the page” for passages cited from scans.",
+  "ro": "**Mai multe analize** — examenul bibliotecii, ce lipsește, scara răspunsului, tura de noapte, chitanțe, întrebări de veghe, avocatul diavolului, căutare în toate limbile, corecturi de scris de mână și împrumut între biblioteci; plus firul fiecărui document și „Arată pe pagină” pentru pasajele citate din scanări.",
+  "fr": "**Plus d’analyses** — l’examen de la bibliothèque, ce qui manque, l’échelle des réponses, l’équipe de nuit, les reçus, les questions permanentes, l’avocat du diable, la recherche dans toutes les langues, les corrections d’écriture manuscrite et le prêt entre bibliothèques ; plus le fil de chaque document et « Montrer sur la page » pour les passages cités à partir de scans.",
+  "it": "**Altre analisi** — l'esame della biblioteca, che cosa manca, la scala delle risposte, il turno di notte, le ricevute, le domande permanenti, l'avvocato del diavolo, la ricerca in tutte le lingue, le correzioni della scrittura a mano e il prestito tra biblioteche; in più il filo di ogni documento e “Mostra sulla pagina” per i brani citati da scansioni.",
+  "es": "**Más análisis** — el examen de la biblioteca, qué falta, la escalera de respuestas, el turno de noche, los recibos, las preguntas permanentes, el abogado del diablo, la búsqueda en todos los idiomas, las correcciones de escritura a mano y el préstamo entre bibliotecas; además, el hilo de cada documento y «Mostrar en la página» para los pasajes citados de documentos escaneados.",
+  "pt": "**Mais análises** — o exame da biblioteca, o que falta, a escada de respostas, o turno da noite, os recibos, as perguntas permanentes, o advogado do diabo, a pesquisa em todas as línguas, as correções de caligrafia e o empréstimo entre bibliotecas; e ainda o fio de cada documento e “Mostrar na página” para passagens citadas a partir de digitalizações.",
+  "de": "**Weitere Analysen** — die Prüfung der Bibliothek, was fehlt, die Antwortleiter, die Nachtschicht, Belege, Dauerfragen, der Anwalt des Teufels, die Suche in allen Sprachen, Handschrift-Korrekturen und die Ausleihe zwischen Bibliotheken; dazu der Faden jedes Dokuments und „Auf der Seite zeigen“ für Textstellen, die aus Scans zitiert werden.",
+  "hu": "**További elemzések** — a könyvtár vizsgája, mi hiányzik, a válaszlétra, az éjszakai műszak, nyugták, állandó kérdések, az ördög ügyvédje, keresés minden nyelven, kézírás-javítások és kölcsönzés könyvtárak között; továbbá minden dokumentum fonala és a „Mutasd az oldalon” a szkennelt lapokról idézett szövegrészekhez."
+ },
+ "news": [
+  {
+   "en": [
+    "The exam of the library",
+    "CartaColibri now grades itself on your documents. `cartacolibri exam` (or “More analyses” → “Exam of the library”) makes questions from sentences of your own files, so the document that must come back is known, and tells you how often each search mode finds it, with a grade from 1 to 10 and advice. It measures search; it does not judge whether a model’s wording is true."
+   ],
+   "ro": [
+    "Examenul bibliotecii",
+    "CartaColibri își dă acum singur notă pe documentele tale. `cartacolibri exam` (sau „Mai multe analize” → „Examenul bibliotecii”) face întrebări din propoziții ale fișierelor tale, deci se știe ce document trebuie găsit, și îți spune cât de des îl găsește fiecare mod de căutare, cu o notă de la 1 la 10 și sfaturi. Măsoară căutarea; nu judecă dacă formularea unui model este adevărată."
+   ],
+   "fr": [
+    "L’examen de la bibliothèque",
+    "CartaColibri se note maintenant lui-même sur tes documents. `cartacolibri exam` (ou « Plus d’analyses » → « Examen de la bibliothèque ») fabrique des questions à partir de phrases de tes propres fichiers, si bien qu’on sait quel document doit revenir, et te dit à quelle fréquence chaque mode de recherche le trouve, avec une note de 1 à 10 et des conseils. Il mesure la recherche ; il ne juge pas si la formulation d’un modèle est vraie."
+   ],
+   "it": [
+    "L'esame della biblioteca",
+    "Ora CartaColibri si dà il voto da solo sui tuoi documenti. `cartacolibri exam` (oppure “Altre analisi” → “Esame della biblioteca”) ricava domande da frasi dei tuoi stessi file, quindi si sa quale documento deve tornare, e ti dice quanto spesso ogni modalità di ricerca lo trova, con un voto da 1 a 10 e dei consigli. Misura la ricerca; non giudica se le parole di un modello sono vere."
+   ],
+   "es": [
+    "El examen de la biblioteca",
+    "CartaColibri ahora se pone nota a sí mismo con tus documentos. `cartacolibri exam` (o «Más análisis» → «Examen de la biblioteca») hace preguntas a partir de frases de tus propios archivos, así que se sabe qué documento debe aparecer, y te dice con qué frecuencia lo encuentra cada modo de búsqueda, con una nota del 1 al 10 y consejos. Mide la búsqueda; no juzga si la redacción de un modelo es cierta."
+   ],
+   "pt": [
+    "O exame da biblioteca",
+    "O CartaColibri agora dá nota a si próprio com base nos teus documentos. `cartacolibri exam` (ou “Mais análises” → “Exame da biblioteca”) faz perguntas a partir de frases dos teus próprios ficheiros, por isso sabe-se qual é o documento que tem de aparecer, e diz-te com que frequência cada modo de pesquisa o encontra, com uma nota de 1 a 10 e conselhos. Mede a pesquisa; não avalia se a formulação de um modelo é verdadeira."
+   ],
+   "de": [
+    "Die Prüfung der Bibliothek",
+    "CartaColibri benotet sich jetzt selbst anhand deiner Dokumente. `cartacolibri exam` (oder „Weitere Analysen“ → „Prüfung der Bibliothek“) bildet Fragen aus Sätzen deiner eigenen Dateien, daher ist bekannt, welches Dokument zurückkommen muss, und sagt dir, wie oft jeder Suchmodus es findet, mit einer Note von 1 bis 10 und Ratschlägen. Es misst die Suche; es beurteilt nicht, ob die Formulierung eines Modells wahr ist."
+   ],
+   "hu": [
+    "A könyvtár vizsgája",
+    "A CartaColibri mostantól saját magát osztályozza a dokumentumaidon. A `cartacolibri exam` (vagy „További elemzések” → „A könyvtár vizsgája”) a saját fájljaid mondataiból készít kérdéseket, így tudni lehet, melyik dokumentumnak kell visszajönnie, és megmondja, milyen gyakran találja meg az egyes keresési mód, 1-től 10-ig terjedő osztályzattal és tanácsokkal. A keresést méri; azt nem ítéli meg, hogy igaz-e, amit egy modell megfogalmaz."
+   ]
+  },
+  {
+   "en": [
+    "What is missing",
+    "`gaps` lists, without any AI, what your library does not have: documents that are mentioned but absent (“Annex 3”, “nr. 412/2025”), holes in numbered file names (inv-101, inv-102, inv-104 → 103 is missing) and months with no document in an otherwise steady flow."
+   ],
+   "ro": [
+    "Ce lipsește",
+    "`gaps` arată, fără niciun AI, ce nu are biblioteca ta: documente pomenite dar absente („Anexa 3”, „nr. 412/2025”), goluri în numele de fișiere numerotate (inv-101, inv-102, inv-104 → lipsește 103) și luni fără niciun document într-un flux altfel constant."
+   ],
+   "fr": [
+    "Ce qui manque",
+    "`gaps` liste, sans aucune IA, ce que ta bibliothèque n’a pas : les documents mentionnés mais absents (« Annexe 3 », « nr. 412/2025 »), les trous dans les noms de fichiers numérotés (inv-101, inv-102, inv-104 → il manque 103) et les mois sans aucun document dans un flux par ailleurs régulier."
+   ],
+   "it": [
+    "Che cosa manca",
+    "`gaps` elenca, senza alcuna AI, ciò che la tua biblioteca non ha: documenti citati ma assenti (“Allegato 3”, “nr. 412/2025”), buchi nei nomi di file numerati (inv-101, inv-102, inv-104 → manca 103) e mesi senza documenti in un flusso altrimenti regolare."
+   ],
+   "es": [
+    "Qué falta",
+    "`gaps` enumera, sin ninguna IA, lo que tu biblioteca no tiene: documentos que se mencionan pero no están («Anexo 3», «nr. 412/2025»), huecos en los nombres de archivo numerados (inv-101, inv-102, inv-104 → falta el 103) y meses sin ningún documento en un flujo por lo demás constante."
+   ],
+   "pt": [
+    "O que falta",
+    "`gaps` lista, sem qualquer IA, o que a tua biblioteca não tem: documentos que são mencionados mas não existem (“Anexo 3”, “nr. 412/2025”), buracos em nomes de ficheiros numerados (inv-101, inv-102, inv-104 → falta o 103) e meses sem nenhum documento num fluxo que, de resto, é regular."
+   ],
+   "de": [
+    "Was fehlt",
+    "`gaps` listet ganz ohne KI auf, was deine Bibliothek nicht hat: Dokumente, die erwähnt werden, aber fehlen („Anhang 3“, „nr. 412/2025“), Lücken in nummerierten Dateinamen (inv-101, inv-102, inv-104 → 103 fehlt) und Monate ohne Dokument in einem sonst gleichmäßigen Fluss."
+   ],
+   "hu": [
+    "Mi hiányzik",
+    "A `gaps` mindenféle AI nélkül felsorolja, mi nincs meg a könyvtáradban: az említett, de hiányzó dokumentumokat („3. melléklet”, „nr. 412/2025”), a lyukakat a számozott fájlnevekben (inv-101, inv-102, inv-104 → a 103 hiányzik), és azokat a hónapokat, amelyekben nincs dokumentum egy egyébként egyenletes folyamban."
+   ]
+  },
+  {
+   "en": [
+    "The answer ladder",
+    "A question now climbs only as far as it has to. `ladder` answers first offline, at once, with no model; the model is asked only when that answer does not cover the question. You see which rung answered and how long each took."
+   ],
+   "ro": [
+    "Scara răspunsului",
+    "O întrebare urcă acum doar cât trebuie. `ladder` răspunde întâi offline, pe loc, fără model; modelul este întrebat doar când acel răspuns nu acoperă întrebarea. Vezi ce treaptă a răspuns și cât a durat fiecare."
+   ],
+   "fr": [
+    "L’échelle des réponses",
+    "Une question ne monte désormais que jusqu’où il le faut. `ladder` répond d’abord hors ligne, tout de suite, sans modèle ; le modèle n’est interrogé que si cette réponse ne couvre pas la question. Tu vois quel échelon a répondu et combien de temps chacun a mis."
+   ],
+   "it": [
+    "La scala delle risposte",
+    "Ora una domanda sale solo fin dove è necessario. `ladder` risponde prima offline, subito, senza modello; il modello viene interpellato solo quando quella risposta non copre la domanda. Vedi quale gradino ha risposto e quanto tempo ha impiegato ciascuno."
+   ],
+   "es": [
+    "La escalera de respuestas",
+    "Ahora una pregunta sube solo hasta donde hace falta. `ladder` responde primero sin conexión, al instante, sin modelo; solo se consulta al modelo cuando esa respuesta no cubre la pregunta. Ves qué peldaño ha respondido y cuánto ha tardado cada uno."
+   ],
+   "pt": [
+    "A escada de respostas",
+    "Uma pergunta agora sobe apenas até onde for preciso. `ladder` responde primeiro offline, de imediato, sem modelo; o modelo só é consultado quando essa resposta não cobre a pergunta. Vês qual foi o degrau que respondeu e quanto tempo demorou cada um."
+   ],
+   "de": [
+    "Die Antwortleiter",
+    "Eine Frage steigt jetzt nur so hoch, wie sie muss. `ladder` antwortet zuerst offline, sofort, ohne Modell; das Modell wird nur gefragt, wenn diese Antwort die Frage nicht abdeckt. Du siehst, welche Sprosse geantwortet hat und wie lange jede gebraucht hat."
+   ],
+   "hu": [
+    "A válaszlétra",
+    "Egy kérdés mostantól csak addig mászik, ameddig muszáj. A `ladder` először offline válaszol, azonnal, modell nélkül; a modellt csak akkor kérdezzük meg, ha ez a válasz nem fedi le a kérdést. Látod, melyik létrafok válaszolt, és mennyi ideig tartott mindegyik."
+   ]
+  },
+  {
+   "en": [
+    "The night shift",
+    "`night run` makes a card for every new document while you do not need the computer: a summary, the questions it answers, dates, amounts and contacts. By day, `night ask` (or “Night shift” in the page) answers from the cards at once, and the slow model is needed only for what the cards do not cover."
+   ],
+   "ro": [
+    "Tura de noapte",
+    "`night run` face o fișă pentru fiecare document nou cât timp nu ai nevoie de calculator: rezumat, întrebările la care răspunde, date, sume și contacte. Ziua, `night ask` (sau „Tura de noapte” din pagină) răspunde din fișe pe loc, iar modelul lent e necesar doar pentru ce nu acoperă fișele."
+   ],
+   "fr": [
+    "L’équipe de nuit",
+    "`night run` fait une fiche pour chaque nouveau document pendant que tu n’as pas besoin de l’ordinateur : un résumé, les questions auxquelles il répond, les dates, les montants et les contacts. Le jour, `night ask` (ou « Équipe de nuit » dans la page) répond tout de suite à partir des fiches, et le modèle, lent, ne sert que pour ce que les fiches ne couvrent pas."
+   ],
+   "it": [
+    "Il turno di notte",
+    "`night run` prepara una scheda per ogni nuovo documento mentre il computer non ti serve: un riassunto, le domande a cui risponde, date, importi e contatti. Di giorno, `night ask` (oppure “Turno di notte” nella pagina) risponde subito dalle schede, e il modello lento serve solo per ciò che le schede non coprono."
+   ],
+   "es": [
+    "El turno de noche",
+    "`night run` hace una ficha de cada documento nuevo mientras no necesitas el ordenador: un resumen, las preguntas a las que responde, fechas, importes y contactos. De día, `night ask` (o «Turno de noche» en la página) responde al instante a partir de las fichas, y el modelo lento solo hace falta para lo que las fichas no cubren."
+   ],
+   "pt": [
+    "O turno da noite",
+    "`night run` faz uma ficha para cada documento novo enquanto não precisas do computador: um resumo, as perguntas a que responde, datas, montantes e contactos. De dia, `night ask` (ou “Turno da noite” na página) responde de imediato a partir das fichas, e o modelo lento só é necessário para o que as fichas não cobrem."
+   ],
+   "de": [
+    "Die Nachtschicht",
+    "`night run` legt für jedes neue Dokument eine Karte an, während du den Computer nicht brauchst: eine Zusammenfassung, die Fragen, die es beantwortet, Daten, Beträge und Kontakte. Tagsüber antwortet `night ask` (oder „Nachtschicht“ auf der Seite) sofort aus den Karten, und das langsame Modell wird nur für das gebraucht, was die Karten nicht abdecken."
+   ],
+   "hu": [
+    "Az éjszakai műszak",
+    "A `night run` minden új dokumentumhoz kártyát készít, amíg nincs szükséged a számítógépre: összefoglalót, a kérdéseket, amelyekre választ ad, dátumokat, összegeket és kapcsolattartókat. Nappal a `night ask` (vagy az oldalon az „Éjszakai műszak”) azonnal válaszol a kártyákból, a lassú modellre pedig csak ahhoz van szükség, amit a kártyák nem fednek le."
+   ]
+  },
+  {
+   "en": [
+    "Receipts for answers",
+    "Every answer can be saved as a receipt: the question, the cited passages and a SHA-256 checksum of every source file. `receipt check` tells anyone who has the same files — with no AI and no library — whether the files are unchanged and each passage really stands in its file. A receipt shows that an answer fits certain files; it is not a signature and does not prove who made it."
+   ],
+   "ro": [
+    "Chitanțe pentru răspunsuri",
+    "Orice răspuns poate fi salvat ca o chitanță: întrebarea, pasajele citate și suma de control SHA-256 a fiecărui fișier-sursă. `receipt check` îi spune oricui are aceleași fișiere — fără AI și fără bibliotecă — dacă fișierele sunt neschimbate și dacă fiecare pasaj chiar se află în fișierul lui. O chitanță arată că un răspuns se potrivește cu anumite fișiere; nu este o semnătură și nu dovedește cine a făcut-o."
+   ],
+   "fr": [
+    "Des reçus pour les réponses",
+    "Chaque réponse peut être enregistrée sous forme de reçu : la question, les passages cités et une somme de contrôle SHA-256 de chaque fichier source. `receipt check` dit à quiconque possède les mêmes fichiers — sans IA et sans bibliothèque — si les fichiers sont inchangés et si chaque passage figure réellement dans son fichier. Un reçu montre qu’une réponse correspond à certains fichiers ; ce n’est pas une signature et il ne prouve pas qui l’a fait."
+   ],
+   "it": [
+    "Ricevute per le risposte",
+    "Ogni risposta può essere salvata come ricevuta: la domanda, i brani citati e un checksum SHA-256 di ogni file di origine. `receipt check` dice a chiunque abbia gli stessi file — senza AI e senza biblioteca — se i file sono invariati e se ogni brano si trova davvero nel suo file. Una ricevuta mostra che una risposta corrisponde a certi file; non è una firma e non prova chi l'ha fatta."
+   ],
+   "es": [
+    "Recibos de las respuestas",
+    "Cada respuesta puede guardarse como recibo: la pregunta, los pasajes citados y una suma de comprobación SHA-256 de cada archivo fuente. `receipt check` le dice a cualquiera que tenga los mismos archivos — sin IA y sin biblioteca — si los archivos siguen sin cambios y si cada pasaje está de verdad en su archivo. Un recibo muestra que una respuesta se corresponde con ciertos archivos; no es una firma y no demuestra quién la hizo."
+   ],
+   "pt": [
+    "Recibos para as respostas",
+    "Cada resposta pode ser guardada como um recibo: a pergunta, as passagens citadas e uma soma de verificação SHA-256 de cada ficheiro de origem. `receipt check` diz a qualquer pessoa que tenha os mesmos ficheiros — sem IA e sem biblioteca — se os ficheiros estão inalterados e se cada passagem está mesmo no seu ficheiro. Um recibo mostra que uma resposta corresponde a certos ficheiros; não é uma assinatura e não prova quem a fez."
+   ],
+   "de": [
+    "Belege für Antworten",
+    "Jede Antwort lässt sich als Beleg speichern: die Frage, die zitierten Textstellen und eine SHA-256-Prüfsumme jeder Quelldatei. `receipt check` sagt jedem, der dieselben Dateien hat — ohne KI und ohne Bibliothek —, ob die Dateien unverändert sind und jede Textstelle wirklich in ihrer Datei steht. Ein Beleg zeigt, dass eine Antwort zu bestimmten Dateien passt; er ist keine Signatur und beweist nicht, wer ihn erstellt hat."
+   ],
+   "hu": [
+    "Nyugták a válaszokhoz",
+    "Minden válasz elmenthető nyugtaként: a kérdés, az idézett szövegrészek és minden forrásfájl SHA-256 ellenőrző összege. A `receipt check` bárkinek, akinél megvannak ugyanazok a fájlok, megmondja — AI és könyvtár nélkül —, hogy a fájlok változatlanok-e, és hogy minden szövegrész valóban ott áll-e a fájljában. A nyugta azt mutatja, hogy egy válasz bizonyos fájlokhoz illik; ez nem aláírás, és nem bizonyítja, ki készítette."
+   ]
+  },
+  {
+   "en": [
+    "Standing questions",
+    "Save a question, not a search. `standing run` answers it again after new documents arrive and reports only what changed in the answer: the sentences that are new, those that are gone, and the documents that are new among its sources."
+   ],
+   "ro": [
+    "Întrebări de veghe",
+    "Salvează o întrebare, nu o căutare. `standing run` îi răspunde din nou după ce apar documente noi și raportează doar ce s-a schimbat în răspuns: propozițiile noi, cele dispărute și documentele noi dintre surse."
+   ],
+   "fr": [
+    "Les questions permanentes",
+    "Enregistre une question, pas une recherche. `standing run` y répond de nouveau après l’arrivée de nouveaux documents et ne signale que ce qui a changé dans la réponse : les phrases nouvelles, celles qui ont disparu, et les documents nouveaux parmi ses sources."
+   ],
+   "it": [
+    "Domande permanenti",
+    "Salva una domanda, non una ricerca. `standing run` risponde di nuovo dopo l'arrivo di nuovi documenti e riferisce solo che cosa è cambiato nella risposta: le frasi nuove, quelle sparite e i documenti nuovi tra le sue fonti."
+   ],
+   "es": [
+    "Preguntas permanentes",
+    "Guarda una pregunta, no una búsqueda. `standing run` la responde de nuevo cuando llegan documentos nuevos e informa solo de lo que ha cambiado en la respuesta: las frases que son nuevas, las que han desaparecido y los documentos que son nuevos entre sus fuentes."
+   ],
+   "pt": [
+    "Perguntas permanentes",
+    "Guarda uma pergunta, não uma pesquisa. `standing run` responde-lhe de novo depois de chegarem documentos novos e comunica apenas o que mudou na resposta: as frases que são novas, as que desapareceram e os documentos que são novos entre as suas fontes."
+   ],
+   "de": [
+    "Dauerfragen",
+    "Speichere eine Frage, keine Suche. `standing run` beantwortet sie erneut, nachdem neue Dokumente eingetroffen sind, und meldet nur, was sich an der Antwort geändert hat: die Sätze, die neu sind, die, die weggefallen sind, und die Dokumente, die unter ihren Quellen neu sind."
+   ],
+   "hu": [
+    "Állandó kérdések",
+    "Kérdést ments el, ne keresést. A `standing run` újra megválaszolja, miután új dokumentumok érkeztek, és csak azt jelenti, mi változott a válaszban: az új mondatokat, azokat, amelyek eltűntek, és azokat a dokumentumokat, amelyek újak a forrásai között."
+   ]
+  },
+  {
+   "en": [
+    "The devil’s advocate",
+    "Write a statement and `devil` lists what in your library supports it and what speaks against it — a sentence about the same thing with a different number or a negation — and how many independent documents each side has. No model is used. It is a list of places to read, not a verdict."
+   ],
+   "ro": [
+    "Avocatul diavolului",
+    "Scrie o afirmație, iar `devil` arată ce o susține în biblioteca ta și ce o contrazice — o propoziție despre același lucru cu alt număr sau cu o negație — și câte documente independente are fiecare parte. Nu se folosește niciun model. Este o listă de locuri de citit, nu un verdict."
+   ],
+   "fr": [
+    "L’avocat du diable",
+    "Écris une affirmation et `devil` liste ce qui, dans ta bibliothèque, la soutient et ce qui la contredit — une phrase sur la même chose avec un nombre différent ou une négation — ainsi que le nombre de documents indépendants de chaque côté. Aucun modèle n’est utilisé. C’est une liste d’endroits à lire, pas un verdict."
+   ],
+   "it": [
+    "L'avvocato del diavolo",
+    "Scrivi un'affermazione e `devil` elenca ciò che nella tua biblioteca la sostiene e ciò che la contraddice — una frase sulla stessa cosa con un numero diverso o una negazione — e quanti documenti indipendenti ha ciascuna parte. Non viene usato alcun modello. È un elenco di punti da leggere, non un verdetto."
+   ],
+   "es": [
+    "El abogado del diablo",
+    "Escribe una afirmación y `devil` enumera lo que en tu biblioteca la apoya y lo que habla en su contra — una frase sobre lo mismo con un número distinto o una negación — y cuántos documentos independientes tiene cada parte. No se usa ningún modelo. Es una lista de lugares que leer, no un veredicto."
+   ],
+   "pt": [
+    "O advogado do diabo",
+    "Escreve uma afirmação e `devil` lista o que na tua biblioteca a apoia e o que a contraria — uma frase sobre o mesmo assunto com um número diferente ou uma negação — e quantos documentos independentes tem cada lado. Não é usado nenhum modelo. É uma lista de sítios para ler, não um veredicto."
+   ],
+   "de": [
+    "Der Anwalt des Teufels",
+    "Schreib eine Aussage, und `devil` listet auf, was in deiner Bibliothek sie stützt und was gegen sie spricht — ein Satz über dieselbe Sache mit einer anderen Zahl oder einer Verneinung — und wie viele unabhängige Dokumente jede Seite hat. Es wird kein Modell verwendet. Es ist eine Liste von Stellen zum Nachlesen, kein Urteil."
+   ],
+   "hu": [
+    "Az ördög ügyvédje",
+    "Írj le egy állítást, és a `devil` felsorolja, mi támasztja alá a könyvtáradban, és mi szól ellene — egy ugyanarról szóló mondat más számmal vagy tagadással —, és azt is, hány független dokumentuma van az egyes oldalaknak. Modellt nem használunk. Ez az elolvasandó helyek listája, nem ítélet."
+   ]
+  },
+  {
+   "en": [
+    "Ask in one language, find in all",
+    "`xsearch` translates your question, with your own engine, into the languages your documents are written in and searches each version; every result says which language found it, and the passages stay in their original. You can type the translations yourself (`--tr`), so it also works with no engine."
+   ],
+   "ro": [
+    "Întreabă într-o limbă, găsește în toate",
+    "`xsearch` îți traduce întrebarea, cu motorul tău, în limbile în care sunt scrise documentele și caută fiecare variantă; fiecare rezultat spune prin ce limbă a fost găsit, iar pasajele rămân în original. Poți scrie tu traducerile (`--tr`), deci merge și fără motor."
+   ],
+   "fr": [
+    "Demande dans une langue, trouve dans toutes",
+    "`xsearch` traduit ta question, avec ton propre moteur, dans les langues dans lesquelles tes documents sont écrits et recherche chaque version ; chaque résultat indique quelle langue l’a trouvé, et les passages restent dans leur langue d’origine. Tu peux saisir les traductions toi-même (`--tr`), donc cela marche aussi sans moteur."
+   ],
+   "it": [
+    "Chiedi in una lingua, trova in tutte",
+    "`xsearch` traduce la tua domanda, con il tuo motore, nelle lingue in cui sono scritti i tuoi documenti e cerca ogni versione; ogni risultato dice quale lingua l'ha trovato, e i brani restano nell'originale. Puoi scrivere tu stesso le traduzioni (`--tr`), quindi funziona anche senza motore."
+   ],
+   "es": [
+    "Pregunta en un idioma, encuentra en todos",
+    "`xsearch` traduce tu pregunta, con tu propio motor, a los idiomas en que están escritos tus documentos y busca cada versión; cada resultado dice qué idioma lo ha encontrado, y los pasajes se quedan en su original. Puedes escribir tú las traducciones (`--tr`), así que también funciona sin motor."
+   ],
+   "pt": [
+    "Pergunta numa língua, encontra em todas",
+    "`xsearch` traduz a tua pergunta, com o teu próprio motor, para as línguas em que os teus documentos estão escritos e pesquisa cada versão; cada resultado diz qual foi a língua que o encontrou, e as passagens ficam no original. Podes escrever tu as traduções (`--tr`), por isso também funciona sem motor."
+   ],
+   "de": [
+    "In einer Sprache fragen, in allen finden",
+    "`xsearch` übersetzt deine Frage mit deiner eigenen Engine in die Sprachen, in denen deine Dokumente geschrieben sind, und sucht jede Fassung; jeder Treffer sagt, über welche Sprache er gefunden wurde, und die Textstellen bleiben im Original. Du kannst die Übersetzungen selbst eintippen (`--tr`), es funktioniert also auch ohne Engine."
+   ],
+   "hu": [
+    "Kérdezz egy nyelven, találj mindegyiken",
+    "Az `xsearch` a saját motoroddal lefordítja a kérdésedet azokra a nyelvekre, amelyeken a dokumentumaid íródtak, és mindegyik változattal keres; minden találat megmondja, melyik nyelven került elő, a szövegrészek pedig eredeti nyelvükön maradnak. A fordításokat magad is beírhatod (`--tr`), így motor nélkül is működik."
+   ]
+  },
+  {
+   "en": [
+    "Citations to the millimetre",
+    "For a passage cited from a scan or a photo, “Show on the page” draws rectangles on the picture exactly where the passage stands; for a PDF with a text layer it gives the page. On the command line: `locate`. Pictures need tesseract, PDF files need poppler."
+   ],
+   "ro": [
+    "Citare la milimetru",
+    "Pentru un pasaj citat dintr-o scanare sau o poză, „Arată pe pagină” desenează dreptunghiuri pe imagine exact unde se află pasajul; pentru un PDF cu strat de text dă pagina. În linia de comandă: `locate`. Pozele au nevoie de tesseract, fișierele PDF de poppler."
+   ],
+   "fr": [
+    "Des citations au millimètre",
+    "Pour un passage cité à partir d’un scan ou d’une photo, « Montrer sur la page » dessine des rectangles sur l’image exactement là où se trouve le passage ; pour un PDF avec une couche de texte, il donne la page. En ligne de commande : `locate`. Les images nécessitent tesseract, les fichiers PDF nécessitent poppler."
+   ],
+   "it": [
+    "Citazioni al millimetro",
+    "Per un brano citato da una scansione o da una foto, “Mostra sulla pagina” disegna dei rettangoli sull'immagine esattamente dove si trova il brano; per un PDF con livello di testo indica la pagina. Dalla riga di comando: `locate`. Le immagini richiedono tesseract, i file PDF richiedono poppler."
+   ],
+   "es": [
+    "Citas al milímetro",
+    "Para un pasaje citado de un documento escaneado o de una foto, «Mostrar en la página» dibuja rectángulos sobre la imagen justo donde está el pasaje; para un PDF con capa de texto indica la página. En la línea de comandos: `locate`. Las imágenes necesitan tesseract, los archivos PDF necesitan poppler."
+   ],
+   "pt": [
+    "Citações ao milímetro",
+    "Para uma passagem citada a partir de uma digitalização ou de uma fotografia, “Mostrar na página” desenha retângulos na imagem exatamente onde a passagem se encontra; para um PDF com camada de texto, indica a página. Na linha de comandos: `locate`. As imagens precisam do tesseract, os ficheiros PDF precisam do poppler."
+   ],
+   "de": [
+    "Zitate auf den Millimeter genau",
+    "Bei einer Textstelle, die aus einem Scan oder Foto zitiert wird, zeichnet „Auf der Seite zeigen“ Rechtecke auf das Bild, genau dort, wo die Textstelle steht; bei einem PDF mit Textebene nennt es die Seite. Auf der Kommandozeile: `locate`. Bilder brauchen tesseract, PDF-Dateien brauchen poppler."
+   ],
+   "hu": [
+    "Idézetek milliméterre pontosan",
+    "Szkennelt lapról vagy fényképről idézett szövegrésznél a „Mutasd az oldalon” téglalapokat rajzol a képre pontosan oda, ahol a szövegrész áll; szövegréteggel rendelkező PDF esetén az oldalt adja meg. Parancssorban: `locate`. A képekhez tesseract, a PDF fájlokhoz poppler kell."
+   ]
+  },
+  {
+   "en": [
+    "Your handwriting, learned from corrections",
+    "When a handwritten word was read wrongly, record it with `hand correct WRONG RIGHT` (or “Handwriting corrections”). The right spelling is given to the model for the next pages of the same writer, and the same misreading is put right afterwards. Each writer can have a profile of their own. Nothing is trained and nothing leaves the computer."
+   ],
+   "ro": [
+    "Scrisul tău, învățat din corecturi",
+    "Când un cuvânt scris de mână a fost citit greșit, înregistrează-l cu `hand correct WRONG RIGHT` (sau „Corecturi de scris de mână”). Forma corectă este dată modelului la următoarele pagini ale aceluiași scriitor, iar aceeași citire greșită este îndreptată după aceea. Fiecare scriitor poate avea profilul lui. Nimic nu se antrenează și nimic nu pleacă de pe calculator."
+   ],
+   "fr": [
+    "Ton écriture, apprise grâce aux corrections",
+    "Quand un mot manuscrit a été mal lu, enregistre-le avec `hand correct WRONG RIGHT` (ou « Corrections d’écriture manuscrite »). La bonne graphie est donnée au modèle pour les pages suivantes du même scripteur, et la même erreur de lecture est rectifiée par la suite. Chaque scripteur peut avoir son propre profil. Rien n’est entraîné et rien ne quitte l’ordinateur."
+   ],
+   "it": [
+    "La tua scrittura a mano, imparata dalle correzioni",
+    "Quando una parola scritta a mano è stata letta male, registrala con `hand correct WRONG RIGHT` (oppure “Correzioni della scrittura a mano”). La grafia giusta viene data al modello per le pagine successive della stessa mano, e lo stesso errore di lettura viene poi corretto. Ogni mano può avere un profilo proprio. Niente viene addestrato e niente esce dal computer."
+   ],
+   "es": [
+    "Tu letra, aprendida de las correcciones",
+    "Cuando una palabra escrita a mano se haya leído mal, regístrala con `hand correct WRONG RIGHT` (o «Correcciones de escritura a mano»). La grafía correcta se le da al modelo para las páginas siguientes de la misma persona, y la misma lectura errónea se enmienda después. Cada persona que escribe puede tener su propio perfil. No se entrena nada y nada sale del ordenador."
+   ],
+   "pt": [
+    "A tua caligrafia, aprendida com as correções",
+    "Quando uma palavra manuscrita tiver sido mal lida, regista-a com `hand correct WRONG RIGHT` (ou “Correções de caligrafia”). A grafia certa é dada ao modelo nas páginas seguintes do mesmo escrevente, e a mesma leitura errada é emendada daí em diante. Cada escrevente pode ter o seu próprio perfil. Nada é treinado e nada sai do computador."
+   ],
+   "de": [
+    "Deine Handschrift, aus Korrekturen gelernt",
+    "Wenn ein handgeschriebenes Wort falsch gelesen wurde, halte es mit `hand correct WRONG RIGHT` fest (oder über „Handschrift-Korrekturen“). Die richtige Schreibweise wird dem Modell für die nächsten Seiten desselben Schreibers mitgegeben, und derselbe Lesefehler wird danach berichtigt. Jeder Schreiber kann ein eigenes Profil haben. Nichts wird trainiert und nichts verlässt den Computer."
+   ],
+   "hu": [
+    "A kézírásod, javításokból megtanulva",
+    "Ha egy kézzel írt szót rosszul olvastunk ki, rögzítsd így: `hand correct WRONG RIGHT` (vagy „Kézírás-javítások”). A helyes írásmódot a modell megkapja ugyanannak az írónak a következő oldalaihoz, ugyanazt a félreolvasást pedig utólag helyrehozzuk. Minden írónak lehet saját profilja. Semmit sem tanítunk be, és semmi sem hagyja el a számítógépet."
+   ]
+  },
+  {
+   "en": [
+    "The thread of a document",
+    "`trail PATH` (or “Thread of the document” in the viewer) shows how a document came in and what happened to it since: uploaded, saved from the web, arrived from LegatorOCR, indexed, renamed, cited in an answer. Steps that are only worked out from the file’s place or name are marked as guesses."
+   ],
+   "ro": [
+    "Firul documentului",
+    "`trail PATH` (sau „Firul documentului” în vizualizator) arată cum a intrat un document și ce s-a întâmplat cu el de atunci: încărcat, salvat de pe web, sosit din LegatorOCR, indexat, redenumit, citat într-un răspuns. Pașii deduși doar din locul sau numele fișierului sunt marcați ca presupuneri."
+   ],
+   "fr": [
+    "Le fil d’un document",
+    "`trail PATH` (ou « Fil du document » dans la visionneuse) montre comment un document est entré et ce qui lui est arrivé depuis : téléversé, enregistré depuis le web, arrivé de LegatorOCR, indexé, renommé, cité dans une réponse. Les étapes seulement déduites de l’emplacement ou du nom du fichier sont marquées comme des suppositions."
+   ],
+   "it": [
+    "Il filo di un documento",
+    "`trail PATH` (oppure “Filo del documento” nel visualizzatore) mostra come è entrato un documento e che cosa gli è successo da allora: caricato, salvato dal web, arrivato da LegatorOCR, indicizzato, rinominato, citato in una risposta. I passi soltanto dedotti dalla posizione o dal nome del file sono segnati come ipotesi."
+   ],
+   "es": [
+    "El hilo de un documento",
+    "`trail PATH` (o «Hilo del documento» en el visor) muestra cómo entró un documento y qué le ha pasado desde entonces: subido, guardado desde la web, llegó desde LegatorOCR, indexado, renombrado, citado en una respuesta. Los pasos que solo se deducen del lugar o del nombre del archivo se marcan como suposiciones."
+   ],
+   "pt": [
+    "O fio de um documento",
+    "`trail PATH` (ou “Fio do documento” no visualizador) mostra como um documento entrou e o que lhe aconteceu desde então: carregado, guardado da web, chegou do LegatorOCR, indexado, nome alterado, citado numa resposta. Os passos que são apenas deduzidos do lugar ou do nome do ficheiro são marcados como suposições."
+   ],
+   "de": [
+    "Der Faden eines Dokuments",
+    "`trail PATH` (oder „Faden des Dokuments“ im Betrachter) zeigt, wie ein Dokument hereingekommen ist und was seither mit ihm geschehen ist: hochgeladen, aus dem Web gespeichert, von LegatorOCR eingetroffen, indexiert, umbenannt, in einer Antwort zitiert. Schritte, die nur aus dem Ort oder Namen der Datei erschlossen wurden, sind als Vermutungen markiert."
+   ],
+   "hu": [
+    "A dokumentum fonala",
+    "A `trail PATH` (vagy a megjelenítőben „A dokumentum fonala”) megmutatja, hogyan került be egy dokumentum, és mi történt vele azóta: feltöltve, a webről mentve, a LegatorOCR-ből érkezett, indexelve, átnevezve, válaszban idézve. Azokat a lépéseket, amelyekre csak a fájl helyéből vagy nevéből következtettünk, feltevésként jelöljük."
+   ]
+  },
+  {
+   "en": [
+    "Lending between libraries",
+    "With `lend serve`, another CartaColibri on your network can put a question to your library using `borrow`. Your library looks up the passages and they wait for you; only the ones you approve are handed over — a file name and the text, never a file or a folder path. It is off until you start it, needs your token, and uses plain HTTP: use it on a network you trust."
+   ],
+   "ro": [
+    "Împrumut între biblioteci",
+    "Cu `lend serve`, un alt CartaColibri din rețeaua ta poate pune o întrebare bibliotecii tale folosind `borrow`. Biblioteca ta caută pasajele, iar ele te așteaptă; sunt predate doar cele pe care le aprobi — un nume de fișier și textul, niciodată un fișier sau calea unui folder. Este oprit până îl pornești, are nevoie de tokenul tău și folosește HTTP simplu: folosește-l într-o rețea în care ai încredere."
+   ],
+   "fr": [
+    "Le prêt entre bibliothèques",
+    "Avec `lend serve`, un autre CartaColibri de ton réseau peut poser une question à ta bibliothèque au moyen de `borrow`. Ta bibliothèque cherche les passages et ils t’attendent ; seuls ceux que tu approuves sont remis — un nom de fichier et le texte, jamais un fichier ni un chemin de dossier. C’est désactivé tant que tu ne le lances pas, cela exige ton jeton et utilise du HTTP simple : utilise-le sur un réseau de confiance."
+   ],
+   "it": [
+    "Prestito tra biblioteche",
+    "Con `lend serve`, un altro CartaColibri sulla tua rete può porre una domanda alla tua biblioteca usando `borrow`. La tua biblioteca cerca i brani, che restano in attesa di te; vengono consegnati solo quelli che approvi — un nome di file e il testo, mai un file o il percorso di una cartella. È spento finché non lo avvii, richiede il tuo token e usa HTTP semplice: usalo su una rete di cui ti fidi."
+   ],
+   "es": [
+    "Préstamo entre bibliotecas",
+    "Con `lend serve`, otro CartaColibri de tu red puede hacer una pregunta a tu biblioteca usando `borrow`. Tu biblioteca busca los pasajes y estos te esperan; solo se entregan los que tú apruebas — un nombre de archivo y el texto, nunca un archivo ni la ruta de una carpeta. Está apagado hasta que lo inicias, necesita tu token y usa HTTP sin cifrar: úsalo en una red en la que confíes."
+   ],
+   "pt": [
+    "Empréstimo entre bibliotecas",
+    "Com `lend serve`, outro CartaColibri na tua rede pode fazer uma pergunta à tua biblioteca usando `borrow`. A tua biblioteca procura as passagens e elas ficam à tua espera; só são entregues as que aprovares — um nome de ficheiro e o texto, nunca um ficheiro nem o caminho de uma pasta. Está desligado até o iniciares, precisa do teu token e usa HTTP simples: usa-o numa rede em que confies."
+   ],
+   "de": [
+    "Ausleihe zwischen Bibliotheken",
+    "Mit `lend serve` kann ein anderes CartaColibri in deinem Netzwerk deiner Bibliothek über `borrow` eine Frage stellen. Deine Bibliothek sucht die Textstellen heraus, und sie warten auf dich; nur die, die du freigibst, werden übergeben — ein Dateiname und der Text, niemals eine Datei oder ein Ordnerpfad. Sie ist aus, bis du sie startest, braucht dein Token und nutzt unverschlüsseltes HTTP: Nutze sie in einem Netzwerk, dem du vertraust."
+   ],
+   "hu": [
+    "Kölcsönzés könyvtárak között",
+    "A `lend serve` paranccsal a hálózatodon lévő másik CartaColibri kérdést tehet fel a könyvtáradnak a `borrow` használatával. A könyvtárad kikeresi a szövegrészeket, és azok rád várnak; csak azokat adjuk át, amelyeket jóváhagysz — egy fájlnevet és a szöveget, fájlt vagy mappa elérési útját soha. Ki van kapcsolva, amíg el nem indítod, kell hozzá a tokened, és sima HTTP-t használ: megbízható hálózaton használd."
+   ]
+  }
+ ],
+ "cli": [
+  [
+   "`exam [--n 40] [--group G] [--modes bm25,semantic,hybrid] [--answers N] [--json]`",
+   {
+    "en": "The library’s own exam: questions made from sentences of your documents grade every search mode, with a grade from 1 to 10 and advice. `--answers N` also puts N questions to the chat and reports how well the answers are grounded.",
+    "ro": "Examenul bibliotecii: întrebări făcute din propoziții ale documentelor tale notează fiecare mod de căutare, cu o notă de la 1 la 10 și sfaturi. `--answers N` pune și N întrebări chatului și raportează cât de întemeiate sunt răspunsurile.",
+    "fr": "L’examen propre à la bibliothèque : des questions fabriquées à partir de phrases de tes documents notent chaque mode de recherche, avec une note de 1 à 10 et des conseils. `--answers N` pose aussi N questions au chat et indique à quel point les réponses sont ancrées.",
+    "it": "L'esame proprio della biblioteca: domande ricavate da frasi dei tuoi documenti danno il voto a ogni modalità di ricerca, con un voto da 1 a 10 e dei consigli. `--answers N` pone inoltre N domande alla chat e riferisce quanto sono ancorate le risposte.",
+    "es": "El examen propio de la biblioteca: preguntas hechas a partir de frases de tus documentos ponen nota a cada modo de búsqueda, con una nota del 1 al 10 y consejos. `--answers N` además hace N preguntas al chat e informa de lo bien fundamentadas que están las respuestas.",
+    "pt": "O exame da própria biblioteca: perguntas feitas a partir de frases dos teus documentos dão nota a cada modo de pesquisa, com uma nota de 1 a 10 e conselhos. `--answers N` também faz N perguntas ao chat e comunica até que ponto as respostas estão fundamentadas.",
+    "de": "Die eigene Prüfung der Bibliothek: Fragen aus Sätzen deiner Dokumente benoten jeden Suchmodus, mit einer Note von 1 bis 10 und Ratschlägen. `--answers N` stellt außerdem N Fragen an den Chat und meldet, wie gut die Antworten verankert sind.",
+    "hu": "A könyvtár saját vizsgája: a dokumentumaid mondataiból készült kérdések minden keresési módot osztályoznak, 1-től 10-ig terjedő osztályzattal és tanácsokkal. Az `--answers N` N kérdést a csevegésnek is feltesz, és jelenti, mennyire megalapozottak a válaszok."
+   }
+  ],
+  [
+   "`gaps [--group G] [--json]`",
+   {
+    "en": "What is missing, without AI: documents mentioned but absent, holes in numbered file names, months with no document.",
+    "ro": "Ce lipsește, fără AI: documente pomenite dar absente, goluri în numele de fișiere numerotate, luni fără niciun document.",
+    "fr": "Ce qui manque, sans IA : les documents mentionnés mais absents, les trous dans les noms de fichiers numérotés, les mois sans aucun document.",
+    "it": "Che cosa manca, senza AI: documenti citati ma assenti, buchi nei nomi di file numerati, mesi senza documenti.",
+    "es": "Qué falta, sin IA: documentos mencionados pero ausentes, huecos en los nombres de archivo numerados, meses sin ningún documento.",
+    "pt": "O que falta, sem IA: documentos mencionados mas inexistentes, buracos em nomes de ficheiros numerados, meses sem nenhum documento.",
+    "de": "Was fehlt, ohne KI: Dokumente, die erwähnt werden, aber fehlen, Lücken in nummerierten Dateinamen, Monate ohne Dokument.",
+    "hu": "Mi hiányzik, AI nélkül: említett, de hiányzó dokumentumok, lyukak a számozott fájlnevekben, hónapok dokumentum nélkül."
+   }
+  ],
+  [
+   "`ladder \"QUESTION\" [--small NAME:MODEL]… [--min 60] [--group G] [--lang xx] [--receipt FILE] [--json]`",
+   {
+    "en": "Answers climbing only as far as needed: offline with no model first, then the `--small` models, then the main one; it says which rung answered.",
+    "ro": "Răspunde urcând doar cât trebuie: întâi offline, fără model, apoi modelele `--small`, apoi cel principal; spune ce treaptă a răspuns.",
+    "fr": "Des réponses qui ne montent que jusqu’où il le faut : d’abord hors ligne sans modèle, puis les modèles `--small`, puis le principal ; il dit quel échelon a répondu.",
+    "it": "Risposte che salgono solo fin dove serve: prima offline senza modello, poi i modelli `--small`, poi quello principale; dice quale gradino ha risposto.",
+    "es": "Respuestas que suben solo hasta donde hace falta: primero sin conexión y sin modelo, luego los modelos `--small`, luego el principal; dice qué peldaño ha respondido.",
+    "pt": "Respostas que sobem apenas até onde for preciso: primeiro offline, sem modelo, depois os modelos `--small`, depois o principal; diz qual foi o degrau que respondeu.",
+    "de": "Antworten, die nur so hoch steigen wie nötig: zuerst offline ohne Modell, dann die `--small`-Modelle, dann das Hauptmodell; es sagt, welche Sprosse geantwortet hat.",
+    "hu": "Válaszok, amelyek csak addig másznak, ameddig kell: először offline, modell nélkül, aztán a `--small` modellek, végül a fő modell; megmondja, melyik létrafok válaszolt."
+   }
+  ],
+  [
+   "`night status`, `night run [--max N] [--minutes M] [--quick]`, `night show PATH`, `night ask \"QUESTION\"`",
+   {
+    "en": "The night shift: a card for every new document (summary, the questions it answers, dates, amounts, contacts); `night ask` answers from the cards at once, with no model.",
+    "ro": "Tura de noapte: o fișă pentru fiecare document nou (rezumat, întrebările la care răspunde, date, sume, contacte); `night ask` răspunde din fișe pe loc, fără model.",
+    "fr": "L’équipe de nuit : une fiche pour chaque nouveau document (résumé, questions auxquelles il répond, dates, montants, contacts) ; `night ask` répond tout de suite à partir des fiches, sans modèle.",
+    "it": "Il turno di notte: una scheda per ogni nuovo documento (riassunto, le domande a cui risponde, date, importi, contatti); `night ask` risponde subito dalle schede, senza modello.",
+    "es": "El turno de noche: una ficha de cada documento nuevo (resumen, las preguntas a las que responde, fechas, importes, contactos); `night ask` responde al instante a partir de las fichas, sin modelo.",
+    "pt": "O turno da noite: uma ficha para cada documento novo (resumo, as perguntas a que responde, datas, montantes, contactos); `night ask` responde de imediato a partir das fichas, sem modelo.",
+    "de": "Die Nachtschicht: eine Karte für jedes neue Dokument (Zusammenfassung, die Fragen, die es beantwortet, Daten, Beträge, Kontakte); `night ask` antwortet sofort aus den Karten, ohne Modell.",
+    "hu": "Az éjszakai műszak: kártya minden új dokumentumhoz (összefoglaló, a kérdések, amelyekre választ ad, dátumok, összegek, kapcsolattartók); a `night ask` azonnal válaszol a kártyákból, modell nélkül."
+   }
+  ],
+  [
+   "`receipt make \"QUESTION\" [--out FILE]`, `receipt check FILE [--root DIR] [--json]`",
+   {
+    "en": "A receipt holds the question, the cited passages and a SHA-256 checksum of every source file; `receipt check` verifies it with no AI and no library. It is not a signature.",
+    "ro": "O chitanță conține întrebarea, pasajele citate și suma de control SHA-256 a fiecărui fișier-sursă; `receipt check` o verifică fără AI și fără bibliotecă. Nu este o semnătură.",
+    "fr": "Un reçu contient la question, les passages cités et une somme de contrôle SHA-256 de chaque fichier source ; `receipt check` le vérifie sans IA et sans bibliothèque. Ce n’est pas une signature.",
+    "it": "Una ricevuta contiene la domanda, i brani citati e un checksum SHA-256 di ogni file di origine; `receipt check` la verifica senza AI e senza biblioteca. Non è una firma.",
+    "es": "Un recibo contiene la pregunta, los pasajes citados y una suma de comprobación SHA-256 de cada archivo fuente; `receipt check` lo verifica sin IA y sin biblioteca. No es una firma.",
+    "pt": "Um recibo guarda a pergunta, as passagens citadas e uma soma de verificação SHA-256 de cada ficheiro de origem; `receipt check` verifica-o sem IA e sem biblioteca. Não é uma assinatura.",
+    "de": "Ein Beleg enthält die Frage, die zitierten Textstellen und eine SHA-256-Prüfsumme jeder Quelldatei; `receipt check` prüft ihn ohne KI und ohne Bibliothek. Er ist keine Signatur.",
+    "hu": "A nyugta tartalmazza a kérdést, az idézett szövegrészeket és minden forrásfájl SHA-256 ellenőrző összegét; a `receipt check` AI és könyvtár nélkül ellenőrzi. Ez nem aláírás."
+   }
+  ],
+  [
+   "`standing add NAME \"QUESTION\"`, `standing list`, `standing rm NAME`, `standing run [NAME] [--every MIN] [--json]`",
+   {
+    "en": "Standing questions: `run` answers them again and reports only what changed in the answer.",
+    "ro": "Întrebări de veghe: `run` le răspunde din nou și raportează doar ce s-a schimbat în răspuns.",
+    "fr": "Questions permanentes : `run` y répond de nouveau et ne signale que ce qui a changé dans la réponse.",
+    "it": "Domande permanenti: `run` risponde di nuovo e riferisce solo che cosa è cambiato nella risposta.",
+    "es": "Preguntas permanentes: `run` las responde de nuevo e informa solo de lo que ha cambiado en la respuesta.",
+    "pt": "Perguntas permanentes: `run` responde-lhes de novo e comunica apenas o que mudou na resposta.",
+    "de": "Dauerfragen: `run` beantwortet sie erneut und meldet nur, was sich an der Antwort geändert hat.",
+    "hu": "Állandó kérdések: a `run` újra megválaszolja őket, és csak azt jelenti, mi változott a válaszban."
+   }
+  ],
+  [
+   "`devil \"STATEMENT\" [--group G] [--json]`",
+   {
+    "en": "The devil’s advocate: what supports a statement and what speaks against it (another number, a negation), with the independent documents on each side. No model; not a verdict.",
+    "ro": "Avocatul diavolului: ce susține o afirmație și ce o contrazice (alt număr, o negație), cu documentele independente de fiecare parte. Fără model; nu este un verdict.",
+    "fr": "L’avocat du diable : ce qui soutient une affirmation et ce qui la contredit (un autre nombre, une négation), avec les documents indépendants de chaque côté. Aucun modèle ; pas un verdict.",
+    "it": "L'avvocato del diavolo: ciò che sostiene un'affermazione e ciò che la contraddice (un altro numero, una negazione), con i documenti indipendenti di ciascuna parte. Nessun modello; non è un verdetto.",
+    "es": "El abogado del diablo: lo que apoya una afirmación y lo que habla en su contra (otro número, una negación), con los documentos independientes de cada parte. Sin modelo; no es un veredicto.",
+    "pt": "O advogado do diabo: o que apoia uma afirmação e o que a contraria (outro número, uma negação), com os documentos independentes de cada lado. Sem modelo; não é um veredicto.",
+    "de": "Der Anwalt des Teufels: was eine Aussage stützt und was gegen sie spricht (eine andere Zahl, eine Verneinung), mit den unabhängigen Dokumenten auf jeder Seite. Kein Modell; kein Urteil.",
+    "hu": "Az ördög ügyvédje: mi támaszt alá egy állítást, és mi szól ellene (más szám, tagadás), az egyes oldalak független dokumentumaival. Modell nélkül; nem ítélet."
+   }
+  ],
+  [
+   "`xsearch \"QUESTION\" [--langs hu,de] [--tr \"hu: …; de: …\"] [--gloss] [--group G] [--json]`",
+   {
+    "en": "Ask in one language, find in all: the question is searched in every language of your documents, translated by your engine or by you (`--tr`); `--gloss` translates the passages found.",
+    "ro": "Întreabă într-o limbă, găsește în toate: întrebarea este căutată în fiecare limbă a documentelor, tradusă de motorul tău sau de tine (`--tr`); `--gloss` traduce pasajele găsite.",
+    "fr": "Demande dans une langue, trouve dans toutes : la question est recherchée dans chaque langue de tes documents, traduite par ton moteur ou par toi (`--tr`) ; `--gloss` traduit les passages trouvés.",
+    "it": "Chiedi in una lingua, trova in tutte: la domanda viene cercata in ogni lingua dei tuoi documenti, tradotta dal tuo motore o da te (`--tr`); `--gloss` traduce i brani trovati.",
+    "es": "Pregunta en un idioma, encuentra en todos: la pregunta se busca en cada idioma de tus documentos, traducida por tu motor o por ti (`--tr`); `--gloss` traduce los pasajes encontrados.",
+    "pt": "Pergunta numa língua, encontra em todas: a pergunta é pesquisada em todas as línguas dos teus documentos, traduzida pelo teu motor ou por ti (`--tr`); `--gloss` traduz as passagens encontradas.",
+    "de": "In einer Sprache fragen, in allen finden: Die Frage wird in jeder Sprache deiner Dokumente gesucht, übersetzt von deiner Engine oder von dir (`--tr`); `--gloss` übersetzt die gefundenen Textstellen.",
+    "hu": "Kérdezz egy nyelven, találj mindegyiken: a kérdéssel a dokumentumaid minden nyelvén keresünk, a motorod vagy a te fordításodban (`--tr`); a `--gloss` lefordítja a talált szövegrészeket."
+   }
+  ],
+  [
+   "`locate PATH \"PASSAGE\" [--json]`",
+   {
+    "en": "Where on the page a passage stands: the page and one rectangle per line. Pictures need tesseract, PDF files with a text layer need poppler.",
+    "ro": "Unde se află un pasaj pe pagină: pagina și câte un dreptunghi pe rând. Pozele au nevoie de tesseract, fișierele PDF cu strat de text de poppler.",
+    "fr": "Où se trouve un passage sur la page : la page et un rectangle par ligne. Les images nécessitent tesseract, les fichiers PDF avec une couche de texte nécessitent poppler.",
+    "it": "Dove si trova un brano sulla pagina: la pagina e un rettangolo per riga. Le immagini richiedono tesseract, i file PDF con livello di testo richiedono poppler.",
+    "es": "En qué lugar de la página está un pasaje: la página y un rectángulo por línea. Las imágenes necesitan tesseract, los archivos PDF con capa de texto necesitan poppler.",
+    "pt": "Onde, na página, se encontra uma passagem: a página e um retângulo por linha. As imagens precisam do tesseract, os ficheiros PDF com camada de texto precisam do poppler.",
+    "de": "Wo auf der Seite eine Textstelle steht: die Seite und ein Rechteck pro Zeile. Bilder brauchen tesseract, PDF-Dateien mit Textebene brauchen poppler.",
+    "hu": "Hol áll egy szövegrész az oldalon: az oldal és soronként egy téglalap. A képekhez tesseract, a szövegréteggel rendelkező PDF fájlokhoz poppler kell."
+   }
+  ],
+  [
+   "`hand correct WRONG RIGHT [--hand NAME]`, `hand assign PATH NAME`, `hand forget WRONG`, `hand list`, `hand reread PATH`",
+   {
+    "en": "Handwriting profiles: a corrected word is used for the next pages of the same writer; `reread` has a document read again at the next `index`.",
+    "ro": "Profiluri de scris de mână: un cuvânt corectat este folosit la următoarele pagini ale aceluiași scriitor; `reread` face ca un document să fie citit din nou la următorul `index`.",
+    "fr": "Profils d’écriture manuscrite : un mot corrigé sert pour les pages suivantes du même scripteur ; `reread` fait relire un document au prochain `index`.",
+    "it": "Profili di scrittura a mano: una parola corretta viene usata per le pagine successive della stessa mano; `reread` fa rileggere un documento al prossimo `index`.",
+    "es": "Perfiles de escritura a mano: una palabra corregida se usa en las páginas siguientes de la misma persona; `reread` hace que un documento se lea de nuevo en el siguiente `index`.",
+    "pt": "Perfis de caligrafia: uma palavra corrigida é usada nas páginas seguintes do mesmo escrevente; `reread` faz com que um documento seja lido de novo no próximo `index`.",
+    "de": "Handschrift-Profile: Ein korrigiertes Wort wird für die nächsten Seiten desselben Schreibers verwendet; `reread` lässt ein Dokument beim nächsten `index` neu lesen.",
+    "hu": "Kézírásprofilok: a kijavított szót ugyanannak az írónak a következő oldalainál használjuk; a `reread` hatására a dokumentumot a következő `index` újra kiolvassa."
+   }
+  ],
+  [
+   "`trail PATH [--json]`",
+   {
+    "en": "The thread of a document: how it came in and what happened to it since; worked-out steps are marked as guesses.",
+    "ro": "Firul unui document: cum a intrat și ce s-a întâmplat cu el de atunci; pașii deduși sunt marcați ca presupuneri.",
+    "fr": "Le fil d’un document : comment il est entré et ce qui lui est arrivé depuis ; les étapes déduites sont marquées comme des suppositions.",
+    "it": "Il filo di un documento: come è entrato e che cosa gli è successo da allora; i passi dedotti sono segnati come ipotesi.",
+    "es": "El hilo de un documento: cómo entró y qué le ha pasado desde entonces; los pasos deducidos se marcan como suposiciones.",
+    "pt": "O fio de um documento: como entrou e o que lhe aconteceu desde então; os passos deduzidos são marcados como suposições.",
+    "de": "Der Faden eines Dokuments: wie es hereingekommen ist und was seither mit ihm geschehen ist; erschlossene Schritte sind als Vermutungen markiert.",
+    "hu": "A dokumentum fonala: hogyan került be, és mi történt vele azóta; a kikövetkeztetett lépéseket feltevésként jelöljük."
+   }
+  ],
+  [
+   "`lend serve [--port 8766] [--bind 127.0.0.1]`, `lend token`, `lend pending`, `lend approve ID [--only 1,3]`, `lend deny ID`",
+   {
+    "en": "Lets another CartaColibri on your network ask your library; only the passages you approve are handed over, never a file or a folder path. Plain HTTP: use it on a network you trust.",
+    "ro": "Lasă un alt CartaColibri din rețeaua ta să întrebe biblioteca ta; sunt predate doar pasajele pe care le aprobi, niciodată un fișier sau calea unui folder. HTTP simplu: folosește-l într-o rețea în care ai încredere.",
+    "fr": "Permet à un autre CartaColibri de ton réseau d’interroger ta bibliothèque ; seuls les passages que tu approuves sont remis, jamais un fichier ni un chemin de dossier. HTTP simple : utilise-le sur un réseau de confiance.",
+    "it": "Permette a un altro CartaColibri sulla tua rete di interrogare la tua biblioteca; vengono consegnati solo i brani che approvi, mai un file o il percorso di una cartella. HTTP semplice: usalo su una rete di cui ti fidi.",
+    "es": "Permite que otro CartaColibri de tu red pregunte a tu biblioteca; solo se entregan los pasajes que tú apruebas, nunca un archivo ni la ruta de una carpeta. HTTP sin cifrar: úsalo en una red en la que confíes.",
+    "pt": "Permite que outro CartaColibri na tua rede faça perguntas à tua biblioteca; só são entregues as passagens que aprovares, nunca um ficheiro nem o caminho de uma pasta. HTTP simples: usa-o numa rede em que confies.",
+    "de": "Lässt ein anderes CartaColibri in deinem Netzwerk deine Bibliothek befragen; nur die Textstellen, die du freigibst, werden übergeben, niemals eine Datei oder ein Ordnerpfad. Unverschlüsseltes HTTP: Nutze es in einem Netzwerk, dem du vertraust.",
+    "hu": "Lehetővé teszi, hogy a hálózatodon lévő másik CartaColibri kérdezzen a könyvtáradtól; csak azokat a szövegrészeket adjuk át, amelyeket jóváhagysz, fájlt vagy mappa elérési útját soha. Sima HTTP: megbízható hálózaton használd."
+   }
+  ],
+  [
+   "`borrow URL \"QUESTION\" --token TOKEN [--wait 120] [--json]`",
+   {
+    "en": "Puts a question to another CartaColibri library and waits for the passages its owner approves.",
+    "ro": "Pune o întrebare unei alte biblioteci CartaColibri și așteaptă pasajele pe care le aprobă proprietarul ei.",
+    "fr": "Pose une question à une autre bibliothèque CartaColibri et attend les passages que son propriétaire approuve.",
+    "it": "Pone una domanda a un'altra biblioteca CartaColibri e attende i brani che il suo proprietario approva.",
+    "es": "Hace una pregunta a otra biblioteca CartaColibri y espera los pasajes que apruebe su propietario.",
+    "pt": "Faz uma pergunta a outra biblioteca CartaColibri e espera pelas passagens que o seu dono aprovar.",
+    "de": "Stellt einer anderen CartaColibri-Bibliothek eine Frage und wartet auf die Textstellen, die ihr Besitzer freigibt.",
+    "hu": "Kérdést tesz fel egy másik CartaColibri könyvtárnak, és megvárja a szövegrészeket, amelyeket a tulajdonosa jóváhagy."
+   }
+  ]
+ ]
+}

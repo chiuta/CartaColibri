@@ -72,10 +72,7 @@ fn head(text: &str) -> String {
 }
 
 pub fn missing_refs(docs: &[(String, String)]) -> Vec<MissingRef> {
-    let heads: Vec<(String, String)> = docs
-        .iter()
-        .map(|(p, t)| (fold(base(p)), head(t)))
-        .collect();
+    let heads: Vec<(String, String)> = docs.iter().map(|(p, t)| (fold(base(p)), head(t))).collect();
     let mut found: BTreeMap<String, (String, BTreeSet<String>)> = BTreeMap::new();
     for (path, text) in docs {
         for (key, shown) in annex_refs(text) {
@@ -149,7 +146,10 @@ pub fn series_gaps(paths: &[String]) -> Vec<SeriesGap> {
         if span as usize > nums.len() * 2 {
             continue;
         }
-        let missing: Vec<u64> = (first..=last).filter(|n| !nums.contains(n)).take(50).collect();
+        let missing: Vec<u64> = (first..=last)
+            .filter(|n| !nums.contains(n))
+            .take(50)
+            .collect();
         if !missing.is_empty() {
             out.push(SeriesGap {
                 series: prefix,
@@ -225,7 +225,10 @@ mod tests {
     #[test]
     fn an_annex_that_is_mentioned_but_absent_is_reported() {
         let docs = vec![
-            d("contract.txt", "The prices are listed in Annex 3 and the schedule in Annex 1."),
+            d(
+                "contract.txt",
+                "The prices are listed in Annex 3 and the schedule in Annex 1.",
+            ),
             d("annex-1.txt", "Schedule of deliveries."),
         ];
         let m = missing_refs(&docs);
@@ -237,7 +240,10 @@ mod tests {
     #[test]
     fn an_annex_found_by_its_heading_is_not_missing() {
         let docs = vec![
-            d("contract.txt", "Conform anexei 2, plata se face lunar. Vezi anexa nr. 2."),
+            d(
+                "contract.txt",
+                "Conform anexei 2, plata se face lunar. Vezi anexa nr. 2.",
+            ),
             d("scan0007.txt", "ANEXA NR. 2\nGrafic de plăți"),
         ];
         assert!(missing_refs(&docs).is_empty(), "{:?}", missing_refs(&docs));
@@ -246,7 +252,10 @@ mod tests {
     #[test]
     fn a_registered_number_with_no_document_is_reported() {
         let docs = vec![
-            d("reply.txt", "Ca răspuns la adresa nr. 412/2025, vă comunicăm următoarele."),
+            d(
+                "reply.txt",
+                "Ca răspuns la adresa nr. 412/2025, vă comunicăm următoarele.",
+            ),
             d("other.txt", "Nr. 77/2025\nNotă internă."),
         ];
         let m = missing_refs(&docs);
@@ -256,10 +265,16 @@ mod tests {
 
     #[test]
     fn holes_in_a_numbered_series_are_listed() {
-        let p: Vec<String> = ["inv-101.pdf", "inv-102.pdf", "inv-104.pdf", "x/inv-105.pdf", "2024.txt"]
-            .iter()
-            .map(|s| s.to_string())
-            .collect();
+        let p: Vec<String> = [
+            "inv-101.pdf",
+            "inv-102.pdf",
+            "inv-104.pdf",
+            "x/inv-105.pdf",
+            "2024.txt",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
         let g = series_gaps(&p);
         assert_eq!(g.len(), 1);
         assert_eq!(g[0].missing, vec![103]);
@@ -280,7 +295,10 @@ mod tests {
         // 2024-01 .. 2024-08 without 2024-05
         let day = 86_400;
         let jan = 1_704_067_200; // 2024-01-01
-        let t: Vec<i64> = [0, 31, 60, 91, 152, 182, 213].iter().map(|d| jan + d * day).collect();
+        let t: Vec<i64> = [0, 31, 60, 91, 152, 182, 213]
+            .iter()
+            .map(|d| jan + d * day)
+            .collect();
         assert_eq!(year_month(jan), (2024, 1));
         assert_eq!(quiet_months(&t), vec!["2024-05"]);
     }

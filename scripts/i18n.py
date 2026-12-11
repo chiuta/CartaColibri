@@ -243,10 +243,34 @@ def cmd_check(lang):
         else:
             for p in check_pair(s, out[i]):
                 problems.append(f"{i}: {p}  | EN: {s[:70]!r} | {lang}: {str(out[i])[:70]!r}")
-    extra = [i for i in out if i not in src]
-    problems += [f"{i}: not in the source" for i in extra]
+    # translations of texts that no longer exist are simply left out of the merged file
     if not problems:
         json.dump({i: out[i] for i in sorted(src)}, open(os.path.join(I18N, f"{lang}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(f"{lang}: {len(out)}/{len(src)} translated, {len(problems)} problem(s)")
+    for p in problems[:60]:
+        print("  ", p)
+    return not problems
+
+
+def cmd_checkfile(lang, name):
+    """Checks i18n/work/<lang>/out_<name>.json against <name>_in.json (same ids, same tokens). Used for one-off
+    batches, also for the 8 hand-written languages, whose texts are then merged by hand."""
+    d = os.path.join(I18N, "work", lang)
+    src = json.load(open(os.path.join(d, f"{name}_in.json"), encoding="utf-8"))
+    try:
+        out = json.load(open(os.path.join(d, f"out_{name}.json"), encoding="utf-8"))
+    except Exception as e:
+        print(f"{lang}: out_{name}.json cannot be read: {e}")
+        return False
+    problems = [f"{i}: missing" for i in src if i not in out]
+    problems += [f"{i}: not in the input" for i in out if i not in src]
+    for i, s in src.items():
+        if i in out:
+            if not isinstance(out[i], str) or not out[i].strip():
+                problems.append(f"{i}: empty")
+                continue
+            for p in check_pair(s, out[i]):
+                problems.append(f"{i}: {p}  | EN: {s[:70]!r} | {lang}: {str(out[i])[:70]!r}")
     print(f"{lang}: {len(out)}/{len(src)} translated, {len(problems)} problem(s)")
     for p in problems[:60]:
         print("  ", p)
@@ -267,6 +291,8 @@ if __name__ == "__main__":
     elif a[:1] == ["check"] and len(a) == 2:
         ok = all([cmd_check(l) for l in (NEW if a[1] == "all" else [a[1]])])
         sys.exit(0 if ok else 1)
+    elif a[:1] == ["checkfile"] and len(a) == 3:
+        sys.exit(0 if cmd_checkfile(a[1], a[2]) else 1)
     elif a[:1] == ["status"]:
         cmd_status()
     else:

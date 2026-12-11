@@ -53,7 +53,11 @@ pub fn record(home: &Path, path: &str, event: &str, detail: &str) {
         detail: detail.chars().take(300).collect(),
         guess: false,
     };
-    if let Ok(mut o) = std::fs::OpenOptions::new().create(true).append(true).open(&f) {
+    if let Ok(mut o) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&f)
+    {
         let _ = writeln!(o, "{}", serde_json::to_string(&e).unwrap());
     }
 }
@@ -74,7 +78,11 @@ pub fn record_daily(home: &Path, path: &str, event: &str, detail: &str) {
 
 pub fn recorded(home: &Path) -> Vec<Event> {
     std::fs::read_to_string(file(home))
-        .map(|t| t.lines().filter_map(|l| serde_json::from_str(l).ok()).collect())
+        .map(|t| {
+            t.lines()
+                .filter_map(|l| serde_json::from_str(l).ok())
+                .collect()
+        })
         .unwrap_or_default()
 }
 
@@ -92,16 +100,28 @@ pub fn guesses(path: &str, mtime: i64) -> Vec<Event> {
         })
     };
     if low.contains("porumbel") || low.contains("/opencamera/") {
-        g("came through PORUMBEL", "the file is in a PORUMBEL or Open Camera folder");
+        g(
+            "came through PORUMBEL",
+            "the file is in a PORUMBEL or Open Camera folder",
+        );
     }
     if low.contains("/from-legatorocr/") {
-        g("arrived from LegatorOCR", "the file is in the from-legatorocr folder");
+        g(
+            "arrived from LegatorOCR",
+            "the file is in the from-legatorocr folder",
+        );
     }
     if low.contains("mindstorm") {
-        g("noted in MindStorm", "the file name or folder mentions MindStorm");
+        g(
+            "noted in MindStorm",
+            "the file name or folder mentions MindStorm",
+        );
     }
     if low.ends_with(".ocr.txt") || low.ends_with(".ocr.pdf") {
-        g("read by OCR", "the file is an OCR result saved beside a picture");
+        g(
+            "read by OCR",
+            "the file is an OCR result saved beside a picture",
+        );
     }
     out
 }
@@ -122,7 +142,10 @@ pub fn trail(lib: &Library, path: &str) -> Vec<Event> {
             _ => break,
         }
     }
-    let mut out: Vec<Event> = all.into_iter().filter(|e| names.contains(&e.path)).collect();
+    let mut out: Vec<Event> = all
+        .into_iter()
+        .filter(|e| names.contains(&e.path))
+        .collect();
     let doc = lib
         .documents(None)
         .unwrap_or_default()

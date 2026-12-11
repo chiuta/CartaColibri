@@ -124,7 +124,13 @@ mod tests {
 
     #[test]
     fn coverage_counts_the_question_words_in_the_answer() {
-        assert_eq!(coverage("payment terms invoice", "The payment terms are thirty days."), 66);
+        assert_eq!(
+            coverage(
+                "payment terms invoice",
+                "The payment terms are thirty days."
+            ),
+            66
+        );
         assert_eq!(coverage("what is it", "anything"), 0);
     }
 }

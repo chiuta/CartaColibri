@@ -33,7 +33,10 @@ fn dir(lib: &Library) -> PathBuf {
 
 fn file(lib: &Library, path: &str) -> PathBuf {
     use sha1::{Digest, Sha1};
-    dir(lib).join(format!("{}.json", hex::encode(Sha1::digest(path.as_bytes()))))
+    dir(lib).join(format!(
+        "{}.json",
+        hex::encode(Sha1::digest(path.as_bytes()))
+    ))
 }
 
 pub fn card_of(lib: &Library, path: &str) -> Option<Card> {
@@ -91,13 +94,22 @@ fn tidy(summary: &str) -> String {
 /// Lines of an FAQ answer that are questions.
 fn questions_in(faq: &str) -> Vec<String> {
     faq.lines()
-        .map(|l| l.trim().trim_start_matches(['-', '*', '#', ' ']).trim_matches('*').trim())
+        .map(|l| {
+            l.trim()
+                .trim_start_matches(['-', '*', '#', ' '])
+                .trim_matches('*')
+                .trim()
+        })
         .filter(|l| l.ends_with('?') && l.chars().count() > 8)
         .map(|l| {
             let l = l.trim_start_matches("Q:").trim();
             // "Q1. What …" → "What …"
             match l.split_once(". ") {
-                Some((n, rest)) if n.starts_with('Q') && n[1..].chars().all(|c| c.is_ascii_digit()) => rest.trim(),
+                Some((n, rest))
+                    if n.starts_with('Q') && n[1..].chars().all(|c| c.is_ascii_digit()) =>
+                {
+                    rest.trim()
+                }
                 _ => l,
             }
             .to_string()
@@ -165,6 +177,7 @@ pub struct Shift {
 
 /// Works through the pending documents until there are none, `max` cards are made, or `minutes`
 /// have passed. A card in progress is always finished; nothing is left half-written.
+#[allow(clippy::too_many_arguments)]
 pub fn run(
     lib: &Library,
     be: &Backend,
@@ -268,14 +281,21 @@ mod tests {
 
     #[test]
     fn questions_are_picked_out_of_an_faq() {
-        let q = questions_in("## FAQ\n- **When is payment due?**\n  Thirty days. [S1]\n- Q: Who delivers the goods?\nok?");
+        let q = questions_in(
+            "## FAQ\n- **When is payment due?**\n  Thirty days. [S1]\n- Q: Who delivers the goods?\nok?",
+        );
         assert_eq!(q, vec!["When is payment due?", "Who delivers the goods?"]);
-        assert_eq!(questions_in("- Q1. What about the invoice?"), vec!["What about the invoice?"]);
+        assert_eq!(
+            questions_in("- Q1. What about the invoice?"),
+            vec!["What about the invoice?"]
+        );
     }
 
     #[test]
     fn a_summary_is_kept_without_headings_citations_and_the_source_list() {
-        let t = tidy("## [S1] contract.txt\n- Payment in thirty days. [S1]\n\n---\n**Sources**\n- [S1] /a/contract.txt");
+        let t = tidy(
+            "## [S1] contract.txt\n- Payment in thirty days. [S1]\n\n---\n**Sources**\n- [S1] /a/contract.txt",
+        );
         assert_eq!(t, "- Payment in thirty days.");
     }
 
@@ -288,8 +308,16 @@ mod tests {
             ..Default::default()
         };
         let cards = vec![
-            c("a", "Lease of the apartment, rent due monthly.", &["When is the rent due?"]),
-            c("b", "Delivery of goods and payment terms.", &["When is payment due?"]),
+            c(
+                "a",
+                "Lease of the apartment, rent due monthly.",
+                &["When is the rent due?"],
+            ),
+            c(
+                "b",
+                "Delivery of goods and payment terms.",
+                &["When is payment due?"],
+            ),
         ];
         let h = ask_cards(&cards, "when is the payment due", 5);
         assert_eq!(h[0].path, "b");

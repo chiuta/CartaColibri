@@ -38,9 +38,35 @@ pub struct Case {
 }
 
 const NEG: &[&str] = &[
-    "not", "no", "never", "without", "neither", "nor", "cannot", "nu", "niciodata", "fara", "nici",
-    "pas", "jamais", "sans", "aucun", "nicht", "kein", "keine", "nie", "ohne", "non", "mai",
-    "senza", "nunca", "sin", "nem", "soha", "nelkul", "nao",
+    "not",
+    "no",
+    "never",
+    "without",
+    "neither",
+    "nor",
+    "cannot",
+    "nu",
+    "niciodata",
+    "fara",
+    "nici",
+    "pas",
+    "jamais",
+    "sans",
+    "aucun",
+    "nicht",
+    "kein",
+    "keine",
+    "nie",
+    "ohne",
+    "non",
+    "mai",
+    "senza",
+    "nunca",
+    "sin",
+    "nem",
+    "soha",
+    "nelkul",
+    "nao",
 ];
 
 fn words(s: &str) -> BTreeSet<String> {
@@ -57,13 +83,41 @@ fn numbers(s: &str) -> BTreeSet<String> {
     // spelled-out small numbers count as their digits, so "thirty days" equals "30 days" and
     // differs from "sixty days"
     const SPELLED: &[(&str, &str)] = &[
-        ("one", "1"), ("two", "2"), ("three", "3"), ("four", "4"), ("five", "5"), ("six", "6"),
-        ("seven", "7"), ("eight", "8"), ("nine", "9"), ("ten", "10"), ("twenty", "20"),
-        ("thirty", "30"), ("forty", "40"), ("fifty", "50"), ("sixty", "60"), ("seventy", "70"),
-        ("eighty", "80"), ("ninety", "90"), ("hundred", "100"), ("doua", "2"), ("trei", "3"),
-        ("patru", "4"), ("cinci", "5"), ("sase", "6"), ("sapte", "7"), ("opt", "8"), ("noua", "9"),
-        ("zece", "10"), ("douazeci", "20"), ("treizeci", "30"), ("patruzeci", "40"),
-        ("cincizeci", "50"), ("saizeci", "60"), ("saptezeci", "70"), ("optzeci", "80"),
+        ("one", "1"),
+        ("two", "2"),
+        ("three", "3"),
+        ("four", "4"),
+        ("five", "5"),
+        ("six", "6"),
+        ("seven", "7"),
+        ("eight", "8"),
+        ("nine", "9"),
+        ("ten", "10"),
+        ("twenty", "20"),
+        ("thirty", "30"),
+        ("forty", "40"),
+        ("fifty", "50"),
+        ("sixty", "60"),
+        ("seventy", "70"),
+        ("eighty", "80"),
+        ("ninety", "90"),
+        ("hundred", "100"),
+        ("doua", "2"),
+        ("trei", "3"),
+        ("patru", "4"),
+        ("cinci", "5"),
+        ("sase", "6"),
+        ("sapte", "7"),
+        ("opt", "8"),
+        ("noua", "9"),
+        ("zece", "10"),
+        ("douazeci", "20"),
+        ("treizeci", "30"),
+        ("patruzeci", "40"),
+        ("cincizeci", "50"),
+        ("saizeci", "60"),
+        ("saptezeci", "70"),
+        ("optzeci", "80"),
         ("nouazeci", "90"),
     ];
     for w in fold(s).split(|c: char| !c.is_alphanumeric()) {
@@ -158,7 +212,12 @@ pub fn case(lib: &Library, claim: &str, group: Option<&str>) -> Res<Case> {
             },
         )
         .unwrap_or_default();
-    let ids: Vec<i64> = hits.iter().map(|h| h.id).collect::<BTreeSet<_>>().into_iter().collect();
+    let ids: Vec<i64> = hits
+        .iter()
+        .map(|h| h.id)
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
     let docs = lib.docs_by_id(&ids);
     let mut texts = vec![];
     let (mut pro, mut contra) = (vec![], vec![]);
@@ -207,17 +266,44 @@ mod tests {
     #[test]
     fn a_different_number_speaks_against_the_claim() {
         let c = "The payment terms are thirty days";
-        assert_eq!(stance(c, "The payment terms are thirty days after the invoice").unwrap().1, "agrees");
-        assert_eq!(stance(c, "Our payment terms are sixty days").unwrap().1, "number differs");
-        assert_eq!(stance(c, "The payment terms are 60 days").unwrap().1, "number differs");
-        assert_eq!(stance(c, "The payment terms are 30 days").unwrap().1, "agrees");
+        assert_eq!(
+            stance(c, "The payment terms are thirty days after the invoice")
+                .unwrap()
+                .1,
+            "agrees"
+        );
+        assert_eq!(
+            stance(c, "Our payment terms are sixty days").unwrap().1,
+            "number differs"
+        );
+        assert_eq!(
+            stance(c, "The payment terms are 60 days").unwrap().1,
+            "number differs"
+        );
+        assert_eq!(
+            stance(c, "The payment terms are 30 days").unwrap().1,
+            "agrees"
+        );
         assert!(stance(c, "The weather was fine in March").is_none());
     }
 
     #[test]
     fn a_negation_speaks_against_the_claim() {
         let c = "The supplier delivers the goods";
-        assert_eq!(stance(c, "The supplier never delivers the goods on time").unwrap().1, "negation differs");
-        assert_eq!(stance("Furnizorul nu livrează marfa", "Furnizorul livrează marfa în zece zile").unwrap().1, "negation differs");
+        assert_eq!(
+            stance(c, "The supplier never delivers the goods on time")
+                .unwrap()
+                .1,
+            "negation differs"
+        );
+        assert_eq!(
+            stance(
+                "Furnizorul nu livrează marfa",
+                "Furnizorul livrează marfa în zece zile"
+            )
+            .unwrap()
+            .1,
+            "negation differs"
+        );
     }
 }

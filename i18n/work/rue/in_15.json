@@ -1,0 +1,18 @@
+{
+ "x:cli_hello3": "Get started in one step:",
+ "x:cli_indexed": "Done: {0} new, {1} updated, {2} unchanged, {3} failed.",
+ "x:cli_indexing": "Reading your documents (the first time can take a while)...",
+ "x:cli_loosen_hint": "use fewer or simpler words, or drop the filters; if you added files recently run: cartacolibri index",
+ "x:cli_need_folder": "No folder given, and there is no terminal to ask you.",
+ "x:cli_next": "Things you can do now:",
+ "x:cli_no_docs_hint": "index your folder first: cartacolibri index   (or cartacolibri start)",
+ "x:cli_no_results": "No matches for \"{0}\".",
+ "x:cli_port_busy": "Port {0} is already in use (maybe CartaColibri is already running).",
+ "x:cli_port_hint": "pick another port: cartacolibri start --port 8766",
+ "x:cli_search_how": "To search from the terminal:",
+ "x:cli_status": "Your library: {0} document(s) in {1} folder(s).",
+ "x:cli_stop_hint": "Press Ctrl+C to stop.",
+ "x:cli_try": "Try this:",
+ "x:cli_ui_at": "Your library is at {0}",
+ "x:not_found": "not found in your documents"
+}

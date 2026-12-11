@@ -1106,9 +1106,16 @@ fn the_newer_analyses_answer_over_the_api_without_a_model() {
     assert!(ex["grade"].as_f64().unwrap() >= 1.0, "{ex}");
 
     let g = get(&s, "/carta/gaps").json();
-    assert!(g["missing_refs"].is_array() && g["series"].is_array(), "{g}");
+    assert!(
+        g["missing_refs"].is_array() && g["series"].is_array(),
+        "{g}"
+    );
 
-    let l = post(&s, "/carta/ladder", json!({"q": "payment terms invoice date", "mock": true}));
+    let l = post(
+        &s,
+        "/carta/ladder",
+        json!({"q": "payment terms invoice date", "mock": true}),
+    );
     assert_eq!(l.code, 200, "{}", l.text());
     let l = l.json();
     assert_eq!(l["rung"], "offline");
@@ -1139,20 +1146,37 @@ fn the_newer_analyses_answer_over_the_api_without_a_model() {
     );
     assert_eq!(r.code, 404, "{}", r.text());
 
-    let d = post(&s, "/carta/devil", json!({"claim": "The payment terms are thirty days"})).json();
+    let d = post(
+        &s,
+        "/carta/devil",
+        json!({"claim": "The payment terms are thirty days"}),
+    )
+    .json();
     assert_eq!(d["verdict"], "contested", "{d}");
 
-    let x = post(&s, "/carta/xsearch", json!({"q": "payment terms", "mock": true})).json();
+    let x = post(
+        &s,
+        "/carta/xsearch",
+        json!({"q": "payment terms", "mock": true}),
+    )
+    .json();
     assert!(!x["hits"].as_array().unwrap().is_empty(), "{x}");
 
     let n = get(&s, "/carta/night").json();
-    assert_eq!((n["cards"].as_u64(), n["waiting"].as_u64()), (Some(0), Some(3)));
+    assert_eq!(
+        (n["cards"].as_u64(), n["waiting"].as_u64()),
+        (Some(0), Some(3))
+    );
     let r = post(&s, "/carta/night/run", json!({"mock": true, "max": 5})).json();
     assert_eq!(r["shift"]["made"], 3, "{r}");
     let a = get(&s, "/carta/cards/ask?q=payment%20terms").json();
     assert!(!a["hits"].as_array().unwrap().is_empty(), "{a}");
 
-    let st = post(&s, "/carta/standing", json!({"name": "pay", "question": "payment terms"}));
+    let st = post(
+        &s,
+        "/carta/standing",
+        json!({"name": "pay", "question": "payment terms"}),
+    );
     assert_eq!(st.code, 200, "{}", st.text());
     let run = post(&s, "/carta/standing/run", json!({"mock": true})).json();
     assert_eq!(run["reports"][0]["status"], "first", "{run}");
@@ -1172,15 +1196,37 @@ fn the_newer_analyses_answer_over_the_api_without_a_model() {
         .unwrap()
         .to_string();
     let _ = path;
-    let h = post(&s, "/carta/hands/correct", json!({"wrong": "Marna", "right": "Mama", "path": known}));
+    let h = post(
+        &s,
+        "/carta/hands/correct",
+        json!({"wrong": "Marna", "right": "Mama", "path": known}),
+    );
     assert_eq!(h.code, 200, "{}", h.text());
-    let t = get(&s, &format!("/carta/trail?path={}", known.replace('/', "%2F"))).json();
-    let events: Vec<&str> = t["trail"].as_array().unwrap().iter().map(|e| e["event"].as_str().unwrap()).collect();
-    for e in ["indexed", "cited in an answer", "card made", "handwriting corrected"] {
+    let t = get(
+        &s,
+        &format!("/carta/trail?path={}", known.replace('/', "%2F")),
+    )
+    .json();
+    let events: Vec<&str> = t["trail"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["event"].as_str().unwrap())
+        .collect();
+    for e in [
+        "indexed",
+        "cited in an answer",
+        "card made",
+        "handwriting corrected",
+    ] {
         assert!(events.contains(&e), "{e} missing in {events:?}");
     }
     // a text file has no place on a page to show
-    let lo = post(&s, "/carta/locate", json!({"path": known, "passage": "payment terms"}));
+    let lo = post(
+        &s,
+        "/carta/locate",
+        json!({"path": known, "passage": "payment terms"}),
+    );
     assert_eq!(lo.code, 422, "{}", lo.text());
     assert_eq!(get(&s, "/carta/trail?path=%2Fetc%2Fhostname").code, 404);
     let q = get(&s, "/carta/lend").json();

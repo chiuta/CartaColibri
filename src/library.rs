@@ -1198,7 +1198,9 @@ impl Library {
     /// When each document was first indexed (Unix seconds), by path.
     pub fn indexed_at(&self, path: &str) -> Option<i64> {
         self.db
-            .query_row("SELECT indexed_at FROM docs WHERE path=?", [path], |r| r.get::<_, f64>(0))
+            .query_row("SELECT indexed_at FROM docs WHERE path=?", [path], |r| {
+                r.get::<_, f64>(0)
+            })
             .ok()
             .map(|t| t as i64)
     }

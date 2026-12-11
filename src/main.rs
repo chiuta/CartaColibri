@@ -657,7 +657,11 @@ fn run(c: Cli, lang: usize) -> Result<(), String> {
             return Ok(());
         }
         Cmd::Doctor { port, url } => return doctor_cmd(lang, home, url, *port),
-        Cmd::Ideas(cli_ideas::Ideas::Receipt(cli_ideas::ReceiptCmd::Check { file, root, json })) => {
+        Cmd::Ideas(cli_ideas::Ideas::Receipt(cli_ideas::ReceiptCmd::Check {
+            file,
+            root,
+            json,
+        })) => {
             return cli_ideas::receipt_check(file, root.as_deref(), *json, c.ocr);
         }
         Cmd::More(cli_more::More::Restore { zip }) => return cli_more::restore(home, zip),

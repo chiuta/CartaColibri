@@ -87,7 +87,10 @@ pub fn words_from_bbox(xhtml: &str) -> (HashMap<u32, (f64, f64)>, Vec<WordBox>) 
     for line in xhtml.lines() {
         if let Some(c) = page_re.captures(line) {
             page += 1;
-            pages.insert(page, (c[1].parse().unwrap_or(0.0), c[2].parse().unwrap_or(0.0)));
+            pages.insert(
+                page,
+                (c[1].parse().unwrap_or(0.0), c[2].parse().unwrap_or(0.0)),
+            );
         }
         for c in word_re.captures_iter(line) {
             let f = |i: usize| c[i].parse::<f64>().unwrap_or(0.0);
@@ -230,7 +233,9 @@ pub fn locate(path: &Path, passage: &str) -> Result<Region, String> {
         return Err("the place of a passage can be shown for pictures and PDF files".into());
     };
     if words.is_empty() {
-        return Err("no words with positions were found in this file (a PDF without a text layer?)".into());
+        return Err(
+            "no words with positions were found in this file (a PDF without a text layer?)".into(),
+        );
     }
     find_region(&pages, &words, passage)
         .ok_or_else(|| "the passage was not found on the page".to_string())
@@ -260,7 +265,15 @@ mod tests {
         assert_eq!(r.page, 1);
         assert_eq!(r.matched, 1.0);
         assert_eq!(r.rects.len(), 2, "{:?}", r.rects);
-        assert_eq!(r.rects[0], Rect { x: 150.0, y: 100.0, w: 160.0, h: 21.0 });
+        assert_eq!(
+            r.rects[0],
+            Rect {
+                x: 150.0,
+                y: 100.0,
+                w: 160.0,
+                h: 21.0
+            }
+        );
         assert_eq!(r.rects[1].x, 100.0);
         assert_eq!(r.rects[1].w, 180.0);
     }

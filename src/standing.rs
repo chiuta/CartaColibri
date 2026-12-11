@@ -45,7 +45,13 @@ fn store(lib: &Library, v: &[Standing]) -> Res<()> {
     std::fs::rename(&tmp, &f).map_err(|e| e.to_string())
 }
 
-pub fn add(lib: &Library, name: &str, question: &str, group: Option<&str>, lang: Option<&str>) -> Res<()> {
+pub fn add(
+    lib: &Library,
+    name: &str,
+    question: &str,
+    group: Option<&str>,
+    lang: Option<&str>,
+) -> Res<()> {
     let name = name.trim();
     let question = question.trim();
     if name.is_empty() || name.chars().count() > NAME_MAX || name.chars().any(char::is_control) {
@@ -106,6 +112,7 @@ pub fn run(lib: &Library, be: &Backend, only: Option<&str>) -> Res<Vec<Report>> 
     {
         return Err(format!("no standing question called '{n}'"));
     }
+    let cite = regex::Regex::new(r"\s*\[S\d+(?:\s*[,;]\s*S\d+)*\]").unwrap();
     let mut out = vec![];
     for s in all.iter_mut().filter(|s| only.is_none_or(|n| n == s.name)) {
         let mut cs = ChatSession::new(be.clone());
@@ -123,7 +130,6 @@ pub fn run(lib: &Library, be: &Backend, only: Option<&str>) -> Res<Vec<Report>> 
             None => ("first", vec![], vec![]),
             Some(prev) => {
                 // source numbers move when a new document comes in: compare the words, not the labels
-                let cite = regex::Regex::new(r"\s*\[S\d+(?:\s*[,;]\s*S\d+)*\]").unwrap();
                 let c = crate::insight::compare(
                     &cite.replace_all(prev, ""),
                     &cite.replace_all(&r.answer, ""),

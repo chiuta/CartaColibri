@@ -146,3 +146,8 @@ NEW = [
 # the existing `chat` row gains the time-range options
 CHAT_OLD = "`chat [--group G]`"
 CHAT_NEW = "`chat [--group G] [--since DATE] [--until DATE] [--lang xx] [--fallback]`"
+
+
+# ---- 0.2.0-alpha.14: the commands of the twelve new analyses (texts in carta_docs_alpha14.json)
+import json as _json, os as _os
+NEW = NEW + [(c, d) for c, d in _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "carta_docs_alpha14.json"), encoding="utf-8"))["cli"]]

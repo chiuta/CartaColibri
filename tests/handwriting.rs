@@ -239,6 +239,35 @@ fn names_from_the_word_list_reach_the_model() {
 }
 
 #[test]
+fn a_corrected_word_reaches_the_model_and_the_same_misreading_is_put_right() {
+    let (url, seen) = engine(
+        &["m"],
+        Box::new(|_| "Dragă Marna, am sosit la [?Bucuresci] ieri.".into()),
+    );
+    let d = tempfile::tempdir().unwrap();
+    let home = d.path().join("home");
+    std::fs::create_dir_all(&home).unwrap();
+    let p = page_png(d.path(), 900, 600);
+    cartacolibri::hands::correct(&home, "bunica", "Marna", "Mama").unwrap();
+    cartacolibri::hands::correct(&home, "bunica", "Bucuresci", "București").unwrap();
+    cartacolibri::hands::correct(&home, "altcineva", "sosit", "plecat").unwrap();
+    cartacolibri::hands::assign(&home, &p.to_string_lossy(), "bunica").unwrap();
+    let be = Backend::gateway(&url, None);
+    let t = handwriting::transcribe_for_hand(&be, &p, &cfg(None, Quality::Fast), &home).unwrap();
+    assert_eq!(t.text, "Dragă Mama, am sosit la [?București] ieri.");
+    let pr = prompt_of(&seen.lock().unwrap()[0]);
+    assert!(pr.contains("Mama") && pr.contains("București"), "{pr}");
+    assert!(
+        !pr.contains("plecat"),
+        "another writer's corrections stay out: {pr}"
+    );
+    // a page of a writer without corrections is read as before
+    let q = page_png(&home, 900, 600);
+    let t = handwriting::transcribe_for_hand(&be, &q, &cfg(None, Quality::Fast), &home).unwrap();
+    assert_eq!(t.text, "Dragă Marna, am sosit la [?Bucuresci] ieri.");
+}
+
+#[test]
 fn letters_in_a_photo_are_indexed_and_summarised_as_events_only() {
     let (url, _) = engine(&["vision-test"], fenced_letter());
     let t = tempfile::tempdir().unwrap();

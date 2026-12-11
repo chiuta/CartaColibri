@@ -326,14 +326,21 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
             }
             println!("{} questions from {} documents", ex.questions, ex.documents);
             if !ex.rows.is_empty() {
-                println!("{:<10} {:>6} {:>6} {:>6} {:>6}", "mode", "hit@1", "hit@5", "hit@10", "MRR");
+                println!(
+                    "{:<10} {:>6} {:>6} {:>6} {:>6}",
+                    "mode", "hit@1", "hit@5", "hit@10", "MRR"
+                );
                 for r in &ex.rows {
                     println!(
                         "{:<10} {:>6.2} {:>6.2} {:>6.2} {:>6.2}",
                         r.mode, r.hit_at_1, r.hit_at_5, r.hit_at_10, r.mrr
                     );
                 }
-                println!("grade: {:.1} / 10 ({})", ex.grade, ex.best_mode.unwrap_or("-"));
+                println!(
+                    "grade: {:.1} / 10 ({})",
+                    ex.grade,
+                    ex.best_mode.unwrap_or("-")
+                );
             }
             if let Some(a) = &ex.answers {
                 println!(
@@ -365,7 +372,11 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                     s.first,
                     s.last,
                     s.missing.len(),
-                    s.missing.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(", ")
+                    s.missing
+                        .iter()
+                        .map(|n| n.to_string())
+                        .collect::<Vec<_>>()
+                        .join(", ")
                 );
             }
             if !g.quiet_months.is_empty() {
@@ -400,7 +411,14 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                     .unwrap_or_else(|| "model".into());
                 rungs.push((name, model.backend()?));
             }
-            let c = ladder::climb(lib, &rungs, &question, group.as_deref(), lang.as_deref(), min.min(100))?;
+            let c = ladder::climb(
+                lib,
+                &rungs,
+                &question,
+                group.as_deref(),
+                lang.as_deref(),
+                min.min(100),
+            )?;
             let reply = c.reply.as_ref().ok_or_else(|| {
                 c.steps
                     .iter()
@@ -408,15 +426,20 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                     .next_back()
                     .unwrap_or_else(|| "no rung gave an answer".into())
             })?;
-            let rung = c.chosen.map(|i| c.steps[i].rung.clone()).unwrap_or_default();
+            let rung = c
+                .chosen
+                .map(|i| c.steps[i].rung.clone())
+                .unwrap_or_default();
             if let Some(out) = &receipt_out {
                 let r = receipt::make(&question, reply, &rung);
                 std::fs::write(out, serde_json::to_string_pretty(&r).unwrap())
                     .map_err(|e| format!("cannot write {out}: {e}"))?;
             }
             if json {
-                pretty(&serde_json::json!({"steps": c.steps, "rung": rung, "answer": reply.answer, "found": reply.found,
-                    "sources": reply.sources.iter().map(|s| serde_json::json!({"label": s.label, "path": s.path, "passage": s.passage})).collect::<Vec<_>>()}));
+                pretty(
+                    &serde_json::json!({"steps": c.steps, "rung": rung, "answer": reply.answer, "found": reply.found,
+                    "sources": reply.sources.iter().map(|s| serde_json::json!({"label": s.label, "path": s.path, "passage": s.passage})).collect::<Vec<_>>()}),
+                );
                 return Ok(());
             }
             for s in &c.steps {
@@ -438,7 +461,11 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
         Ideas::Night(n) => match n {
             NightCmd::Status { group } => {
                 let p = night::pending(lib, group.as_deref())?;
-                println!("{} cards made, {} documents waiting", night::all_cards(lib).len(), p.len());
+                println!(
+                    "{} cards made, {} documents waiting",
+                    night::all_cards(lib).len(),
+                    p.len()
+                );
             }
             NightCmd::Run {
                 max,
@@ -450,12 +477,21 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 let be = model.backend()?;
                 let stop = AtomicBool::new(false);
                 let home_dir = lib.home.clone();
-                let s = night::run(lib, &be, group.as_deref(), max, minutes, quick, &stop, &mut |m| {
-                    if let Some(p) = m.strip_prefix("card: ") {
-                        trail::record(&home_dir, p, "card made", "");
-                    }
-                    eprintln!("{m}")
-                })?;
+                let s = night::run(
+                    lib,
+                    &be,
+                    group.as_deref(),
+                    max,
+                    minutes,
+                    quick,
+                    &stop,
+                    &mut |m| {
+                        if let Some(p) = m.strip_prefix("card: ") {
+                            trail::record(&home_dir, p, "card made", "");
+                        }
+                        eprintln!("{m}")
+                    },
+                )?;
                 println!(
                     "{} cards made, {} failed, {} left ({}; {} s)",
                     s.made, s.failed, s.left, s.ended, s.seconds
@@ -465,21 +501,31 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 Some(c) => {
                     println!("{}\n", c.summary);
                     c.questions.iter().for_each(|q| println!("? {q}"));
-                    for (k, v) in [("dates", &c.dates), ("amounts", &c.amounts), ("contacts", &c.contacts)] {
+                    for (k, v) in [
+                        ("dates", &c.dates),
+                        ("amounts", &c.amounts),
+                        ("contacts", &c.contacts),
+                    ] {
                         if !v.is_empty() {
                             println!("{k}: {}", v.join(", "));
                         }
                     }
                     println!("made with: {}", c.model);
                 }
-                None => return Err(format!("no card yet for {path}: run `cartacolibri night run`")),
+                None => {
+                    return Err(format!(
+                        "no card yet for {path}: run `cartacolibri night run`"
+                    ));
+                }
             },
             NightCmd::Ask { question, json } => {
                 let h = night::ask_cards(&night::all_cards(lib), &question, 5);
                 if json {
                     pretty(&h);
                 } else if h.is_empty() {
-                    println!("no card covers this: ask the chat, or make cards with `cartacolibri night run`");
+                    println!(
+                        "no card covers this: ask the chat, or make cards with `cartacolibri night run`"
+                    );
                 } else {
                     for x in h {
                         println!("{}", x.path);
@@ -507,13 +553,21 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 let name = if be.mock {
                     "offline (no model)".to_string()
                 } else {
-                    model.provider.clone().or(be.model.clone()).unwrap_or_else(|| "engine default".into())
+                    model
+                        .provider
+                        .clone()
+                        .or(be.model.clone())
+                        .unwrap_or_else(|| "engine default".into())
                 };
                 let rc = receipt::make(&question, &reply, &name);
                 std::fs::write(&out, serde_json::to_string_pretty(&rc).unwrap())
                     .map_err(|e| format!("cannot write {out}: {e}"))?;
                 println!("{}", cartacolibri::tour::plain(&reply.render()));
-                eprintln!("receipt: {out} ({} sources, grounding {})", rc.sources.len(), rc.grounding);
+                eprintln!(
+                    "receipt: {out} ({} sources, grounding {})",
+                    rc.sources.len(),
+                    rc.grounding
+                );
             }
             ReceiptCmd::Check { .. } => unreachable!("handled before the library is opened"),
         },
@@ -554,7 +608,9 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                             println!("[{}] {} — {}", r.status, r.name, r.question);
                             r.added.iter().for_each(|s| println!("  + {s}"));
                             r.removed.iter().for_each(|s| println!("  - {s}"));
-                            r.new_sources.iter().for_each(|s| println!("  new source: {s}"));
+                            r.new_sources
+                                .iter()
+                                .for_each(|s| println!("  new source: {s}"));
                         }
                     }
                     match every {
@@ -598,9 +654,16 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
             json,
         } => {
             let be = model.backend()?;
-            let langs: Option<Vec<String>> =
-                langs.map(|l| l.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect());
-            let given = tr.as_deref().map(xlang::parse_translations).unwrap_or_default();
+            let langs: Option<Vec<String>> = langs.map(|l| {
+                l.split(',')
+                    .map(|x| x.trim().to_string())
+                    .filter(|x| !x.is_empty())
+                    .collect()
+            });
+            let given = tr
+                .as_deref()
+                .map(xlang::parse_translations)
+                .unwrap_or_default();
             let own = cartacolibri::carta::detect_lang(&query).to_string();
             let x = xlang::search(
                 lib,
@@ -631,7 +694,11 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 println!("nothing found in any language");
             }
         }
-        Ideas::Locate { path, passage, json } => {
+        Ideas::Locate {
+            path,
+            passage,
+            json,
+        } => {
             let r = locate::locate(std::path::Path::new(&path), &passage)?;
             if json {
                 pretty(&r);
@@ -656,7 +723,9 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
             }
             HandCmd::Correct { wrong, right, hand } => {
                 let n = hands::correct(&lib.home, &hand, &wrong, &right)?;
-                println!("{hand}: {wrong} → {right} (corrected {n} time(s)); used from the next reading");
+                println!(
+                    "{hand}: {wrong} → {right} (corrected {n} time(s)); used from the next reading"
+                );
             }
             HandCmd::Forget { wrong, hand } => {
                 if !hands::forget(&lib.home, &hand, &wrong)? {
@@ -681,7 +750,12 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 if !lib.mark_stale(&path)? {
                     return Err(format!("not in the library: {path}"));
                 }
-                trail::record(&lib.home, &path, "handwriting corrected", "to be read again");
+                trail::record(
+                    &lib.home,
+                    &path,
+                    "handwriting corrected",
+                    "to be read again",
+                );
                 println!("{path} will be read again at the next `cartacolibri index`");
             }
         },
@@ -699,7 +773,11 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                         day(e.t),
                         e.event,
                         if e.guess { " (guess)" } else { "" },
-                        if e.detail.is_empty() { String::new() } else { format!(" — {}", e.detail) }
+                        if e.detail.is_empty() {
+                            String::new()
+                        } else {
+                            format!(" — {}", e.detail)
+                        }
                     );
                 }
             }
@@ -710,9 +788,13 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 let addr = format!("{bind}:{port}");
                 println!("lending on http://{addr}/  — token: {tok}");
                 if bind != "127.0.0.1" && bind != "localhost" {
-                    println!("anyone on this network who has the token can ask; the traffic is not encrypted");
+                    println!(
+                        "anyone on this network who has the token can ask; the traffic is not encrypted"
+                    );
                 }
-                println!("see the questions with `cartacolibri lend pending`; nothing is handed over until you approve");
+                println!(
+                    "see the questions with `cartacolibri lend pending`; nothing is handed over until you approve"
+                );
                 return lend::serve(&addr, home.map(String::from));
             }
             LendCmd::Token => println!("{}", lend::token(&lib.home)?),
@@ -730,9 +812,8 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
                 }
             }
             LendCmd::Approve { id, only } => {
-                let only: Option<Vec<usize>> = only.map(|o| {
-                    o.split(',').filter_map(|x| x.trim().parse().ok()).collect()
-                });
+                let only: Option<Vec<usize>> =
+                    only.map(|o| o.split(',').filter_map(|x| x.trim().parse().ok()).collect());
                 let n = lend::approve(&lib.home, &id, only.as_deref())?;
                 println!("{n} passage(s) handed over");
             }
@@ -756,14 +837,21 @@ pub fn run(home: Option<&str>, lib: &mut Library, cmd: Ideas) -> Res<()> {
             match v["status"].as_str() {
                 Some("approved") => {
                     for p in v["passages"].as_array().into_iter().flatten() {
-                        println!("{}\n    {}\n", p["name"].as_str().unwrap_or(""), p["passage"].as_str().unwrap_or("").replace('\n', " "));
+                        println!(
+                            "{}\n    {}\n",
+                            p["name"].as_str().unwrap_or(""),
+                            p["passage"].as_str().unwrap_or("").replace('\n', " ")
+                        );
                     }
                     if v["passages"].as_array().is_none_or(|a| a.is_empty()) {
                         println!("the owner approved, but no passage was found for this question");
                     }
                 }
                 Some("denied") => println!("the owner declined"),
-                _ => println!("still waiting for the owner (request {})", v["id"].as_str().unwrap_or("")),
+                _ => println!(
+                    "still waiting for the owner (request {})",
+                    v["id"].as_str().unwrap_or("")
+                ),
             }
         }
     }
@@ -779,9 +867,19 @@ pub fn receipt_check(file: &str, root: Option<&str>, json: bool, ocr: bool) -> R
         pretty(&c);
     } else {
         println!("question: {}", r.question);
-        println!("seal: {}", if c.seal_ok { "intact" } else { "BROKEN — the receipt was changed after it was made" });
+        println!(
+            "seal: {}",
+            if c.seal_ok {
+                "intact"
+            } else {
+                "BROKEN — the receipt was changed after it was made"
+            }
+        );
         for s in &c.sources {
-            println!("[{}] {}\n    file: {}   passage: {}", s.label, s.path, s.file, s.passage);
+            println!(
+                "[{}] {}\n    file: {}   passage: {}",
+                s.label, s.path, s.file, s.passage
+            );
         }
         println!("verdict: {}", c.verdict);
     }

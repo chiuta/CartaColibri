@@ -1208,7 +1208,7 @@ pub struct LibraryStats {
     pub languages: BTreeMap<String, usize>,
 }
 
-const STOP: &[(&str, &str)] = &[
+pub(crate) const STOP: &[(&str, &str)] = &[
     (
         "en",
         "the and of to in is that it was for with as on are this by be from or an at have not but they which",

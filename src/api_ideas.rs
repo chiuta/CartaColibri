@@ -3,7 +3,10 @@
 use crate::api::Req;
 use crate::carta::{self, Backend};
 use crate::library::Library;
-use crate::{devil, exam, gaps, hands, ladder, lend, locate, night, receipt, semantic, standing, trail, xlang};
+use crate::{
+    devil, exam, gaps, hands, ladder, lend, locate, night, receipt, semantic, standing, trail,
+    xlang,
+};
 use serde_json::{Value, json};
 
 type R = Result<Value, (u16, String)>;
@@ -63,9 +66,12 @@ fn sources_json(reply: &carta::ChatReply) -> Vec<Value> {
 pub fn route(lib: &mut Library, r: &Req) -> R {
     let q = |k: &str| r.query.get(k).map(String::as_str).filter(|v| !v.is_empty());
     Ok(match (r.method, r.route) {
-        ("GET", "exam") => {
+        ("GET" | "POST", "exam") => {
             let group = group_of(lib, q("group"))?;
-            let n = q("n").and_then(|v| v.parse::<usize>().ok()).unwrap_or(40).clamp(1, 200);
+            let n = q("n")
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(40)
+                .clamp(1, 200);
             let mock = q("mock") == Some("1");
             let be = if mock {
                 Backend::mock()
@@ -78,11 +84,17 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
             } else {
                 semantic::embed_model_name(&be, None)
             };
-            let modes = [semantic::Mode::Bm25, semantic::Mode::Semantic, semantic::Mode::Hybrid];
-            serde_json::to_value(exam::run(lib, &be, &em, group.as_deref(), n, &modes, 0).map_err(bad)?)
-                .unwrap()
+            let modes = [
+                semantic::Mode::Bm25,
+                semantic::Mode::Semantic,
+                semantic::Mode::Hybrid,
+            ];
+            serde_json::to_value(
+                exam::run(lib, &be, &em, group.as_deref(), n, &modes, 0).map_err(bad)?,
+            )
+            .unwrap()
         }
-        ("GET", "gaps") => {
+        ("GET" | "POST", "gaps") => {
             let group = group_of(lib, q("group"))?;
             let docs = lib.documents(group.as_deref()).map_err(bad)?;
             let texts = crate::insight::library_texts(lib, group.as_deref()).map_err(bad)?;
@@ -97,8 +109,12 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
             if !j["mock"].as_bool().unwrap_or(false) {
                 rungs.push(("model".to_string(), Backend::gateway(r.backend_url, None)));
             }
-            let lang = j["lang"].as_str().map(str::trim).filter(|x| !x.is_empty() && x.len() <= 40);
-            let c = ladder::climb(lib, &rungs, question, group.as_deref(), lang, min).map_err(bad)?;
+            let lang = j["lang"]
+                .as_str()
+                .map(str::trim)
+                .filter(|x| !x.is_empty() && x.len() <= 40);
+            let c =
+                ladder::climb(lib, &rungs, question, group.as_deref(), lang, min).map_err(bad)?;
             let Some(reply) = &c.reply else {
                 let e = c.steps.iter().filter_map(|s| s.error.clone()).next_back();
                 return Err((502, e.unwrap_or_else(|| "no rung gave an answer".into())));
@@ -106,7 +122,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
             for s in &reply.sources {
                 trail::record_daily(&lib.home, &s.path, "cited in an answer", "");
             }
-            let rung = c.chosen.map(|i| c.steps[i].rung.clone()).unwrap_or_default();
+            let rung = c
+                .chosen
+                .map(|i| c.steps[i].rung.clone())
+                .unwrap_or_default();
             let gsrc: Vec<(String, String)> = reply
                 .sources
                 .iter()
@@ -128,12 +147,19 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
             let stop = std::sync::atomic::AtomicBool::new(false);
             let home = lib.home.clone();
             let mut errors = vec![];
-            let s = night::run(lib, &be, group.as_deref(), Some(max), None, j["quick"].as_bool().unwrap_or(false), &stop, &mut |m| {
-                match m.strip_prefix("card: ") {
+            let s = night::run(
+                lib,
+                &be,
+                group.as_deref(),
+                Some(max),
+                None,
+                j["quick"].as_bool().unwrap_or(false),
+                &stop,
+                &mut |m| match m.strip_prefix("card: ") {
                     Some(p) => trail::record(&home, p, "card made", ""),
                     None => errors.push(m.to_string()),
-                }
-            })
+                },
+            )
             .map_err(bad)?;
             json!({"shift": s, "errors": errors})
         }
@@ -158,7 +184,12 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 sources.push(carta::ChatSource {
                     label: s["label"].as_str().unwrap_or("").chars().take(8).collect(),
                     path: path.to_string(),
-                    passage: s["passage"].as_str().unwrap_or("").chars().take(4000).collect(),
+                    passage: s["passage"]
+                        .as_str()
+                        .unwrap_or("")
+                        .chars()
+                        .take(4000)
+                        .collect(),
                 });
             }
             let reply = carta::ChatReply {
@@ -168,7 +199,12 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 checks: vec![],
                 note: None,
             };
-            let model: String = j["model"].as_str().unwrap_or("").chars().take(120).collect();
+            let model: String = j["model"]
+                .as_str()
+                .unwrap_or("")
+                .chars()
+                .take(120)
+                .collect();
             serde_json::to_value(receipt::make(question, &reply, &model)).unwrap()
         }
         ("POST", "receipt/check") => {
@@ -186,7 +222,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 s.path = docs
                     .iter()
                     .find(|d| d.path == s.path)
-                    .or_else(|| docs.iter().find(|d| d.path.rsplit(['/', '\\']).next() == Some(name.as_str())))
+                    .or_else(|| {
+                        docs.iter()
+                            .find(|d| d.path.rsplit(['/', '\\']).next() == Some(name.as_str()))
+                    })
                     .map(|d| d.path.clone())
                     .unwrap_or_default();
             }
@@ -196,7 +235,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
             for (sc, s) in c.sources.iter_mut().zip(&rc.sources) {
                 sc.path = s.path.clone();
             }
-            let all = c.sources.iter().all(|s| s.file == "same" && s.passage == "found");
+            let all = c
+                .sources
+                .iter()
+                .all(|s| s.file == "same" && s.passage == "found");
             let any = c.sources.iter().any(|s| s.passage == "found");
             c.verdict = if c.seal_ok && all {
                 "holds"
@@ -216,7 +258,9 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 text(&j, "name", standing::NAME_MAX)?,
                 text(&j, "question", 4000)?,
                 group.as_deref(),
-                j["lang"].as_str().filter(|l| !l.is_empty() && l.len() <= 40),
+                j["lang"]
+                    .as_str()
+                    .filter(|l| !l.is_empty() && l.len() <= 40),
             )
             .map_err(bad)?;
             json!({"standing": standing::list(lib)})
@@ -242,8 +286,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
         ("POST", "devil") => {
             let j = body(r)?;
             let group = group_of(lib, j["group"].as_str())?;
-            serde_json::to_value(devil::case(lib, text(&j, "claim", 2000)?, group.as_deref()).map_err(bad)?)
-                .unwrap()
+            serde_json::to_value(
+                devil::case(lib, text(&j, "claim", 2000)?, group.as_deref()).map_err(bad)?,
+            )
+            .unwrap()
         }
         ("POST", "xsearch") => {
             let j = body(r)?;
@@ -253,7 +299,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 .as_str()
                 .filter(|l| !l.trim().is_empty())
                 .map(|l| l.split(',').map(|x| x.trim().to_string()).collect());
-            let given = j["tr"].as_str().map(xlang::parse_translations).unwrap_or_default();
+            let given = j["tr"]
+                .as_str()
+                .map(xlang::parse_translations)
+                .unwrap_or_default();
             let own = carta::detect_lang(question).to_string();
             let be = backend(&j, r);
             let x = xlang::search(
@@ -264,7 +313,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
                 &given,
                 group.as_deref(),
                 20,
-                j["gloss"].as_bool().unwrap_or(false).then_some(own.as_str()),
+                j["gloss"]
+                    .as_bool()
+                    .unwrap_or(false)
+                    .then_some(own.as_str()),
             )
             .map_err(bad)?;
             serde_json::to_value(x).unwrap()
@@ -282,9 +334,17 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
         ("GET", "hands") => serde_json::to_value(hands::load(&lib.home)).unwrap(),
         ("POST", "hands/correct") => {
             let j = body(r)?;
-            let hand = j["hand"].as_str().filter(|h| !h.trim().is_empty()).unwrap_or(hands::DEFAULT_HAND);
-            let n = hands::correct(&lib.home, hand, text(&j, "wrong", 60)?, text(&j, "right", 60)?)
-                .map_err(bad)?;
+            let hand = j["hand"]
+                .as_str()
+                .filter(|h| !h.trim().is_empty())
+                .unwrap_or(hands::DEFAULT_HAND);
+            let n = hands::correct(
+                &lib.home,
+                hand,
+                text(&j, "wrong", 60)?,
+                text(&j, "right", 60)?,
+            )
+            .map_err(bad)?;
             // read the document again with the correction when one is named
             if let Some(p) = j["path"].as_str().filter(|p| !p.is_empty()) {
                 known_path(lib, p)?;
@@ -302,7 +362,10 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
         }
         ("POST", "hands/forget") => {
             let j = body(r)?;
-            let hand = j["hand"].as_str().filter(|h| !h.trim().is_empty()).unwrap_or(hands::DEFAULT_HAND);
+            let hand = j["hand"]
+                .as_str()
+                .filter(|h| !h.trim().is_empty())
+                .unwrap_or(hands::DEFAULT_HAND);
             hands::forget(&lib.home, hand, text(&j, "wrong", 60)?).map_err(bad)?;
             serde_json::to_value(hands::load(&lib.home)).unwrap()
         }
@@ -317,7 +380,9 @@ pub fn route(lib: &mut Library, r: &Req) -> R {
         ("POST", "lend/approve") => {
             let j = body(r)?;
             let only: Option<Vec<usize>> = j["only"].as_array().map(|a| {
-                a.iter().filter_map(|x| x.as_u64().map(|n| n as usize)).collect()
+                a.iter()
+                    .filter_map(|x| x.as_u64().map(|n| n as usize))
+                    .collect()
             });
             let n = lend::approve(&lib.home, text(&j, "id", 40)?, only.as_deref()).map_err(bad)?;
             json!({"approved": n, "queue": lend::queue(&lib.home)})

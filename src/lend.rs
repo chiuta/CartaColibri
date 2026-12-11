@@ -117,7 +117,12 @@ pub fn ask(lib: &Library, from: &str, question: &str) -> Res<String> {
         vec![]
     } else {
         lib.search(
-            &words.iter().take(10).cloned().collect::<Vec<_>>().join(" OR "),
+            &words
+                .iter()
+                .take(10)
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(" OR "),
             &Filter {
                 limit: Some(MAX_PASSAGES * 3),
                 ..Default::default()
@@ -205,10 +210,21 @@ fn reply(req: tiny_http::Request, code: u16, v: Value) {
 }
 
 /// One request of a borrower. Split from [`serve`] so it can be tested without a socket.
-pub fn route(home: Option<&str>, token: &str, method: &str, url: &str, auth: Option<&str>, from: &str, body: &[u8]) -> (u16, Value) {
+pub fn route(
+    home: Option<&str>,
+    token: &str,
+    method: &str,
+    url: &str,
+    auth: Option<&str>,
+    from: &str,
+    body: &[u8],
+) -> (u16, Value) {
     let given = auth.and_then(|a| a.strip_prefix("Bearer ")).unwrap_or("");
     if !same(given.trim(), token) {
-        return (401, json!({"error": "this library lends only to those who have its token"}));
+        return (
+            401,
+            json!({"error": "this library lends only to those who have its token"}),
+        );
     }
     let lib = match Library::open(home, false) {
         Ok(l) => l,
@@ -236,7 +252,10 @@ pub fn route(home: Option<&str>, token: &str, method: &str, url: &str, auth: Opt
                 None => (404, json!({"error": "no such request"})),
             }
         }
-        _ => (404, json!({"error": "this library answers /lend/ask and /lend/answer only"})),
+        _ => (
+            404,
+            json!({"error": "this library answers /lend/ask and /lend/answer only"}),
+        ),
     }
 }
 
@@ -244,11 +263,16 @@ pub fn route(home: Option<&str>, token: &str, method: &str, url: &str, auth: Opt
 pub fn serve(addr: &str, home: Option<String>) -> Res<()> {
     let h = crate::library::state_dir(home.as_deref())?;
     let tok = token(&h)?;
-    let server = tiny_http::Server::http(addr).map_err(|e| format!("cannot listen on {addr}: {e}"))?;
+    let server =
+        tiny_http::Server::http(addr).map_err(|e| format!("cannot listen on {addr}: {e}"))?;
     for mut req in server.incoming_requests() {
         let mut body = Vec::new();
         let too_big = req.body_length().is_some_and(|n| n > 16 * 1024)
-            || req.as_reader().take(16 * 1024 + 1).read_to_end(&mut body).is_err()
+            || req
+                .as_reader()
+                .take(16 * 1024 + 1)
+                .read_to_end(&mut body)
+                .is_err()
             || body.len() > 16 * 1024;
         if too_big {
             reply(req, 413, json!({"error": "request too large"}));
@@ -257,9 +281,17 @@ pub fn serve(addr: &str, home: Option<String>) -> Res<()> {
         let auth = req
             .headers()
             .iter()
-            .find(|h| h.field.as_str().as_str().eq_ignore_ascii_case("authorization"))
+            .find(|h| {
+                h.field
+                    .as_str()
+                    .as_str()
+                    .eq_ignore_ascii_case("authorization")
+            })
             .map(|h| h.value.as_str().to_string());
-        let from = req.remote_addr().map(|a| a.ip().to_string()).unwrap_or_default();
+        let from = req
+            .remote_addr()
+            .map(|a| a.ip().to_string())
+            .unwrap_or_default();
         let (code, v) = route(
             home.as_deref(),
             &tok,
@@ -306,9 +338,15 @@ pub fn borrow(url: &str, token: &str, question: &str, wait: Duration) -> Res<Val
         .send_json(json!({"question": question}))
         .map_err(|e| format!("the other library did not answer at {base}: {e}"))?;
     let code = r.status().as_u16();
-    let v: Value = r.body_mut().read_json().map_err(|e| format!("unreadable answer: {e}"))?;
+    let v: Value = r
+        .body_mut()
+        .read_json()
+        .map_err(|e| format!("unreadable answer: {e}"))?;
     if code != 200 {
-        return Err(v["error"].as_str().unwrap_or("the other library refused").to_string());
+        return Err(v["error"]
+            .as_str()
+            .unwrap_or("the other library refused")
+            .to_string());
     }
     let id = v["id"].as_str().unwrap_or("").to_string();
     let t0 = std::time::Instant::now();
@@ -318,7 +356,10 @@ pub fn borrow(url: &str, token: &str, question: &str, wait: Duration) -> Res<Val
             .header("Authorization", &auth)
             .call()
             .map_err(|e| format!("the other library stopped answering: {e}"))?;
-        let v: Value = r.body_mut().read_json().map_err(|e| format!("unreadable answer: {e}"))?;
+        let v: Value = r
+            .body_mut()
+            .read_json()
+            .map_err(|e| format!("unreadable answer: {e}"))?;
         if v["status"] != "pending" || t0.elapsed() >= wait {
             return Ok(v);
         }

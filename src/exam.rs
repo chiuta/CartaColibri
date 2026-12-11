@@ -136,9 +136,11 @@ pub fn run(
         })
         .collect();
     let (rows, notes) = semantic::evaluate(lib, be, embed_model, &cases, modes)?;
-    let best = rows
-        .iter()
-        .max_by(|a, b| a.mrr.partial_cmp(&b.mrr).unwrap_or(std::cmp::Ordering::Equal));
+    let best = rows.iter().max_by(|a, b| {
+        a.mrr
+            .partial_cmp(&b.mrr)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
     if let Some(b) = best {
         ex.grade = ((1.0 + 9.0 * b.mrr) * 10.0).round() / 10.0;
         ex.best_mode = Some(b.mode);
@@ -201,8 +203,12 @@ pub fn advice_text(code: &str) -> &'static str {
         "run_embed" => "meaning search was not tested: run `cartacolibri embed` first",
         "use_hybrid" => "hybrid search did best here: use `search --mode hybrid`",
         "use_semantic" => "meaning search did best here: use `search --mode semantic`",
-        "weak_search" => "search often misses the right document: check OCR quality and skipped files",
-        "weak_grounding" => "answers lean on words the sources do not contain: try a stronger model",
+        "weak_search" => {
+            "search often misses the right document: check OCR quality and skipped files"
+        }
+        "weak_grounding" => {
+            "answers lean on words the sources do not contain: try a stronger model"
+        }
         _ => "",
     }
 }
