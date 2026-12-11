@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Shtyp Ctrl+C për ta ndalur.",
 "x:cli_try": "Provo këtë:",
 "x:cli_ui_at": "Biblioteka jote është te {0}",
-"x:not_found": "nuk u gjet në dokumentet e tua"
+"x:not_found": "nuk u gjet në dokumentet e tua",
+"u:bk_rail": "Kopje rezervë e bibliotekës",
+"u:bk_open": "Kopje rezervë e bibliotekës…",
+"u:bk_sel": "Eksporto dokumentet e përzgjedhura…",
+"u:bk_restore_t": "Rikthe nga një kopje rezervë",
+"u:bk_restore_lead": "Zgjidh një zip kopjeje rezervë. Kontrollohet tani dhe rikthehet herën tjetër që niset CartaColibri. Grupet, etiketat, shënimet dhe kërkimet e ruajtura të kopjes zëvendësojnë të tanishmet.",
+"u:bk_pick": "Zgjidh një skedar kopjeje",
+"u:bk_cancel": "Anulo rikthimin",
+"u:bk_staged": "Kopja u kontrollua: {n} skedarë, bërë më {d}. Mbylle CartaColibri-n dhe nise sërish për ta përfunduar rikthimin.",
+"u:bk_cancelled": "Rikthimi u anulua.",
+"u:bk_bad": "Ky skedar nuk është kopje rezervë e CartaColibri-t."
 }

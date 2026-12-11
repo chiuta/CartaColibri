@@ -568,3 +568,40 @@ fn hostile_backups_are_refused_before_anything_is_written() {
     }
     assert!(!t.path().join("evil").exists() && !home.join("x.txt").exists());
 }
+
+#[test]
+fn staged_restore_waits_for_the_next_start() {
+    let (_h, _d, lib) = setup(&corpus());
+    let a = path_of(&lib, "a.txt");
+    tag_add(&lib, &a, &["keep".into()]).unwrap();
+    let out = tempfile::tempdir().unwrap();
+    let zip = out.path().join("b.zip");
+    backup(&lib, &zip, false).unwrap();
+    drop(lib);
+    let bytes = fs::read(&zip).unwrap();
+    let h2 = tempfile::tempdir().unwrap();
+    // not a backup: refused, nothing left behind
+    assert!(stage_restore(h2.path(), b"not a zip").is_err());
+    assert!(pending_restore(h2.path()).is_none());
+    assert_eq!(fs::read_dir(h2.path()).unwrap().count(), 0);
+    assert!(apply_pending_restore(h2.path()).is_none());
+    // staged: only the waiting file exists until the next start
+    let m = stage_restore(h2.path(), &bytes).unwrap();
+    assert!(!m.includes_index);
+    assert!(pending_restore(h2.path()).is_some());
+    assert_eq!(fs::read_dir(h2.path()).unwrap().count(), 1);
+    // cancel, then stage again and apply
+    assert!(cancel_pending_restore(h2.path()));
+    assert!(!cancel_pending_restore(h2.path()));
+    stage_restore(h2.path(), &bytes).unwrap();
+    let r = apply_pending_restore(h2.path()).unwrap().unwrap();
+    assert!(r.needs_update && r.roots_restored == 1);
+    assert!(!h2.path().join(PENDING_RESTORE).exists());
+    let mut lib2 = Library::open(Some(h2.path().to_str().unwrap()), false).unwrap();
+    lib2.update(None, &mut |_| {}).unwrap();
+    assert_eq!(tags_of(&lib2, &a), vec!["keep"]);
+    // the waiting file never ends up inside a new backup
+    fs::write(lib2.home.join(PENDING_RESTORE), &bytes).unwrap();
+    let m = backup(&lib2, &out.path().join("c.zip"), false).unwrap();
+    assert!(m.files.iter().all(|f| f.name != PENDING_RESTORE));
+}

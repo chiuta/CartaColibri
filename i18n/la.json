@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Preme Ctrl+C ut desinas.",
 "x:cli_try": "Hoc tenta:",
 "x:cli_ui_at": "Bibliotheca tua est apud {0}",
-"x:not_found": "in documentis tuis non inventum"
+"x:not_found": "in documentis tuis non inventum",
+"u:bk_rail": "Exemplar tutelae bibliothecae",
+"u:bk_open": "Exemplar tutelae bibliothecae…",
+"u:bk_sel": "Documenta selecta exportare…",
+"u:bk_restore_t": "Ex exemplari tutelae restituere",
+"u:bk_restore_lead": "Elige fasciculum zip tutelae. Nunc inspicitur et proximo CartaColibri initio restituitur. Greges, notae, adnotationes et quaestiones servatae ex exemplari praesentia substituunt.",
+"u:bk_pick": "Fasciculum exemplaris eligere",
+"u:bk_cancel": "Restitutionem abrogare",
+"u:bk_staged": "Exemplar inspectum: {n} fasciculi, factum {d}. Claude CartaColibri et iterum aperi ut restitutio perficiatur.",
+"u:bk_cancelled": "Restitutio abrogata est.",
+"u:bk_bad": "Hic fasciculus non est exemplar tutelae CartaColibri."
 }

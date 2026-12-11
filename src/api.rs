@@ -641,6 +641,19 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             let j = jbody(r.body).map_err(bad)?;
             json!({"dropped": lib.remove_root(s(&j, "path").map_err(bad)?).map_err(bad)?})
         }
+        ("POST", "backup/restore") => {
+            let m = organize::stage_restore(&lib.home, r.body).map_err(bad)?;
+            json!({"staged": true, "files": m.files.len(), "created": m.created, "includes_index": m.includes_index})
+        }
+        ("GET", "backup/pending") => match organize::pending_restore(&lib.home) {
+            Some(m) => {
+                json!({"pending": true, "files": m.files.len(), "created": m.created, "includes_index": m.includes_index})
+            }
+            None => json!({"pending": false}),
+        },
+        ("DELETE", "backup/restore") => {
+            json!({"cancelled": organize::cancel_pending_restore(&lib.home)})
+        }
         ("POST", "upload") => lib
             .add_upload(
                 r.filename.as_deref().unwrap_or("document"),

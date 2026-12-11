@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Toqtatmaq içün Ctrl+C bas.",
 "x:cli_try": "Munı sına:",
 "x:cli_ui_at": "Kitaphanañ mında: {0}",
-"x:not_found": "belgeleriñde tapılmadı"
+"x:not_found": "belgeleriñde tapılmadı",
+"u:bk_rail": "Kitaphane yedegi",
+"u:bk_open": "Kitaphane yedegi…",
+"u:bk_sel": "Saylanğan vesiqalarnı eksport et…",
+"u:bk_restore_t": "Yedekten keri qaytar",
+"u:bk_restore_lead": "Bir yedek zip faylını sayla. Şimdi teşkerile ve CartaColibri kelecek sefer açılğanda keri qaytarıla. Yedekteki gruppalar, etiketler, qaydlar ve saqlanğan qıdıruvlar şimdikilerniñ yerini ala.",
+"u:bk_pick": "Yedek faylını sayla",
+"u:bk_cancel": "Keri qaytaruvnı lâğu et",
+"u:bk_staged": "Yedek teşkerildi: {n} fayl, {d} künü yapılğan. Keri qaytaruvnı bitirmek içün CartaColibri'ni qapatıp yañıdan aç.",
+"u:bk_cancelled": "Keri qaytaruv lâğu etildi.",
+"u:bk_bad": "Bu fayl CartaColibri yedegi degil."
 }

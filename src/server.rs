@@ -306,7 +306,7 @@ fn handle(mut r: Request, home: Option<String>, backend: String) {
         );
     }
     let route = path.trim_start_matches("/carta/").trim_end_matches('/');
-    let big = matches!(route, "upload" | "import");
+    let big = matches!(route, "upload" | "import" | "backup/restore");
     let limit = if big { MAX_UPLOAD } else { MAX_JSON };
     let _big_slot = if big {
         match Slot::take(&BIG, MAX_BIG) {

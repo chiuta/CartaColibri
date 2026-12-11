@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Zastavíš to stlačením Ctrl+C.",
 "x:cli_try": "Skús toto:",
 "x:cli_ui_at": "Tvoja knižnica je na adrese {0}",
-"x:not_found": "nenájdené v tvojich dokumentoch"
+"x:not_found": "nenájdené v tvojich dokumentoch",
+"u:bk_rail": "Záloha knižnice",
+"u:bk_open": "Záloha knižnice…",
+"u:bk_sel": "Exportovať vybrané dokumenty…",
+"u:bk_restore_t": "Obnoviť zo zálohy",
+"u:bk_restore_lead": "Vyber zip zálohy. Teraz sa skontroluje a obnoví sa pri ďalšom spustení CartaColibri. Skupiny, značky, poznámky a uložené vyhľadávania zo zálohy nahradia terajšie.",
+"u:bk_pick": "Vybrať súbor zálohy",
+"u:bk_cancel": "Zrušiť obnovenie",
+"u:bk_staged": "Záloha skontrolovaná: {n} súborov, vytvorená {d}. Zavri CartaColibri a spusti ho znova, aby sa obnovenie dokončilo.",
+"u:bk_cancelled": "Obnovenie bolo zrušené.",
+"u:bk_bad": "Tento súbor nie je záloha CartaColibri."
 }

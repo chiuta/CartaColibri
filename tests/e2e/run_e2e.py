@@ -324,9 +324,10 @@ def full_flow(browser, binp, lang, rep, fixdir, shots):
             pg.screenshot(path=f"{shots}/{lang}-stats.png")
         with rep.check(L, "backup download is a valid zip", pg):
             with pg.expect_download(timeout=30000) as dl:
-                pg.click("#bkGo")
+                pg.click("#bkRail"); pg.click("#bkGo")
             path = dl.value.path(); assert zipfile.is_zipfile(path), "not a zip"
             with zipfile.ZipFile(path) as z: assert z.testzip() is None and z.namelist(), "zip empty or corrupt"
+            pg.click("#bkClose")
         with rep.check(L, "index check (verify) reports OK", pg):
             pg.click("#vfGo"); pg.wait_for_function("()=>document.querySelector('#vfOut .ok')", timeout=15000)
         with rep.check(L, "no raw translation keys after navigating", pg):

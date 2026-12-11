@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Premu Ctrl+C por halti.",
 "x:cli_try": "Provu jenon:",
 "x:cli_ui_at": "Via biblioteko troviĝas ĉe {0}",
-"x:not_found": "ne trovita en viaj dokumentoj"
+"x:not_found": "ne trovita en viaj dokumentoj",
+"u:bk_rail": "Sekurkopio de la biblioteko",
+"u:bk_open": "Sekurkopio de la biblioteko…",
+"u:bk_sel": "Eksporti la elektitajn dokumentojn…",
+"u:bk_restore_t": "Restaŭri el sekurkopio",
+"u:bk_restore_lead": "Elektu zip-dosieron de sekurkopio. Ĝi estas kontrolata nun kaj remetata je la sekva starto de CartaColibri. La grupoj, etikedoj, notoj kaj konservitaj serĉoj el la kopio anstataŭas la nunajn.",
+"u:bk_pick": "Elekti dosieron de kopio",
+"u:bk_cancel": "Nuligi la restaŭron",
+"u:bk_staged": "Kopio kontrolita: {n} dosieroj, farita je {d}. Fermu CartaColibri kaj startigu ĝin denove por fini la restaŭron.",
+"u:bk_cancelled": "La restaŭro estis nuligita.",
+"u:bk_bad": "Tiu dosiero ne estas sekurkopio de CartaColibri."
 }

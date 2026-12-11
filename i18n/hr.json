@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Pritisni Ctrl+C za zaustavljanje.",
 "x:cli_try": "Isprobaj ovo:",
 "x:cli_ui_at": "Tvoja je knjižnica na {0}",
-"x:not_found": "nije pronađeno u tvojim dokumentima"
+"x:not_found": "nije pronađeno u tvojim dokumentima",
+"u:bk_rail": "Sigurnosna kopija knjižnice",
+"u:bk_open": "Sigurnosna kopija knjižnice…",
+"u:bk_sel": "Izvezi odabrane dokumente…",
+"u:bk_restore_t": "Vrati iz sigurnosne kopije",
+"u:bk_restore_lead": "Odaberi zip sigurnosne kopije. Provjerava se sada i vraća pri sljedećem pokretanju CartaColibrija. Grupe, oznake, bilješke i spremljena pretraživanja iz kopije zamjenjuju sadašnje.",
+"u:bk_pick": "Odaberi datoteku kopije",
+"u:bk_cancel": "Odustani od vraćanja",
+"u:bk_staged": "Kopija provjerena: {n} datoteka, izrađena {d}. Zatvori CartaColibri i pokreni ga ponovno da dovršiš vraćanje.",
+"u:bk_cancelled": "Vraćanje je otkazano.",
+"u:bk_bad": "Ta datoteka nije sigurnosna kopija CartaColibrija."
 }

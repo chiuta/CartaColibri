@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Naciśnij Ctrl+C, aby zatrzymać.",
 "x:cli_try": "Spróbuj tego:",
 "x:cli_ui_at": "Twoja biblioteka jest pod adresem {0}",
-"x:not_found": "nie znaleziono w Twoich dokumentach"
+"x:not_found": "nie znaleziono w Twoich dokumentach",
+"u:bk_rail": "Kopia zapasowa biblioteki",
+"u:bk_open": "Kopia zapasowa biblioteki…",
+"u:bk_sel": "Eksportuj wybrane dokumenty…",
+"u:bk_restore_t": "Przywróć z kopii zapasowej",
+"u:bk_restore_lead": "Wybierz plik zip kopii zapasowej. Zostanie teraz sprawdzony i przywrócony przy następnym uruchomieniu CartaColibri. Grupy, etykiety, notatki i zapisane wyszukiwania z kopii zastąpią obecne.",
+"u:bk_pick": "Wybierz plik kopii",
+"u:bk_cancel": "Anuluj przywracanie",
+"u:bk_staged": "Kopia sprawdzona: {n} plików, utworzona {d}. Zamknij CartaColibri i uruchom go ponownie, aby dokończyć przywracanie.",
+"u:bk_cancelled": "Przywracanie anulowano.",
+"u:bk_bad": "Ten plik nie jest kopią zapasową CartaColibri."
 }

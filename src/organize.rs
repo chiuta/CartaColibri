@@ -880,6 +880,7 @@ fn collect(dir: &Path, base: &Path, skip_index: bool, out: &mut Vec<(String, Pat
         } else if fname.ends_with(".tmp")
             || fname.ends_with(".lock")
             || (fname.starts_with("backup-") && fname.ends_with(".zip"))
+            || fname == PENDING_RESTORE
             || (skip_index && fname.starts_with("index.sqlite"))
         {
             continue;
@@ -999,6 +1000,47 @@ fn read_backup(zip_path: &Path) -> Res<BackupData> {
         data.push((bf.name.clone(), buf));
     }
     Ok((man, data))
+}
+
+/// A backup uploaded from the web page waits under this name in the library home; it is put back
+/// by [`apply_pending_restore`] at the next start, before any `Library` is opened.
+pub const PENDING_RESTORE: &str = "restore-pending.zip";
+
+/// Check `bytes` as a backup and keep it in `home` for the next start. Nothing else is changed.
+pub fn stage_restore(home: &Path, bytes: &[u8]) -> Res<Manifest> {
+    let tmp = home.join(format!("restore-pending-{}.tmp", std::process::id()));
+    std::fs::write(&tmp, bytes).map_err(e)?;
+    let r = backup_verify(&tmp).and_then(|m| {
+        std::fs::rename(&tmp, home.join(PENDING_RESTORE))
+            .map_err(e)
+            .map(|_| m)
+    });
+    if r.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    r
+}
+
+/// The manifest of the backup that waits for the next start, if there is one.
+pub fn pending_restore(home: &Path) -> Option<Manifest> {
+    backup_verify(&home.join(PENDING_RESTORE)).ok()
+}
+
+/// Forget the waiting backup. True when there was one.
+pub fn cancel_pending_restore(home: &Path) -> bool {
+    std::fs::remove_file(home.join(PENDING_RESTORE)).is_ok()
+}
+
+/// Put back the waiting backup, if any. Call before a `Library` is opened on `home`. The waiting
+/// file is removed whether the restore worked or not, so a bad file cannot block every start.
+pub fn apply_pending_restore(home: &Path) -> Option<Res<RestoreReport>> {
+    let z = home.join(PENDING_RESTORE);
+    if !z.is_file() {
+        return None;
+    }
+    let r = restore(&z, home);
+    let _ = std::fs::remove_file(&z);
+    Some(r)
 }
 
 /// Check a backup without restoring it.

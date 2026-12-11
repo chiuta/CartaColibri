@@ -633,6 +633,16 @@ fn doctor_cmd(lang: usize, home: Option<&str>, url: &str, port: u16) -> Result<(
 
 fn run(c: Cli, lang: usize) -> Result<(), String> {
     let home = c.home.as_deref();
+    // a backup chosen in the web page ("Library backup") is put back now, before anything opens the library
+    if matches!(&c.cmd, None | Some(Cmd::Start { .. } | Cmd::Serve { .. }))
+        && let Ok(h) = cartacolibri::library::state_dir(home)
+        && let Some(r) = cartacolibri::organize::apply_pending_restore(&h)
+    {
+        match r {
+            Ok(rep) => eprintln!("backup restored: {} file(s)", rep.files),
+            Err(m) => eprintln!("the waiting backup could not be restored: {m}"),
+        }
+    }
     let Some(cmd) = c.cmd else {
         return welcome(lang, home);
     };

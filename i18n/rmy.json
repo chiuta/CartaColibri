@@ -879,5 +879,15 @@
 "x:cli_stop_hint": "Thab Ctrl+C te ushtyares.",
 "x:cli_try": "Probaluin kava:",
 "x:cli_ui_at": "Ti biblioteka si ko {0}",
-"x:not_found": "naj arakhlo ande ćire dokumentura"
+"x:not_found": "naj arakhlo ande ćire dokumentura",
+"u:bk_rail": "Backup la bibliotekako",
+"u:bk_open": "Backup la bibliotekako…",
+"u:bk_sel": "Eksportisar e alosarde dokumentura…",
+"u:bk_restore_t": "Palem-thovipen andar jekh backup",
+"u:bk_restore_lead": "Alosar jekh zip backup. Dikhel pes akana thaj thovel pes palem kana CartaColibri astarel aver drom. E grupe, etikete, note thaj garavde rodimata andar o backup len o than e akanutnengo.",
+"u:bk_pick": "Alosar jekh backup fajlo",
+"u:bk_cancel": "Ačhav o palem-thovipen",
+"u:bk_staged": "Backup dikhlo: {n} fajlura, kerdo ko {d}. Phand CartaColibri thaj putar les palem te agorisares o palem-thovipen.",
+"u:bk_cancelled": "O palem-thovipen sas ačhavdo.",
+"u:bk_bad": "Kado fajlo naj backup CartaColibri."
 }
