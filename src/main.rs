@@ -1,5 +1,6 @@
 //! `cartacolibri` — command line + local UI server.
 
+mod cli_ideas;
 mod cli_more;
 use cartacolibri::carta::{self, Backend, Options};
 use cartacolibri::doctor::{self, Level};
@@ -303,6 +304,8 @@ enum Cmd {
     Group(GroupCmd),
     #[command(flatten)]
     More(cli_more::More),
+    #[command(flatten)]
+    Ideas(cli_ideas::Ideas),
     Summarize(TaskArgs),
     Extract(TaskArgs),
     Synthesize(TaskArgs),
@@ -654,6 +657,9 @@ fn run(c: Cli, lang: usize) -> Result<(), String> {
             return Ok(());
         }
         Cmd::Doctor { port, url } => return doctor_cmd(lang, home, url, *port),
+        Cmd::Ideas(cli_ideas::Ideas::Receipt(cli_ideas::ReceiptCmd::Check { file, root, json })) => {
+            return cli_ideas::receipt_check(file, root.as_deref(), *json, c.ocr);
+        }
         Cmd::More(cli_more::More::Restore { zip }) => return cli_more::restore(home, zip),
         Cmd::More(cli_more::More::Verify { repair }) => return cli_more::verify_cmd(home, *repair),
         Cmd::Start {
@@ -711,6 +717,7 @@ fn run(c: Cli, lang: usize) -> Result<(), String> {
             cartacolibri::mcp::serve_stdio(&lib, &be).map_err(|e| e.to_string())?;
         }
         Cmd::More(m) => cli_more::run(&mut lib, m)?,
+        Cmd::Ideas(i) => cli_ideas::run(home, &mut lib, i)?,
         Cmd::History { action } => match action.as_str() {
             "on" => {
                 grab::set_history(&lib.home, true);

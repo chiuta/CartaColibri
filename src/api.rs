@@ -607,9 +607,13 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             let id = j["id"]
                 .as_i64()
                 .ok_or((400, "give the document id".to_string()))?;
+            let old = lib.docs_by_id(&[id]).first().map(|d| d.path.clone());
             let path = lib
                 .rename_doc(id, s(&j, "name").map_err(bad)?)
                 .map_err(bad)?;
+            if let Some(old) = old.filter(|o| *o != path) {
+                crate::trail::record(&lib.home, &path, "renamed", &old);
+            }
             json!({"path": path})
         }
         ("POST", "inbox/scan") => inbox_scan(&mut lib)?,
@@ -641,13 +645,19 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             let j = jbody(r.body).map_err(bad)?;
             json!({"dropped": lib.remove_root(s(&j, "path").map_err(bad)?).map_err(bad)?})
         }
-        ("POST", "upload") => lib
-            .add_upload(
-                r.filename.as_deref().unwrap_or("document"),
-                r.body,
-                &csv(&r.query, "ocr"),
-            )
-            .map_err(bad)?,
+        ("POST", "upload") => {
+            let v = lib
+                .add_upload(
+                    r.filename.as_deref().unwrap_or("document"),
+                    r.body,
+                    &csv(&r.query, "ocr"),
+                )
+                .map_err(bad)?;
+            if let Some(p) = v["saved"].as_str() {
+                crate::trail::record(&lib.home, p, "uploaded", "");
+            }
+            v
+        }
         ("POST", "grab") => {
             let j = jbody(r.body).map_err(bad)?;
             let url = http_url(s(&j, "url").map_err(bad)?).map_err(bad)?;
@@ -661,12 +671,16 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
                 }
                 return grab::save_page(&mut lib, url, fmt).map_err(|m| (502, m));
             }
-            match j["text"].as_str() {
+            let v = match j["text"].as_str() {
                 Some(t) => {
                     grab::save(&mut lib, url, j["title"].as_str().unwrap_or(""), t).map_err(bad)?
                 }
                 None => grab::grab(&mut lib, url).map_err(|m| (502, m))?,
+            };
+            if let Some(p) = v["saved"].as_str() {
+                crate::trail::record(&lib.home, p, "saved from the web", url);
             }
+            v
         }
         ("GET", "status") => {
             json!({"ocr": crate::extract::ocr_available(), "ocr_engine": crate::extract::ocr_engine_name(), "handwriting": crate::handwriting::enabled_in(&lib.home), "home": lib.home, "version": 2})
@@ -1347,6 +1361,9 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
                 .iter()
                 .map(|x| (x.label.clone(), x.passage.clone()))
                 .collect();
+            for x in &rep.sources {
+                crate::trail::record_daily(&lib.home, &x.path, "cited in an answer", "");
+            }
             let grounding = crate::insight::grounding(&rep.answer, &gsrc);
             json!({"answer": rep.answer, "found": rep.found, "note": rep.note, "grounding": grounding, "usage": carta::take_usage().as_ref().map(carta::usage_json),
                 "sources": rep.sources.iter().map(|x| json!({"label": x.label, "path": x.path, "passage": x.passage})).collect::<Vec<_>>()})
@@ -1443,7 +1460,7 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             lock(chats()).remove(&format!("{}\0{sid}", lib.home.display()));
             json!({"ok": true})
         }
-        _ => return Err((404, "no such carta route".into())),
+        _ => return crate::api_ideas::route(&mut lib, r),
     })
 }
 

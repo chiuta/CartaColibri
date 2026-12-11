@@ -1012,7 +1012,33 @@ fn detect_orientation(
 }
 
 /// Read one handwritten picture as well as the model can.
+/// Like [`transcribe_plain`], tuned to the writer: the words corrected before for this hand are
+/// given to the model as known spellings, and known misreadings are put right in the result.
 pub fn transcribe_cfg(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript> {
+    let Some(home) = home() else {
+        return transcribe_plain(be, path, cfg);
+    };
+    let (known, corrections) = crate::hands::for_document(&home, path);
+    if known.is_empty() && corrections.is_empty() {
+        return transcribe_plain(be, path, cfg);
+    }
+    let mut tuned = cfg.clone();
+    for w in known {
+        if !tuned.words.contains(&w) {
+            tuned.words.push(w);
+        }
+    }
+    let mut t = transcribe_plain(be, path, &tuned)?;
+    let (text, n) = crate::hands::apply(&t.text, &corrections);
+    if n > 0 {
+        t.text = text;
+        t.unclear = unclear(&t.text);
+    }
+    Ok(t)
+}
+
+/// The reading of one handwritten picture with exactly these settings.
+pub fn transcribe_plain(be: &Backend, path: &Path, cfg: &Config) -> Res<Transcript> {
     let meta = std::fs::metadata(path).map_err(|e| e.to_string())?;
     if !meta.is_file() {
         return Err("not a regular file".into());

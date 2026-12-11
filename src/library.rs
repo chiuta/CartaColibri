@@ -1186,6 +1186,23 @@ impl Library {
         }
     }
 
+    /// Marks a document as changed, so the next index update reads the file again (used after a
+    /// handwriting correction). Returns false when the path is not in the library.
+    pub fn mark_stale(&self, path: &str) -> Res<bool> {
+        self.db
+            .execute("UPDATE docs SET sha1='', mtime_ns=0 WHERE path=?", [path])
+            .map(|n| n > 0)
+            .map_err(e)
+    }
+
+    /// When each document was first indexed (Unix seconds), by path.
+    pub fn indexed_at(&self, path: &str) -> Option<i64> {
+        self.db
+            .query_row("SELECT indexed_at FROM docs WHERE path=?", [path], |r| r.get::<_, f64>(0))
+            .ok()
+            .map(|t| t as i64)
+    }
+
     pub fn problems(&self) -> Vec<serde_json::Value> {
         let Ok(mut q) = self
             .db

@@ -50,7 +50,7 @@ pub struct Model {
 }
 
 impl Model {
-    fn backend(&self) -> Res<Backend> {
+    pub(crate) fn backend(&self) -> Res<Backend> {
         let be = if self.mock {
             Backend::mock()
         } else if let Some(p) = &self.provider {
