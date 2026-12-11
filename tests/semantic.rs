@@ -335,7 +335,8 @@ fn a_rewritten_text_never_keeps_the_vector_of_the_old_one() {
         // rewrite whichever file holds the highest rowid, and also delete-and-recreate it
         std::fs::write(
             t.path().join("docs/b.txt"),
-            format!("Flour and sugar {round}."),
+            // the size changes every round: a coarse file clock (Windows) must not hide the rewrite
+            format!("Flour and sugar {}.", "x".repeat(round + 1)),
         )
         .unwrap();
         lib.update(Some(std::slice::from_ref(&d)), &mut |_| {})
