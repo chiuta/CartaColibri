@@ -41,6 +41,22 @@ pub const PROVIDERS: &[Provider] = &[
         note: "local; start its server, load a model",
     },
     Provider {
+        name: "openset",
+        label: "openset-llm (27B on a plain CPU)",
+        url: "http://127.0.0.1:8080",
+        key_env: "",
+        cloud: false,
+        note: "local; `./serve --no-webui --port 8080` (chat only, 4096-token context: pick few passages)",
+    },
+    Provider {
+        name: "lu",
+        label: "Locally Uncensored (Local API)",
+        url: "http://127.0.0.1:8129",
+        key_env: "",
+        cloud: false,
+        note: "local; Settings > Voice & Remote > Local API (set COLI_API_KEY if it asks for a token)",
+    },
+    Provider {
         name: "mistral",
         label: "Mistral (Le Chat)",
         url: "https://api.mistral.ai/v1",
@@ -116,6 +132,8 @@ pub fn find(name: &str) -> Option<&'static Provider> {
         "llama" => "meta",
         "coli" | "local" => "colibri",
         "lm-studio" => "lmstudio",
+        "openset-llm" | "opensetllm" | "open-set" => "openset",
+        "locally-uncensored" | "locallyuncensored" | "locally_uncensored" => "lu",
         x => x,
     };
     PROVIDERS.iter().find(|p| p.name == n)

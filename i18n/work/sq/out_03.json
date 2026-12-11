@@ -28,7 +28,7 @@
  "d0236": "abonime RSS/Atom të ruajtura si shënime",
  "d0237": "faqe uebi të vëzhguara me diff; historik shfletimi opsional",
  "d0238": "Heq skedarë nga biblioteka përgjithmonë (si “Fshi të zgjedhurit” në faqen e uebit): vetë skedarët nuk preken kurrë dhe një riindeksim nuk i kthen. `--list` i tregon, `--undo` i lejon prapë.",
- "d0239": "Liston shërbimet e bisedës që mund t’i lidhësh (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) dhe cilat janë gati. Përdor një me `--provider NAME[:MODEL]` te `chat`, `task`, `summarize`…; ato në re kërkojnë edhe `--allow-cloud` dhe një çelës, sepse pasazhet e tua u dërgohen atyre.",
+ "d0239": "Liston shërbimet e bisedës që mund t’i lidhësh (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) dhe cilat janë gati. Përdor një me `--provider NAME[:MODEL]` te `chat`, `task`, `summarize`…; ato në re kërkojnë edhe `--allow-cloud` dhe një çelës, sepse pasazhet e tua u dërgohen atyre.",
  "d0240": "I bën disa modeleve të njëjtën pyetje mbi të njëjtat pasazhe dhe i krahason: kohën, gjatësinë, citimet dhe sa citime duken të pambështetura, pastaj çdo përgjigje.",
  "d0241": "Ekzekuton përsëri një kërkim të ruajtur dhe raporton vetëm dokumentet që janë të reja që nga hera e fundit; përsërit, shton në një skedar, përmbledh me AI-në tënde lokale, ose ruan një skedar emaili në dosjen e dërgimit.",
  "d0242": "Çdo email, lidhje, shumë parash, datë dhe numër telefoni që përmendin dokumentet e tua, me dokumentet ku shfaqen.",

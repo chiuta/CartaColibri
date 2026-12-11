@@ -28,7 +28,7 @@
  "d0236": "subscriptiones RSS/Atom ut notae servatae",
  "d0237": "paginae interretiales observatae cum diff; historia navigationis ex optione",
  "d0238": "Fasciculos e bibliotheca in perpetuum tollit (idem ac “Delete selected” in pagina interretiali): fasciculi ipsi numquam tanguntur et re-indicatio eos non reducit. `--list` eos ostendit, `--undo` eos iterum admittit.",
- "d0239": "Servitia colloquii quae coniungere potes (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) enumerat et quae parata sint. Utere uno cum `--provider NAME[:MODEL]` in `chat`, `task`, `summarize`…; ea in nube etiam `--allow-cloud` et clavem postulant, quia loci tui ad ea mittuntur.",
+ "d0239": "Servitia colloquii quae coniungere potes (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) enumerat et quae parata sint. Utere uno cum `--provider NAME[:MODEL]` in `chat`, `task`, `summarize`…; ea in nube etiam `--allow-cloud` et clavem postulant, quia loci tui ad ea mittuntur.",
  "d0240": "Plura exemplaria eandem quaestionem de iisdem locis rogat et ea comparat: tempus, longitudinem, citationes et quot citationes non suffultae videantur, deinde omnia responsa.",
  "d0241": "Quaestionem servatam iterum exsequitur et ea tantum documenta refert quae post ultimam vicem nova sunt; repetit, ad fasciculum adicit, cum AI locali tua summatim refert, aut fasciculum epistulae electronicae in fasciculo outbox servat.",
  "d0242": "Omnes inscriptiones electronicae, nexus, pecuniae summae, dies et numeri telephonici quos documenta tua commemorant, cum documentis in quibus apparent.",

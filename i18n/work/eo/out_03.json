@@ -28,7 +28,7 @@
  "d0236": "RSS/Atom-abonoj konservitaj kiel notoj",
  "d0237": "observataj TTT-paĝoj kun diff; laŭvola retuma historio",
  "d0238": "Forprenas dosierojn el la biblioteko definitive (same kiel “Forigi elektitajn” en la TTT-paĝo): la dosieroj mem neniam estas tuŝitaj kaj reindeksado ne revenigas ilin. `--list` montras ilin, `--undo` enlasas ilin denove.",
- "d0239": "Listigas la babilservojn, kiujn vi povas konekti (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) kaj kiuj estas pretaj. Uzu unu per `--provider NAME[:MODEL]` ĉe `chat`, `task`, `summarize`…; nubaj ankaŭ bezonas `--allow-cloud` kaj ŝlosilon, ĉar viaj eltiraĵoj estas sendataj al ili.",
+ "d0239": "Listigas la babilservojn, kiujn vi povas konekti (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) kaj kiuj estas pretaj. Uzu unu per `--provider NAME[:MODEL]` ĉe `chat`, `task`, `summarize`…; nubaj ankaŭ bezonas `--allow-cloud` kaj ŝlosilon, ĉar viaj eltiraĵoj estas sendataj al ili.",
  "d0240": "Demandas plurajn modelojn la saman demandon pri la samaj eltiraĵoj kaj komparas ilin: tempo, longo, citaĵoj kaj kiom da citaĵoj ŝajnas nesubtenataj, poste ĉiu respondo.",
  "d0241": "Rekurigas konservitan serĉon kaj raportas nur la dokumentojn, kiuj estas novaj ekde la lasta fojo; ripetas, aldonas al dosiero, resumas per via loka AI, aŭ konservas retpoŝtan dosieron en la dosierujo outbox.",
  "d0242": "Ĉiu retpoŝtadreso, ligilo, monsumo, dato kaj telefonnumero menciita de viaj dokumentoj, kun la dokumentoj, en kiuj ili aperas.",

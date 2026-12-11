@@ -29,7 +29,7 @@ pub struct Model {
     pub url: String,
     #[arg(long)]
     pub model: Option<String>,
-    /// a chat service by name (see `cartacolibri providers`): ollama, lmstudio, mistral, openai, gemini, cohere, nvidia, claude, meta; `NAME:MODEL` picks the model
+    /// a chat service by name (see `cartacolibri providers`): ollama, lmstudio, openset, lu, mistral, openai, gemini, cohere, nvidia, claude, meta; `NAME:MODEL` picks the model
     #[arg(long)]
     pub provider: Option<String>,
     /// allow a cloud --provider: the question and the passages found are sent to that service

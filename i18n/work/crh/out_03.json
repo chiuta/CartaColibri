@@ -28,7 +28,7 @@
  "d0236": "RSS/Atom abuneleri not olaraq saqlana",
  "d0237": "farqnen közetilgen web saifeler; isteñe köre açılğan gezinti tarihı",
  "d0238": "Fayıllarnı kitaphanedan ebediyen çıqara (web saifedeki “Saylanğanını sil” kibi): fayıllarnıñ özüne asla tiyilmey ve qayta indeksleme olarnı qaytarmay. `--list` olarnı köstere, `--undo` olarnı yañıdan qabul ete.",
- "d0239": "Bağlay bilgen sohbet hızmetlerini (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) ve qaysısınıñ azır olğanını sırala. Birini `chat`, `task`, `summarize`… üzerinde `--provider NAME[:MODEL]` ile qullan; bulut olğanlarına ayrıca `--allow-cloud` ve açar kerek, çünki passajlarıñ olarğa yiberile.",
+ "d0239": "Bağlay bilgen sohbet hızmetlerini (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) ve qaysısınıñ azır olğanını sırala. Birini `chat`, `task`, `summarize`… üzerinde `--provider NAME[:MODEL]` ile qullan; bulut olğanlarına ayrıca `--allow-cloud` ve açar kerek, çünki passajlarıñ olarğa yiberile.",
  "d0240": "Bir qaç modelge aynı passajlar üzerinden aynı sualni bere ve olarnı qıyasla: vaqıt, uzunlıq, keltirmeler ve ne qadar keltirme desteksiz körüngeni, soñra er cevap.",
  "d0241": "Saqlanğan qıdıruvnı yañıdan çalıştıra ve keçken seferden berli yañı olğan belgelerni ğana bildire; tekrarlay, fayılğa ilâve ete, yerli süni zekâñnen qısqarta, yahut outbox papkasında e-poçta fayılını saqlay.",
  "d0242": "Belgeleriñ añğan er e-poçta, bağlantı, para miqdarı, tarih ve telefon nomeri, kelgen belgelerinen birlikte.",

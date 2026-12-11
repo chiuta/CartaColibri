@@ -28,7 +28,7 @@
  "d0236": "odbery RSS/Atom uložené ako poznámky",
  "d0237": "sledované webové stránky s rozdielmi; voliteľná história prehliadania",
  "d0238": "Natrvalo odstráni súbory z knižnice (rovnako ako „Odstrániť vybrané“ na webovej stránke): samotných súborov sa nikdy nedotkne a opätovné indexovanie ich nevráti. `--list` ich ukáže, `--undo` ich pustí späť.",
- "d0239": "Vypíše chatové služby, ktoré môžeš pripojiť (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta), a ktoré sú pripravené. Použi jednu cez `--provider NAME[:MODEL]` pri `chat`, `task`, `summarize`…; cloudové potrebujú aj `--allow-cloud` a kľúč, pretože sa do nich posielajú tvoje pasáže.",
+ "d0239": "Vypíše chatové služby, ktoré môžeš pripojiť (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta), a ktoré sú pripravené. Použi jednu cez `--provider NAME[:MODEL]` pri `chat`, `task`, `summarize`…; cloudové potrebujú aj `--allow-cloud` a kľúč, pretože sa do nich posielajú tvoje pasáže.",
  "d0240": "Položí viacerým modelom tú istú otázku nad tými istými pasážami a porovná ich: čas, dĺžku, citácie a koľko citácií vyzerá nepodložene, potom každú odpoveď.",
  "d0241": "Znova spustí uložené vyhľadávanie a ohlási iba dokumenty, ktoré sú nové od minulého razu; opakuje, pripája do súboru, zhrnie tvojou lokálnou AI alebo uloží e-mailový súbor do priečinka outbox.",
  "d0242": "Každý e-mail, odkaz, peňažná suma, dátum a telefónne číslo, ktoré tvoje dokumenty uvádzajú, spolu s dokumentmi, v ktorých sa vyskytujú.",

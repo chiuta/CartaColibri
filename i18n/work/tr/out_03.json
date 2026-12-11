@@ -28,7 +28,7 @@
  "d0236": "not olarak kaydedilen RSS/Atom abonelikleri",
  "d0237": "farkı gösterilen izlenen web sayfaları; isteğe bağlı gezinme geçmişi",
  "d0238": "Dosyaları kitaplıktan kalıcı olarak çıkarır (web sayfasındaki “Seçilenleri sil” ile aynı): dosyalara asla dokunulmaz ve yeniden dizinleme onları geri getirmez. `--list` onları gösterir, `--undo` onları yeniden içeri alır.",
- "d0239": "Bağlayabileceğin sohbet hizmetlerini (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) ve hangilerinin hazır olduğunu listeler. Birini `chat`, `task`, `summarize`… üzerinde `--provider NAME[:MODEL]` ile kullan; bulut olanlar ayrıca `--allow-cloud` ve bir anahtar gerektirir, çünkü pasajların onlara gönderilir.",
+ "d0239": "Bağlayabileceğin sohbet hizmetlerini (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) ve hangilerinin hazır olduğunu listeler. Birini `chat`, `task`, `summarize`… üzerinde `--provider NAME[:MODEL]` ile kullan; bulut olanlar ayrıca `--allow-cloud` ve bir anahtar gerektirir, çünkü pasajların onlara gönderilir.",
  "d0240": "Aynı soruyu aynı pasajlar üzerinden birkaç modele sorar ve onları karşılaştırır: süre, uzunluk, atıflar ve kaç atfın desteksiz göründüğü, ardından her yanıt.",
  "d0241": "Kayıtlı bir aramayı yeniden çalıştırır ve yalnızca son seferden beri yeni olan belgeleri bildirir; tekrarlar, bir dosyaya ekler, yerel yapay zekânla özetler ya da giden kutusu klasörüne bir e-posta dosyası kaydeder.",
  "d0242": "Belgelerinin andığı her e-posta, bağlantı, para tutarı, tarih ve telefon numarası, göründükleri belgelerle birlikte.",

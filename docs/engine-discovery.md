@@ -8,7 +8,7 @@ CartaColibri talks to any OpenAI-compatible local engine. Colibrì serves it at 
 1. The address you saved in the page (⚙ next to the engine status). Accepts `http://host:8000` or `http://host:8000/v1`.
 2. `COLI_URL` / `--url` on the command line.
 3. Automatic detection (only when you saved nothing): the launcher's discovery file, then these loopback ports:
-   `8000` (Colibrì), `8080`, `11434` (Ollama), `1234` (LM Studio), `8001`, `5000`. The first engine that answers
+   `8000` (Colibrì), `8080` (openset-llm), `11434` (Ollama), `1234` (LM Studio), `8129` (Locally Uncensored), `8001`, `5000`. The first engine that answers
    `/v1/models` with JSON is used, and the status chip says "found automatically".
 
 The model is taken from `/v1/models` (the first one) unless you pass `--model`. If the engine needs a key,

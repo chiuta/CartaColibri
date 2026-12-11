@@ -28,7 +28,7 @@
  "d0236": "odběry RSS/Atom uložené jako poznámky",
  "d0237": "sledované webové stránky s rozdílem; volitelná historie procházení",
  "d0238": "Odstraní soubory z knihovny natrvalo (stejně jako „Smazat vybrané“ na webové stránce): samotných souborů se nikdo nedotkne a nové indexování je nevrátí. `--list` je zobrazí, `--undo` je pustí zpět.",
- "d0239": "Vypíše chatovací služby, které můžeš připojit (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) a které jsou připravené. Použij jednu pomocí `--provider NAME[:MODEL]` u `chat`, `task`, `summarize`…; cloudové vyžadují také `--allow-cloud` a klíč, protože se jim tvé pasáže odesílají.",
+ "d0239": "Vypíše chatovací služby, které můžeš připojit (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) a které jsou připravené. Použij jednu pomocí `--provider NAME[:MODEL]` u `chat`, `task`, `summarize`…; cloudové vyžadují také `--allow-cloud` a klíč, protože se jim tvé pasáže odesílají.",
  "d0240": "Zeptá se několika modelů na stejnou otázku nad stejnými pasážemi a porovná je: čas, délku, citace a kolik citací vypadá nepodloženě, pak každou odpověď.",
  "d0241": "Znovu spustí uložené hledání a nahlásí jen dokumenty, které jsou nové od posledně; opakuje, připojuje do souboru, shrnuje tvou místní AI nebo uloží e-mailový soubor do složky odchozí pošty.",
  "d0242": "Každý e-mail, odkaz, peněžní částka, datum a telefonní číslo, které tvé dokumenty zmiňují, s dokumenty, v nichž se objevují.",

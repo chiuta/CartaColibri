@@ -844,7 +844,7 @@ pub fn detect() -> Vec<Found> {
             cands.push(normalize_base(u));
         }
     }
-    for port in [8000, 8080, 11434, 1234, 8001, 5000] {
+    for port in [8000, 8080, 11434, 1234, 8129, 8001, 5000] {
         cands.push(format!("http://127.0.0.1:{port}"));
     }
     let mut seen = std::collections::HashSet::new();

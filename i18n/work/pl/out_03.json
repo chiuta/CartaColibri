@@ -28,7 +28,7 @@
  "d0236": "subskrypcje RSS/Atom zapisywane jako notatki",
  "d0237": "obserwowane strony internetowe z porównaniem zmian; opcjonalna historia przeglądania",
  "d0238": "Usuwa pliki z biblioteki na stałe (tak samo jak „Usuń zaznaczone” na stronie): same pliki nigdy nie są ruszane, a ponowne indeksowanie ich nie przywraca. `--list` je pokazuje, `--undo` wpuszcza je z powrotem.",
- "d0239": "Wyświetla usługi czatu, które możesz podłączyć (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) i które są gotowe. Użyj jednej przez `--provider NAME[:MODEL]` w `chat`, `task`, `summarize`…; usługi w chmurze wymagają też `--allow-cloud` i klucza, ponieważ Twoje fragmenty są do nich wysyłane.",
+ "d0239": "Wyświetla usługi czatu, które możesz podłączyć (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) i które są gotowe. Użyj jednej przez `--provider NAME[:MODEL]` w `chat`, `task`, `summarize`…; usługi w chmurze wymagają też `--allow-cloud` i klucza, ponieważ Twoje fragmenty są do nich wysyłane.",
  "d0240": "Zadaje kilku modelom to samo pytanie na tych samych fragmentach i porównuje je: czas, długość, cytaty i ile cytatów wygląda na niepotwierdzone, a potem każdą odpowiedź.",
  "d0241": "Ponownie uruchamia zapisane wyszukiwanie i zgłasza tylko dokumenty, które są nowe od ostatniego razu; powtarza, dopisuje do pliku, streszcza za pomocą Twojej lokalnej AI albo zapisuje plik e-mail w folderze skrzynki nadawczej.",
  "d0242": "Każdy e-mail, link, kwota, data i numer telefonu wspomniane w Twoich dokumentach, z dokumentami, w których występują.",

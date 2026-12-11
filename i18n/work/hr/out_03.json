@@ -28,7 +28,7 @@
  "d0236": "RSS/Atom pretplate spremljene kao bilješke",
  "d0237": "praćene web-stranice s prikazom razlika; povijest pregledavanja po izboru",
  "d0238": "Trajno uklanja datoteke iz knjižnice (isto kao „Izbriši odabrano” na web-stranici): same datoteke se nikad ne diraju, a ponovno indeksiranje ih ne vraća. `--list` ih prikazuje, `--undo` ih ponovno pušta unutra.",
- "d0239": "Navodi chat usluge koje možeš povezati (Ollama, LM Studio, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) i koje su spremne. Koristi jednu pomoću `--provider NAME[:MODEL]` uz `chat`, `task`, `summarize`…; one u oblaku trebaju i `--allow-cloud` te ključ jer im se šalju tvoji odlomci.",
+ "d0239": "Navodi chat usluge koje možeš povezati (Ollama, LM Studio, openset-llm, Locally Uncensored, Mistral, OpenAI, Gemini, Cohere, NVIDIA, Claude, Meta) i koje su spremne. Koristi jednu pomoću `--provider NAME[:MODEL]` uz `chat`, `task`, `summarize`…; one u oblaku trebaju i `--allow-cloud` te ključ jer im se šalju tvoji odlomci.",
  "d0240": "Postavlja isto pitanje većem broju modela nad istim odlomcima i uspoređuje ih: vrijeme, duljinu, citate i koliko citata izgleda nepotkrijepljeno, zatim svaki odgovor.",
  "d0241": "Ponovno pokreće spremljeno pretraživanje i javlja samo dokumente koji su novi od zadnjeg puta; ponavlja, dodaje u datoteku, sažima tvojom lokalnom AI ili sprema datoteku e-pošte u mapu izlazne pošte.",
  "d0242": "Svaka e-adresa, poveznica, novčani iznos, datum i telefonski broj koje tvoji dokumenti spominju, uz dokumente u kojima se pojavljuju.",

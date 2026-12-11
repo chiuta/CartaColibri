@@ -91,3 +91,16 @@ fn path_base_is_really_requested() {
         "{req}"
     );
 }
+
+#[test]
+fn openset_llm_and_locally_uncensored_are_local_presets() {
+    let o = providers::backend("openset-llm", None, false).unwrap();
+    assert_eq!(o.url, "http://127.0.0.1:8080");
+    let u = providers::backend("Locally-Uncensored:qwen3", None, false).unwrap();
+    assert_eq!(u.url, "http://127.0.0.1:8129");
+    assert_eq!(u.model.as_deref(), Some("qwen3"));
+    for n in ["openset", "lu"] {
+        let p = providers::find(n).unwrap();
+        assert!(!p.cloud && p.key_env.is_empty());
+    }
+}
