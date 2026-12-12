@@ -206,14 +206,14 @@ Forigu la programan dosierujon, poste forigu la statan dosierujon `~/.cartacolib
 **Ĉu io speciala en Windows aŭ macOS?**  
 La portabla zip ekzistas por ambaŭ, sed Linux estas la plej bone testita sistemo. La retumilo web-grab estas kompilata en CI por Windows kaj macOS kaj neniam estis lanĉita mane tie. Windows bezonas por ĝi la ruligan medion WebView2. Se via sistemo petas, ke vi konfirmu malfermon de elŝutita programo, konfirmu nur se vi ricevis ĝin de la paĝo de la projekto.
 
-**Kial “alpha”?**  
-Ĉar ĝi estas juna: la kerno funkcias kaj estas testita, sed ne en ĉiu sistemo, kaj la aŭtomataj kontroloj en GitHub ankoraŭ ne estas konfirmitaj. Atendu malglataĵojn, kaj informu nin pri ili.
+**Ĉu ĝi estas stabila?**  
+0.2.0 estas la unua stabila versio: la kerno funkcias kaj estas testita, kaj la aŭtomataj kontroloj ĉe GitHub sukcesas sur Linux, Windows kaj macOS. La retumilo web-grab ankoraŭ neniam estis ruligita permane sur Windows aŭ macOS. Atendu iujn malglataĵojn, kaj sciigu nin pri ili.
 
 **Ĉu ĝi povas serĉi laŭ senco, ne nur laŭ vortoj?**  
 Jes, laŭvole. Lanĉu `cartacolibri embed` unufoje: la enkorpigmodelo de via loka motoro ŝanĝas ĉiun eltiraĵon en nombrojn, konservitajn en via propra indeksdosiero (poste nur novaj aŭ ŝanĝitaj eltiraĵoj estas refaritaj). Poste `search --mode hybrid` (aŭ `semantic`) trovas tekston eĉ kiam ĝi uzas aliajn vortojn ol via demando. Ĝi bezonas enkorpigmodelon en la motoro (por Ollama: `ollama pull nomic-embed-text`). Sen unu, vortserĉo funkcias precize kiel antaŭe. `cartacolibri eval` mezuras, kiom bone ĉiu reĝimo trovas tion, kion vi atendas.
 
 **Kion ĝi ne povas fari?**  
-Ĝi ne havas agentojn, kiuj agas memstare, nek TTT-serĉon, nek uzantokontojn, nek telefonan aplikaĵon, nek sinkronigon inter komputiloj. Vortserĉo estas preciza, sed la komprenaj iloj (konfliktoj, duplikatoj, kronologio, nomoj kaj nombroj) uzas regulojn pri vortoj kaj nombroj, ne komprenon: ili montras aferojn kontrolendajn, ili ne estas verdiktoj. Respondoj estas nur tiel bonaj kiel la modelo, kiun vi ruligas loke. La 8 tradukoj ne estis kontrolitaj de denaskaj parolantoj, kaj la projekto estas alpha. Poŝto en .msg kaj .pst ne estas legata (eksportu ĝin al .eml aŭ .mbox), kaj sono kaj video ne estas transskribataj.
+Ĝi ne havas agentojn, kiuj agas mem, nek retan serĉon, nek uzantokontojn, nek telefonan aplikaĵon, nek sinkronigon inter komputiloj. La vortoserĉo estas preciza, sed la komprenaj iloj (konfliktoj, duoblaĵoj, kronologio, nomoj kaj nombroj) uzas regulojn pri vortoj kaj nombroj, ne komprenon: ili montras aferojn por kontroli, ne estas verdiktoj. La respondoj estas nur tiel bonaj, kiel la modelo, kiun vi ruligas loke. La 8 tradukojn ne kontrolis denaskaj parolantoj, kaj la projekto estas juna. Poŝto en .msg kaj .pst ne estas legata (eksportu ĝin al .eml aŭ .mbox), kaj sono kaj video ne estas transskribataj.
 
 **Kiel etikedoj, steloj kaj notoj postvivas reindeksadon?**  
 Ili ne estas konservitaj en la serĉa indekso. Ili loĝas en malgranda propra dosiero, `organize.json`, en via dosierujo `<home>`, ligitaj al la vojo de ĉiu dokumento. Do **Ĝisdatigi indekson**, plena reindeksado kaj eĉ **Kontroli/Ripari** (kiu rekonstruas la indekson) lasas ilin netuŝitaj. Se vi alinomas aŭ movas dosieron, ĝi kalkuliĝas kiel nova dokumento, do la etikedoj restas ĉe la malnova vojo.
@@ -274,7 +274,7 @@ Unue provu `cartacolibri doctor`: ĝi kontrolas vian agordon kaj diras, kion rip
 
 ## Honesta stato
 
-CartaColibri estas **alpha**-programaro (versio 0.2.0-alpha): ĝi funkcias, sed atendu malglataĵojn kaj konservu sekurkopiojn de ĉio grava. Linux estas la plej bone testita platformo: la retumilo web-grab estas mem-testata tie en CI. En **Windows kaj macOS** la retumilo estas kompilata en CI sed **neniam estis lanĉita mane**. La aŭtomataj kontroloj en GitHub (CI) sukcesas en Linux, Windows kaj macOS. Viaj dokumentoj estas sekuraj ĉiuokaze, ĉar ili estas nur legataj. Portablaj elŝutoj por Linux, Windows kaj macOS troviĝas ĉe la paĝo **Releases** de GitHub (markitaj kiel antaŭeldono).
+CartaColibri estas ĉe versio **0.2.0** (la unua stabila versio): ĝi funkcias, sed atendu malglataĵojn kaj konservu sekurkopiojn de ĉio grava. Linukso estas la plej bone testita platformo: la retumilo web-grab tie estas mem-testata en CI. Sur **Windows kaj macOS** la retumilo estas kompilata en CI, sed **neniam estis ruligita permane**. La aŭtomataj kontroloj ĉe GitHub (CI) sukcesas sur Linux, Windows kaj macOS. Viaj dokumentoj estas sekuraj ĉiuokaze, ĉar ili estas nur legataj. Porteblaj elŝutoj por Linux, Windows kaj macOS troviĝas en la paĝo **Releases** de GitHub.
 
 ## Sekureco
 

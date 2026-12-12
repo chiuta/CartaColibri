@@ -206,14 +206,14 @@ Versiunea portabilă: descarcă zip-ul mai nou și dezarhivează-l. Din sursă: 
 **Ceva special pe Windows sau macOS?**  
 Zip-ul portabil există pentru ambele, dar Linux e sistemul cel mai bine testat. Browserul web-grab este compilat în CI pentru Windows și macOS și nu a fost niciodată rulat manual acolo. Pe Windows are nevoie de WebView2 runtime. Dacă sistemul îți cere confirmarea pentru un program descărcat, confirmă doar dacă l-ai luat de pe pagina proiectului.
 
-**De ce „alfa”?**  
-Pentru că e tânăr: nucleul funcționează și e testat, dar nu pe orice sistem, iar verificările automate de pe GitHub nu sunt încă confirmate. Așteaptă-te la asperități și spune-ne despre ele.
+**E stabil?**  
+0.2.0 este prima versiune stabilă: nucleul funcționează și e testat, iar verificările automate de pe GitHub trec pe Linux, Windows și macOS. Browserul web-grab nu a fost încă rulat manual pe Windows sau macOS. Așteaptă-te la asperități și spune-ne despre ele.
 
 **Poate căuta după sens, nu doar după cuvinte?**  
 Da, opțional. Rulează o dată `cartacolibri embed`: modelul de embeddings al motorului tău local transformă fiecare pasaj în numere, păstrate în propriul tău fișier de index (apoi se refac doar pasajele noi sau schimbate). După aceea `search --mode hybrid` (sau `semantic`) găsește un text chiar dacă folosește alte cuvinte decât întrebarea ta. Are nevoie de un model de embeddings în motor (pentru Ollama: `ollama pull nomic-embed-text`). Fără el, căutarea după cuvinte merge exact ca înainte. `cartacolibri eval` măsoară cât de bine găsește fiecare mod ce te aștepți.
 
 **Ce nu poate face?**  
-Nu are agenți care acționează singuri, căutare pe web, conturi de utilizatori, aplicație de telefon sau sincronizare între calculatoare. Căutarea după cuvinte e exactă, dar uneltele de analiză (conflicte, duplicate, cronologie, nume și numere) folosesc reguli de cuvinte și numere, nu înțelegere: arată lucruri de verificat, nu sunt verdicte. Răspunsurile sunt doar la fel de bune ca modelul pe care îl rulezi local. Cele 8 traduceri nu au fost verificate de vorbitori nativi, iar proiectul e alfa. E-mailurile .msg și .pst nu se citesc (exportă-le în .eml sau .mbox), iar audio și video nu se transcriu.
+Nu are agenți care acționează singuri, căutare pe web, conturi de utilizatori, aplicație de telefon sau sincronizare între calculatoare. Căutarea după cuvinte e exactă, dar uneltele de analiză (conflicte, duplicate, cronologie, nume și numere) folosesc reguli de cuvinte și numere, nu înțelegere: arată lucruri de verificat, nu sunt verdicte. Răspunsurile sunt doar la fel de bune ca modelul pe care îl rulezi local. Cele 8 traduceri nu au fost verificate de vorbitori nativi, iar proiectul e tânăr. E-mailurile .msg și .pst nu se citesc (exportă-le în .eml sau .mbox), iar audio și video nu se transcriu.
 
 **Cum rămân etichetele, stelele și notele după reindexare?**  
 Nu sunt păstrate în indexul de căutare, ci într-un mic fișier separat, `organize.json`, în folderul tău `<home>`, legate de calea fiecărui document. Deci **Actualizează indexul**, o reindexare completă și chiar **Verifică/Repară** (care reface indexul) nu le ating. Dacă redenumești sau muți un fișier, el contează ca document nou, iar etichetele rămân la vechea cale.
@@ -274,7 +274,7 @@ web-grab aduce doar pagini publice. Adresele de pe propriul calculator sau din r
 
 ## Starea reală
 
-CartaColibri este un software **alfa** (versiunea 0.2.0-alpha): funcționează, dar așteaptă-te la asperități și păstrează copii de rezervă pentru ce e important. Linux e platforma cel mai bine testată: browserul web-grab e autotestat acolo în CI. Pe **Windows și macOS** browserul este compilat în CI, dar **n-a fost niciodată rulat manual**. Verificările automate de pe GitHub (CI) trec pe Linux, Windows și macOS. Documentele tale sunt în siguranță oricum, fiindcă sunt doar citite. Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub (marcate pre-lansare).
+CartaColibri este în versiunea **0.2.0** (prima versiune stabilă): funcționează, dar așteaptă-te la asperități și păstrează copii de rezervă pentru ce e important. Linux e platforma cel mai bine testată: browserul web-grab e autotestat acolo în CI. Pe **Windows și macOS** browserul este compilat în CI, dar **n-a fost niciodată rulat manual**. Verificările automate de pe GitHub (CI) trec pe Linux, Windows și macOS. Documentele tale sunt în siguranță oricum, fiindcă sunt doar citite. Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub.
 
 ## Securitate
 

@@ -206,14 +206,14 @@ Elimina la cartella del programma, poi la cartella di stato `~/.cartacolibri` (o
 **Qualcosa di particolare su Windows o macOS?**  
 Lo zip portatile esiste per entrambi, ma Linux è il sistema meglio testato. Il browser web-grab viene compilato in CI per Windows e macOS e lì non è mai stato avviato a mano. Su Windows richiede il runtime WebView2. Se il sistema ti chiede di confermare l’apertura di un programma scaricato, conferma solo se lo hai preso dalla pagina del progetto.
 
-**Perché «alfa»?**  
-Perché è giovane: il nucleo funziona ed è testato, ma non su ogni sistema, e i controlli automatici su GitHub non sono ancora verificati. Aspettati qualche spigolo e segnalacelo.
+**È stabile?**  
+La 0.2.0 è la prima versione stabile: il nucleo funziona ed è testato, e i controlli automatici su GitHub passano su Linux, Windows e macOS. Il browser web-grab non è ancora mai stato avviato a mano su Windows o macOS. Aspettati qualche spigolo e segnalacelo.
 
 **Può cercare per significato, non solo per parole?**  
 Sì, in modo facoltativo. Esegui una volta `cartacolibri embed`: il modello di embedding del tuo motore locale trasforma ogni passaggio in numeri, salvati nel tuo file di indice (poi si rifanno solo i passaggi nuovi o cambiati). Poi `search --mode hybrid` (o `semantic`) trova un testo anche se usa parole diverse dalla tua domanda. Serve un modello di embedding nel motore (con Ollama: `ollama pull nomic-embed-text`). Senza, la ricerca per parole funziona come prima. `cartacolibri eval` misura quanto bene ogni modalità trova ciò che ti aspetti.
 
 **Cosa non sa fare?**  
-Non ha agenti che agiscono da soli, ricerca sul web, account utente, app per telefono né sincronizzazione tra computer. La ricerca per parole è esatta, ma gli strumenti di analisi (conflitti, duplicati, cronologia, nomi e numeri) usano regole su parole e numeri, non comprensione: indicano cose da controllare, non sono verdetti. Le risposte valgono quanto il modello che esegui in locale. Le 8 traduzioni non sono state riviste da madrelingua e il progetto è in alpha. Le e-mail .msg e .pst non si leggono (esportale in .eml o .mbox) e audio e video non vengono trascritti.
+Non ha agenti che agiscono da soli, ricerca sul web, account utente, app per telefono né sincronizzazione tra computer. La ricerca per parole è esatta, ma gli strumenti di analisi (conflitti, duplicati, cronologia, nomi e numeri) usano regole su parole e numeri, non comprensione: indicano cose da controllare, non sono verdetti. Le risposte valgono quanto il modello che esegui in locale. Le 8 traduzioni non sono state riviste da madrelingua e il progetto è giovane. Le e-mail .msg e .pst non si leggono (esportale in .eml o .mbox) e audio e video non vengono trascritti.
 
 **Come sopravvivono etichette, stelle e note alla reindicizzazione?**  
 Non sono salvate nell’indice di ricerca, ma in un piccolo file a parte, `organize.json`, nella tua cartella `<home>`, legato al percorso di ogni documento. Quindi **Aggiorna indice**, una reindicizzazione completa e perfino **Controlla/Ripara** (che ricostruisce l’indice) non le toccano. Se rinomini o sposti un file, conta come un nuovo documento: le etichette restano sul vecchio percorso.
@@ -274,7 +274,7 @@ Prova prima `cartacolibri doctor`: controlla la tua installazione e ti dice cosa
 
 ## Stato reale
 
-CartaColibri è un software **alfa** (versione 0.2.0-alpha): funziona, ma aspettati qualche spigolo e tieni copie di sicurezza di ciò che conta. Linux è la piattaforma meglio testata: lì il browser web-grab è autotestato in CI. Su **Windows e macOS** il browser viene compilato in CI ma **non è mai stato avviato a mano**. I controlli automatici su GitHub (CI) passano su Linux, Windows e macOS. I tuoi documenti sono al sicuro comunque, perché vengono solo letti. I download portatili per Linux, Windows e macOS sono nella pagina **Releases** di GitHub (contrassegnati come pre-release).
+CartaColibri è alla versione **0.2.0** (prima versione stabile): funziona, ma aspettati qualche spigolo e tieni copie di sicurezza di ciò che conta. Linux è la piattaforma meglio testata: lì il browser web-grab è autotestato in CI. Su **Windows e macOS** il browser viene compilato in CI ma **non è mai stato avviato a mano**. I controlli automatici su GitHub (CI) passano su Linux, Windows e macOS. I tuoi documenti sono al sicuro comunque, perché vengono solo letti. I download portatili per Linux, Windows e macOS sono nella pagina **Releases** di GitHub.
 
 ## Sicurezza
 

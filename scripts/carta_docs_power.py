@@ -295,12 +295,12 @@ TROUBLE = {
 }
 
 STATUS_EXTRA = {
- "en": "Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page (marked pre-release).",
- "ro": "Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub (marcate pre-lansare).",
- "fr": "Les téléchargements portables pour Linux, Windows et macOS sont sur la page **Releases** de GitHub (marqués préversion).",
- "it": "I download portatili per Linux, Windows e macOS sono nella pagina **Releases** di GitHub (contrassegnati come pre-release).",
- "es": "Las descargas portátiles para Linux, Windows y macOS están en la página **Releases** de GitHub (marcadas como versión preliminar).",
- "pt": "As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub (marcadas como pré-versão).",
- "de": "Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases** (als Pre-Release markiert).",
- "hu": "A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak (előzetes kiadásként jelölve).",
+ "en": "Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page.",
+ "ro": "Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub.",
+ "fr": "Les téléchargements portables pour Linux, Windows et macOS sont sur la page **Releases** de GitHub.",
+ "it": "I download portatili per Linux, Windows e macOS sono nella pagina **Releases** di GitHub.",
+ "es": "Las descargas portátiles para Linux, Windows y macOS están en la página **Releases** de GitHub.",
+ "pt": "As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub.",
+ "de": "Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases**.",
+ "hu": "A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak.",
 }

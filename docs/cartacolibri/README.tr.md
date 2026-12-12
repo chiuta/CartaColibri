@@ -206,14 +206,14 @@ Program klasörünü sil, sonra durum klasörü `~/.cartacolibri` ya da `CARTACO
 **Windows veya macOS’ta özel bir durum var mı?**  
 Taşınabilir zip ikisi için de var, ama en iyi sınanmış sistem Linux’tur. web-grab tarayıcısı CI’da Windows ve macOS için derlenir ve orada hiç elle çalıştırılmamıştır. Windows için WebView2 çalışma zamanı gerekir. Sisteminiz indirilmiş bir programı açmayı onaylamanı isterse, yalnızca projenin sayfasından aldıysan onayla.
 
-**Neden “alpha”?**  
-Çünkü genç: çekirdek çalışıyor ve sınandı, ama her sistemde değil; GitHub’daki otomatik denetimler de henüz doğrulanmadı. Pürüzler bekle ve bize bildir.
+**Kararlı mı?**  
+0.2.0 ilk kararlı sürümdür: çekirdek çalışıyor ve test edildi, GitHub'daki otomatik denetimler de Linux, Windows ve macOS'ta geçiyor. web-grab tarayıcısı Windows'ta ve macOS'ta henüz hiç elle çalıştırılmadı. Bazı pürüzler bekle ve bunları bize bildir.
 
 **Yalnızca sözcüklere göre değil, anlama göre de arayabilir mi?**  
 Evet, isteğe bağlı olarak. `cartacolibri embed`’i bir kez çalıştır: yerel motorunun gömme modeli her pasajı sayılara çevirir ve bunlar kendi dizin dosyanda saklanır (sonradan yalnızca yeni ya da değişen pasajlar yeniden yapılır). Ardından `search --mode hybrid` (ya da `semantic`) sorunda geçenlerden başka sözcükler kullanan bir metni bile bulur. Motorda bir gömme modeli gerekir (Ollama için: `ollama pull nomic-embed-text`). Olmazsa sözcük araması tıpkı eskisi gibi çalışır. `cartacolibri eval` her kipin beklediğini ne kadar iyi bulduğunu ölçer.
 
 **Neleri yapamaz?**  
-Kendi başına hareket eden ajanları, web araması, kullanıcı hesapları, telefon uygulaması ve bilgisayarlar arası eşitleme yok. Sözcük araması kesindir, ancak içgörü araçları (çelişkiler, kopyalar, kronoloji, adlar ve sayılar) anlamaya değil, sözcük ve sayı kurallarına dayanır: kontrol edilecek şeyleri gösterirler, hüküm vermezler. Yanıtlar, yerelde çalıştırdığın model kadar iyidir. 8 çeviri ana dili konuşanlarca denetlenmedi ve proje alpha aşamasında. .msg ve .pst içindeki posta okunmaz (.eml ya da .mbox olarak dışa aktar); ses ve video yazıya dökülmez.
+Kendi kendine hareket eden ajanları, web araması, kullanıcı hesapları, telefon uygulaması ve bilgisayarlar arası eşitleme yok. Sözcük araması birebirdir, ama içgörü araçları (çelişkiler, yinelenenler, kronoloji, adlar ve sayılar) anlamaya değil, sözcük ve sayı kurallarına dayanır: kontrol etmen gereken yerleri gösterirler, hüküm vermezler. Yanıtlar, yerelde çalıştırdığın modelin kalitesi kadar iyidir. 8 çeviri anadili konuşanlar tarafından kontrol edilmedi ve proje yeni. .msg ve .pst biçimindeki e-postalar okunmaz (bunları .eml veya .mbox olarak dışa aktar), ses ve video da metne dökülmez.
 
 **Etiketler, yıldızlar ve notlar yeniden dizinlemeden nasıl sağ çıkar?**  
 Arama dizininde saklanmazlar. `<home>` klasöründeki, her belgenin yoluna bağlı, kendilerine ait küçük bir dosyada, `organize.json`’da dururlar. Bu yüzden **Dizini güncelle**, tam yeniden dizinleme ve hatta (dizini yeniden kuran) **Denetle/Onar** onlara dokunmaz. Bir dosyayı yeniden adlandırır ya da taşırsan yeni bir belge sayılır; bu yüzden etiketler eski yolda kalır.
@@ -274,7 +274,7 @@ web-grab yalnızca herkese açık sayfaları getirir. Kendi makinendeki ya da ö
 
 ## Dürüst durum
 
-CartaColibri **alpha** yazılımdır (sürüm 0.2.0-alpha): çalışır, ama pürüzler bekle ve önemli her şeyin yedeğini tut. En iyi sınanmış platform Linux’tur: web-grab tarayıcısı orada CI’da kendi kendine sınanır. **Windows ve macOS**’ta tarayıcı CI’da derlenir ama **hiç elle çalıştırılmamıştır**. GitHub’daki otomatik denetimler (CI) Linux, Windows ve macOS’ta geçer. Belgelerin her durumda güvendedir, çünkü yalnızca okunurlar. Linux, Windows ve macOS için taşınabilir indirmeler GitHub **Releases** sayfasındadır (ön sürüm olarak işaretli).
+CartaColibri **0.2.0** sürümünde (ilk kararlı sürüm): çalışıyor, ama bazı pürüzler bekle ve önemli her şeyin yedeğini al. Linux en iyi test edilen platform: web-grab tarayıcısı orada CI'da kendi kendini sınıyor. **Windows ve macOS**'ta tarayıcı CI'da derleniyor, ama **hiç elle çalıştırılmadı**. GitHub'daki otomatik denetimler (CI) Linux, Windows ve macOS'ta geçiyor. Belgelerin her durumda güvende, çünkü yalnızca okunuyorlar. Linux, Windows ve macOS için taşınabilir indirmeler GitHub **Releases** sayfasında.
 
 ## Güvenlik
 

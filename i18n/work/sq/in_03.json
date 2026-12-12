@@ -1,8 +1,4 @@
 {
- "d0213": "“AI engine not running … (404)”",
- "d0214": "The address points at something that is not the engine, or no model is loaded.",
- "d0215": "Open ⚙, press “Find the engine” and choose the address it lists; both `…:8000` and `…:8000/v1` work. Make sure a model is loaded in Colibri Companion.",
- "d0216": "Guided start: pick a folder, index it, open the web page.",
  "d0217": "Checks the engine, OCR, PDF tools, disk and port, and prints the exact fix for each problem.",
  "d0218": "Register or forget a folder (files are never touched), list folders, re-index, and list files that could not be read.",
  "d0219": "Keeps the index current: re-scans the folders every S seconds.",
@@ -54,7 +50,6 @@
  "d0265": "**Automate and connect** — `digest` re-runs a saved search and reports only what is new (repeat, append to a file, summarize, or save an e-mail file); `mcp` lets other AI apps search, read, ask, fact-check and look up dossiers in your library, read-only.",
  "d0266": "**Copies and dates** — “Duplicates” (documents that are copies or near-copies, with how alike they are) and “Chronology” (every dated sentence in time order).",
  "d0267": "Found a vulnerability? Please report it privately, as described in [{sec}]; please do not open a public issue first. How the server defends itself (loopback only, the `X-Colibri-UI` header, no private addresses in web-grab, read-only originals) is written down in the [{tm}].",
- "d0268": "Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page (marked pre-release).",
  "d0269": "The engine address just works",
  "d0270": "`http://127.0.0.1:8000` and `http://127.0.0.1:8000/v1` are both fine. CartaColibri reads the model list from `/v1/models`, picks the loaded model by itself and no longer needs a `/health` page. That fixes the “AI engine not running (404)” message.",
  "d0271": "It finds your AI by itself",
@@ -68,5 +63,10 @@
  "d0279": "Saved pages are searchable",
  "d0280": "`.mhtml` and `.html` files are indexed with the right character set, so a saved page is found like any document. Pieces of a page that live on private addresses are never fetched or linked.",
  "d0281": "8 · Connect your AI engine",
- "d0282": "Engine"
+ "d0282": "Engine",
+ "d0283": "CartaColibri finds your Colibrì engine by itself; ⚙ shows what it found.",
+ "d0284": "Press ⚙ in the header. “Find the engine” looks on this computer (Colibri Companion’s settings, a discovery file, the usual local ports) and lists what answers, with its model; “Use” saves the address. Both `http://127.0.0.1:8000` and `…/v1` work, and “Start Colibri Companion” opens the program if it is installed. The header shows the running model, and under every answer you see the tokens used and the speed.",
+ "d0285": "9 · Bring in web pages",
+ "d0286": "Web grab",
+ "d0287": "Paste an address and save the whole page into your library."
 }

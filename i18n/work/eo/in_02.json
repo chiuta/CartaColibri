@@ -1,7 +1,4 @@
 {
- "d0143": "Gateway",
- "d0144": "The small web address (default `http://127.0.0.1:8000`) through which CartaColibri talks to the Colibrì engine.",
- "d0145": "Snapshot",
  "d0146": "A saved HTML copy of a web page, made each time you save it with web-grab, so you keep what it said that day.",
  "d0147": "Watch",
  "d0148": "Two things: `cartacolibri watch` keeps your index current, and `cartacolibri webwatch` re-fetches pages you follow and shows what changed.",
@@ -26,7 +23,6 @@
  "d0167": "Plain-words glossary",
  "d0168": "Privacy and safety",
  "d0169": "Honest status",
- "d0170": "CartaColibri is **alpha** software (version 0.2.0-alpha): it works, but expect rough edges and keep backups of anything important. Linux is the best-tested platform: the web-grab browser is self-tested there in CI. On **Windows and macOS** the browser is compiled in CI but has **never been run by hand**. The automatic checks on GitHub (CI) pass on Linux, Windows and macOS. Your documents are safe either way, because they are only ever read. Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page (marked pre-release).",
  "d0171": "**Where things are kept.** Everything CartaColibri writes lives in one folder, `<home>`: by default `~/.cartacolibri`, or the folder in `CARTACOLIBRI_HOME`. Inside: `index.sqlite` (the search index), `groups.json`, `library/uploads/` (files you upload), `outputs/` (results you chose to save), `snapshots/` and `web.json` (saved web pages), `highlights.json`, `watch.json`, `settings.json` and `clip.token` (a secret for the bookmarklet: do not share it).",
  "d0172": "**Your originals are read-only.** CartaColibri reads your documents and never changes, moves or deletes them.",
  "d0173": "**The page is local-only.** The server listens on `127.0.0.1` only, so other computers on your network cannot reach it. It also refuses requests whose address or origin is not local.",
@@ -68,5 +64,9 @@
  "d0209": "Open **Stats**, press **Check the index** and then **Repair the index**, or run `cartacolibri verify --repair`. It rebuilds the index from your files; your tags, notes and groups are kept.",
  "d0210": "A file was skipped because it was “too slow”",
  "d0211": "Reading it took longer than the time limit (default 120 seconds), usually a huge or damaged PDF or a very large scan.",
- "d0212": "Raise the limit, for example `CARTACOLIBRI_EXTRACT_TIMEOUT=600`, then **Update index**. Or split / re-export the file. The reason is shown under “Files skipped”."
+ "d0212": "Raise the limit, for example `CARTACOLIBRI_EXTRACT_TIMEOUT=600`, then **Update index**. Or split / re-export the file. The reason is shown under “Files skipped”.",
+ "d0213": "“AI engine not running … (404)”",
+ "d0214": "The address points at something that is not the engine, or no model is loaded.",
+ "d0215": "Open ⚙, press “Find the engine” and choose the address it lists; both `…:8000` and `…:8000/v1` work. Make sure a model is loaded in Colibri Companion.",
+ "d0216": "Guided start: pick a folder, index it, open the web page."
 }

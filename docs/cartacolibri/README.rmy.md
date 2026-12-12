@@ -206,14 +206,14 @@ Našav o foldero le programesko, pale našav o foldero le stateskoro `~/.cartaco
 **Si khanci ahen pe Windows vaj macOS?**  
 O portabilo zip si vaš amboldoj, numa Linux si o sistemo maj šukar probime. O brauzeri web-grab si kompilime ando CI vaš Windows thaj macOS thaj naj nikana tilime odoj vastesa. Windows kamel vaš leste o WebView2 runtime. Te ćiro sistemo pućhel te putres jekh program ankaldo tele, patias numa te lan les katar e pagina le projektosqi.
 
-**Sostar “alpha”?**  
-Kaj si terno: o ćhoro kerel buti thaj si probime, numa na pe sa e sistemura, thaj e korkore dikhipa pe GitHub na si ešče verifikime. Ašar te arakhes ušoro thana, thaj phen amenge pa lende.
+**Si li stabilo?**  
+0.2.0 si o pervo stabilo lašardipe: o zor si and-o kam thaj si testirime, thaj e automatikane dikhipnasa ko GitHub nakhen pe Linux, Windows thaj macOS. O browseri web-grab ni jekh data nane ćerdo pe vast pe Windows vaj macOS. Ažutisar nesave bokhale koća, thaj phen amenge pa lende.
 
 **Šaj rodel pal o zuralipe, na numa pal e lava?**  
 Va, kana kames. Tilin `cartacolibri embed` jekhvar: o embedding model ćire lokale engineosqo kerel sako pasaji ande numera, thode ando ćiro korkoro indexo fajla (pale kerel pe pale numa e neve vaj ćerde aver pasaji). Pale `search --mode hybrid` (vaj `semantic`) arakhel jekh text vi te hasnavel averen lava sar ćiro pućhipe. Kamel jekh embedding model ando engine (vaš Ollama: `ollama pull nomic-embed-text`). Bi leste, o rodipe pal lava kerel buti sar angle. `cartacolibri eval` merel sar šukar arakhel sako modo so ćires.
 
 **So na šaj ćerel?**  
-Naj lestar agenti so kerel korkori, naj web rodipe, naj konturi le userenge, naj telefonosqi aplikacia thaj naj sync maškar kompjuterura. O rodipe pal lava si čačo, numa e instrumenturi vaš dikhipe (konfliktura, kopiji, kronologia, anava thaj numera) hasnaven rendura vaš lava thaj numera, na haćaripe: sikaven so te dikhes pale, na si phanipe. E răspunsura si šukar sar o model so tilis lokalo. E 8 prevodura na si dikhle katar manuša so vorbin e čhib sar maji dej, thaj o projekto si alpha. O mail ando .msg thaj .pst na avel genlo (ankal les ando .eml vaj .mbox), thaj o audio thaj video na avel prevodime ando text.
+Naj leste agentura save kerena korkoro, naj rodipe ando web, naj akaunturi e manušengere, naj aplikacia vaš telefon thaj naj sinkronizacia maškar kompjuterura. O rodipe pe lavà si exakto, ali e instrumentura vaš insajto (konfliktura, duplikatura, hronologia, nava thaj numere) hasnisaren regule vaš lavà thaj numere, na haćaripe: ola sikaven so tre te dikhes, naj ola sudo. E răspunsurura si ji kaj si lačho o model so ćeres lokalo. E 8 prevodura ni dikhle len manuša save vorbin les ando dad-ćhib, thaj o projekto si terno. E poštă ano .msg thaj .pst na genel pe (ankal la ando .eml vaj .mbox), thaj o audio thaj o video na pisinen pe.
 
 **Sar ačhen e tagura, e čergeni thaj e notiti pala o indexo pale?**  
 Naj thode ando indexo le rodipasqo. Dživen ande jekh cino fajla lengo, `organize.json`, ando ćiro foldero `<home>`, phandle e drumeha sakoleske dokumentosqo. Ađes **Update index**, jekh sa pale indexo thaj vi **Check/Repair** (so keravel pale o indexo) na aresen lenge. Te ćeres aver anav vaj te lijes jekh fajla aver kaj, ol si sar jekh nevo dokumento, ađes e tagura ačhen le phure drumesa.
@@ -274,7 +274,7 @@ Anglal probin `cartacolibri doctor`: dikhel ćiro setup thaj phenel so te ćeres
 
 ## Čačo status
 
-CartaColibri si **alpha** softuero (versia 0.2.0-alpha): kerel buti, numa te ašares ušoro thana thaj ačhav backupura vaš sa so si baro. Linux si e platforma maj šukar probimi: o brauzeri web-grab si probime odoj korkoro ando CI. Pe **Windows thaj macOS** o brauzeri si kompilime ando CI numa **nikana na si tilino vastenca**. E korkore dikhipa pe GitHub (CI) nakhen pe Linux, Windows thaj macOS. Ćire dokumentura si siguri ande sa duj, ke si numa genle. O portabilo ankalipe vaš Linux, Windows thaj macOS si pe e pagina GitHub **Releases** (markime sar pre-release).
+CartaColibri si ki versia **0.2.0** (o pervo stabilo lašardipe): kerel buti, ali ažutisar bokhale koća thaj ruk backup vaš sa so si vaćeso. Linux si e platforma maj lačhe testirime: o browseri web-grab odothe testil pes korkoro ando CI. Pe **Windows thaj macOS** o browseri kompilil pe ando CI, ali **ni jekh data nane ćerdo pe vast**. E automatikane dikhipnasa ko GitHub (CI) nakhen pe Linux, Windows thaj macOS. Ćire dokumentura si siguro vi ke jekh vi ke aver, ke len numa genel pe. E portabila tele-lipe vaš Linux, Windows thaj macOS si ko GitHub **Releases**.
 
 ## Sigurancia
 

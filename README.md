@@ -206,14 +206,14 @@ Delete the program folder, then delete the state folder `~/.cartacolibri` (or wh
 **Anything special on Windows or macOS?**  
 The portable zip exists for both, but Linux is the best-tested system. The web-grab browser is compiled in CI for Windows and macOS and has never been run by hand there. Windows needs the WebView2 runtime for it. If your system asks you to confirm opening a downloaded program, confirm only if you got it from the project’s page.
 
-**Why “alpha”?**  
-Because it is young: the core works and is tested, but not on every system, and the automatic checks on GitHub are not yet verified. Expect rough edges, and tell us about them.
+**Is it stable?**  
+0.2.0 is the first stable release: the core works and is tested, and the automatic checks on GitHub pass on Linux, Windows and macOS. The web-grab browser has still never been run by hand on Windows or macOS. Expect some rough edges, and tell us about them.
 
 **Can it search by meaning, not only by words?**  
 Yes, optionally. Run `cartacolibri embed` once: the embedding model of your local engine turns every passage into numbers, stored in your own index file (later only new or changed passages are redone). Then `search --mode hybrid` (or `semantic`) finds a text even when it uses other words than your question. It needs an embedding model in the engine (for Ollama: `ollama pull nomic-embed-text`). Without one, word search works exactly as before. `cartacolibri eval` measures how well each mode finds what you expect.
 
 **What can it not do?**  
-It has no agents that act on their own, no web search, no user accounts, no phone app and no sync between computers. Word search is exact, but the insight tools (conflicts, duplicates, chronology, names and numbers) use word and number rules, not understanding: they point to things to check, they are not verdicts. Answers are only as good as the model you run locally. The 8 translations were not checked by native speakers, and the project is alpha. Mail in .msg and .pst is not read (export it to .eml or .mbox), and audio and video are not transcribed.
+It has no agents that act on their own, no web search, no user accounts, no phone app and no sync between computers. Word search is exact, but the insight tools (conflicts, duplicates, chronology, names and numbers) use word and number rules, not understanding: they point to things to check, they are not verdicts. Answers are only as good as the model you run locally. The 8 translations were not checked by native speakers, and the project is young. Mail in .msg and .pst is not read (export it to .eml or .mbox), and audio and video are not transcribed.
 
 **How do tags, stars and notes survive re-indexing?**  
 They are not stored in the search index. They live in a small file of their own, `organize.json`, in your `<home>` folder, tied to each document’s path. So **Update index**, a full re-index and even **Check/Repair** (which rebuilds the index) leave them untouched. If you rename or move a file, it counts as a new document, so the tags stay with the old path.
@@ -274,7 +274,7 @@ First try `cartacolibri doctor`: it checks your setup and tells you what to fix.
 
 ## Honest status
 
-CartaColibri is **alpha** software (version 0.2.0-alpha): it works, but expect rough edges and keep backups of anything important. Linux is the best-tested platform: the web-grab browser is self-tested there in CI. On **Windows and macOS** the browser is compiled in CI but has **never been run by hand**. The automatic checks on GitHub (CI) pass on Linux, Windows and macOS. Your documents are safe either way, because they are only ever read. Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page (marked pre-release).
+CartaColibri is at version **0.2.0** (the first stable release): it works, but expect rough edges and keep backups of anything important. Linux is the best-tested platform: the web-grab browser is self-tested there in CI. On **Windows and macOS** the browser is compiled in CI but has **never been run by hand**. The automatic checks on GitHub (CI) pass on Linux, Windows and macOS. Your documents are safe either way, because they are only ever read. Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page.
 
 ## Security
 

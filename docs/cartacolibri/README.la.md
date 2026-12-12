@@ -206,14 +206,14 @@ Dele fasciculum programmatis, deinde dele fasciculum status `~/.cartacolibri` (a
 **Estne quid speciale in Windows aut macOS?**  
 Zip portabile pro utroque exstat, sed Linux est systema optime probatum. Navigatrum web-grab in CI pro Windows et macOS compilatur et numquam ibi manu cursum est. Windows runtime WebView2 ei requirit. Si systema tuum te rogat ut aperiendum programma downloadatum confirmes, confirma tantum si id ex pagina proiecti accepisti.
 
-**Cur “alpha”?**  
-Quia iuvenis est: nucleus operatur et probatus est, sed non in omni systemate, et comprobationes automaticae in GitHub nondum verificatae sunt. Exspecta asperitates, et nobis de eis nuntia.
+**Estne stabile?**  
+0.2.0 est prima editio stabilis: nucleus operatur et probatum est, et probationes automaticae in GitHub in Linux, Windows et macOS succedunt. Navigatrum web-grab nondum umquam manu in Windows aut macOS actum est. Exspecta aliquas asperitates, et nos de eis certiores fac.
 
 **Potestne per significationem quaerere, non solum per verba?**  
 Ita, ex optione. Curre `cartacolibri embed` semel: exemplar immersionis instrumenti tui localis omnem locum in numeros vertit, in fasciculo indicis tui servatos (postea soli loci novi aut mutati iterum fiunt). Deinde `search --mode hybrid` (aut `semantic`) textum invenit etiam cum alia verba quam quaestio tua adhibet. Exemplar immersionis in instrumento requirit (pro Ollama: `ollama pull nomic-embed-text`). Sine eo, quaestio per verba prorsus ut antea operatur. `cartacolibri eval` metitur quam bene quisque modus inveniat quod exspectas.
 
 **Quid facere non potest?**  
-Agentes qui per se agant non habet, nullam quaestionem interretialem, nullos rationes utentium, nullam applicationem telephoni et nullam synchronizationem inter computatra. Quaestio per verba exacta est, sed instrumenta perspicientiae (repugnantiae, exemplaria, chronologia, nomina et numeri) regulis verborum et numerorum utuntur, non intellectu: ad res inspiciendas monstrant, non sunt sententiae. Responsa tam bona sunt quam exemplar quod localiter curris. Octo translationes a nativis loquentibus non comprobatae sunt, et proiectum est alpha. Epistulae in .msg et .pst non leguntur (exporta eas in .eml aut .mbox), et sonus et video non transcribuntur.
+Agentes qui per se agant non habet, neque quaestionem in interrete, neque rationes usorum, neque applicationem telephonicam, neque synchronizationem inter computatra. Quaestio verborum exacta est, sed instrumenta perspicientiae (discrepantiae, duplicata, chronologia, nomina et numeri) regulis verborum et numerorum utuntur, non intellectu: res inspiciendas monstrant, non sunt sententiae. Responsa tam bona sunt quam exemplar quod localiter agis. Octo translationes a nativis locutoribus non sunt probatae, et inceptum novum est. Epistulae in .msg et .pst non leguntur (exporta eas in .eml vel .mbox), et sonus et video non transcribuntur.
 
 **Quomodo tags, stellae et notae re-indicationem superant?**  
 In indice quaestionis non servantur. In parvo fasciculo proprio vivunt, `organize.json`, in fasciculo `<home>` tuo, ad viam cuiusque documenti ligatae. Itaque **Update index**, re-indicatio plena et etiam **Check/Repair** (quod indicem reficit) eas intactas relinquunt. Si fasciculum renominas aut moves, pro novo documento habetur, itaque tags cum via vetere manent.
@@ -274,7 +274,7 @@ Primum tempta `cartacolibri doctor`: configurationem tuam comprobat et dicit qui
 
 ## Status sincerus
 
-CartaColibri programma **alpha** est (versio 0.2.0-alpha): operatur, sed exspecta asperitates et copias eorum quae gravia sunt serva. Linux est platforma optime probata: navigatrum web-grab ibi in CI se ipsum probat. In **Windows et macOS** navigatrum in CI compilatur sed **numquam manu cursum est**. Comprobationes automaticae in GitHub (CI) in Linux, Windows et macOS succedunt. Documenta tua utroque modo tuta sunt, quia tantum leguntur. Downloadationes portabiles pro Linux, Windows et macOS in pagina GitHub **Releases** sunt (praeeditiones signatae).
+CartaColibri in versione **0.2.0** est (prima editio stabilis): operatur, sed exspecta asperitates et res graves in copiis subsidiariis serva. Linux est suggestus optime probatus: navigatrum web-grab ibi in CI se ipsum probat. In **Windows et macOS** navigatrum in CI compilatur, sed **numquam manu actum est**. Probationes automaticae in GitHub (CI) in Linux, Windows et macOS succedunt. Tua documenta utrimque tuta sunt, quia tantum leguntur. Onerationes portabiles pro Linux, Windows et macOS in pagina **Releases** GitHub sunt.
 
 ## Securitas
 

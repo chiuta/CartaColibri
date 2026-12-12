@@ -206,14 +206,14 @@ Lösche den Programmordner und dann den Zustandsordner `~/.cartacolibri` (oder w
 **Gibt es etwas Besonderes unter Windows oder macOS?**  
 Das portable Zip gibt es für beide, aber Linux ist das am besten getestete System. Der web-grab-Browser wird in CI für Windows und macOS kompiliert und wurde dort noch nie von Hand ausgeführt. Unter Windows braucht er die WebView2-Runtime. Wenn dein System dich bittet, das Öffnen eines heruntergeladenen Programms zu bestätigen, bestätige nur, wenn du es von der Projektseite hast.
 
-**Warum „Alpha“?**  
-Weil sie noch jung ist: Der Kern funktioniert und ist getestet, aber nicht auf jedem System, und die automatischen Prüfungen auf GitHub sind noch nicht bestätigt. Rechne mit Ecken und Kanten und sag uns Bescheid.
+**Ist sie stabil?**  
+0.2.0 ist die erste stabile Version: Der Kern funktioniert und ist getestet, und die automatischen Prüfungen auf GitHub laufen unter Linux, Windows und macOS durch. Der web-grab-Browser wurde unter Windows und macOS aber noch nie von Hand gestartet. Rechne mit Ecken und Kanten und sag uns Bescheid.
 
 **Kann sie nach Bedeutung suchen, nicht nur nach Wörtern?**  
 Ja, optional. Führe einmal `cartacolibri embed` aus: Das Embedding-Modell deiner lokalen Engine macht aus jeder Passage Zahlen, gespeichert in deiner eigenen Indexdatei (später werden nur neue oder geänderte Passagen neu berechnet). Danach findet `search --mode hybrid` (oder `semantic`) einen Text auch dann, wenn er andere Wörter benutzt als deine Frage. Dafür braucht die Engine ein Embedding-Modell (bei Ollama: `ollama pull nomic-embed-text`). Ohne es funktioniert die Wortsuche wie bisher. `cartacolibri eval` misst, wie gut jeder Modus findet, was du erwartest.
 
 **Was kann sie nicht?**  
-Es gibt keine Agenten, die selbstständig handeln, keine Websuche, keine Benutzerkonten, keine Handy-App und keinen Abgleich zwischen Computern. Die Wortsuche ist exakt, aber die Analysewerkzeuge (Widersprüche, Duplikate, Chronologie, Namen und Zahlen) arbeiten mit Wort- und Zahlenregeln, nicht mit Verständnis: Sie zeigen, was zu prüfen ist, und sind keine Urteile. Antworten sind so gut wie das Modell, das du lokal laufen lässt. Die 8 Übersetzungen wurden nicht von Muttersprachlern geprüft, und das Projekt ist Alpha. E-Mails als .msg und .pst werden nicht gelesen (exportiere sie als .eml oder .mbox), Audio und Video werden nicht transkribiert.
+Es gibt keine Agenten, die selbstständig handeln, keine Websuche, keine Benutzerkonten, keine Handy-App und keinen Abgleich zwischen Computern. Die Wortsuche ist exakt, aber die Analysewerkzeuge (Widersprüche, Duplikate, Chronologie, Namen und Zahlen) arbeiten mit Wort- und Zahlenregeln, nicht mit Verständnis: Sie zeigen, was zu prüfen ist, und sind keine Urteile. Antworten sind so gut wie das Modell, das du lokal laufen lässt. Die 8 Übersetzungen wurden nicht von Muttersprachlern geprüft, und das Projekt ist jung. E-Mails als .msg und .pst werden nicht gelesen (exportiere sie als .eml oder .mbox), Audio und Video werden nicht transkribiert.
 
 **Wie überleben Tags, Sterne und Notizen das Neuindizieren?**  
 Sie stehen nicht im Suchindex, sondern in einer kleinen eigenen Datei, `organize.json`, in deinem `<home>`-Ordner, gebunden an den Pfad jedes Dokuments. **Index aktualisieren**, ein vollständiges Neuindizieren und sogar **Prüfen/Reparieren** (das den Index neu aufbaut) fassen sie nicht an. Benennst du eine Datei um oder verschiebst sie, zählt sie als neues Dokument; die Tags bleiben beim alten Pfad.
@@ -274,7 +274,7 @@ Probiere zuerst `cartacolibri doctor`: Es prüft deine Einrichtung und sagt dir,
 
 ## Ehrlicher Stand
 
-CartaColibri ist **Alpha**-Software (Version 0.2.0-alpha): Es funktioniert, aber rechne mit Ecken und Kanten und sichere Wichtiges extra. Linux ist die am besten getestete Plattform: Dort wird der web-grab-Browser in CI selbst getestet. Unter **Windows und macOS** wird der Browser in CI zwar kompiliert, wurde aber **noch nie von Hand ausgeführt**. Die automatischen Prüfungen auf GitHub (CI) laufen unter Linux, Windows und macOS durch. Deine Dokumente sind in jedem Fall sicher, weil sie nur gelesen werden. Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases** (als Pre-Release markiert).
+CartaColibri liegt in Version **0.2.0** vor (erste stabile Version): Es funktioniert, aber rechne mit Ecken und Kanten und sichere Wichtiges extra. Linux ist die am besten getestete Plattform: Dort wird der web-grab-Browser in CI selbst getestet. Unter **Windows und macOS** wird der Browser in CI zwar kompiliert, wurde aber **noch nie von Hand ausgeführt**. Die automatischen Prüfungen auf GitHub (CI) laufen unter Linux, Windows und macOS durch. Deine Dokumente sind in jedem Fall sicher, weil sie nur gelesen werden. Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases**.
 
 ## Sicherheit
 

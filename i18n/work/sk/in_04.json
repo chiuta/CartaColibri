@@ -1,9 +1,4 @@
 {
- "d0283": "CartaColibri finds your Colibrì engine by itself; ⚙ shows what it found.",
- "d0284": "Press ⚙ in the header. “Find the engine” looks on this computer (Colibri Companion’s settings, a discovery file, the usual local ports) and lists what answers, with its model; “Use” saves the address. Both `http://127.0.0.1:8000` and `…/v1` work, and “Start Colibri Companion” opens the program if it is installed. The header shows the running model, and under every answer you see the tokens used and the speed.",
- "d0285": "9 · Bring in web pages",
- "d0286": "Web grab",
- "d0287": "Paste an address and save the whole page into your library.",
  "d0288": "In “Bring things in” paste a page address, pick “Single file (MHTML)” or “Self-contained HTML” and press “Grab the page”: the page is saved with its images and styles and becomes searchable. Prefer to browse first? The web-grab browser has three buttons: “Save to folder”, “Grab website HTML” (Shift+click for MHTML) and “PDF” (silent on Linux; on Windows and macOS the print dialog opens and you choose “Save as PDF”). News feeds are still available, folded below.",
  "d0289": "Each answer shows a **Grounding** score and flags sentences or numbers the sources do not back. Tick “Each question on its own” for no memory, or limit the documents to a time range.",
  "d0290": "Type filters right in the box (`ext:pdf`, `path:`, `size:>1mb`, `after:`/`before:` dates, `re:` regular expressions), tick **Smart search** to add related words, and see how many hits each file type has.",
@@ -68,5 +63,10 @@
  "d0349": "Every document you chose, with its location. Add folders once; only what changed is re-read.",
  "d0350": "Full-text search in a flash: phrases, prefix*, AND/OR/NOT, filters — and “did you mean” when you mistype.",
  "d0351": "Turn any search into a reusable group — a folder of knowledge for one question or project.",
- "d0352": "Summarize, extract, synthesize and more — the answer cites its sources as [S1], [S2]… and says so when it does not know."
+ "d0352": "Summarize, extract, synthesize and more — the answer cites its sources as [S1], [S2]… and says so when it does not know.",
+ "d0353": "Open any document next to its related ones; add tags, a star and your own notes — all saved locally.",
+ "d0354": "Ask your library in plain words. You get a cited answer, or an honest “not found”.",
+ "d0355": "See what is inside your library: types, sizes and growth over time.",
+ "d0356": "Watch it work",
+ "d0357": "Under a minute, the real interface, narrated by captions in your language."
 }

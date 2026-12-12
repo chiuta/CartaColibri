@@ -206,14 +206,14 @@ Programma papkasını sil, soñra `~/.cartacolibri` hal papkasını (yahut `CART
 **Windows yahut macOS'ta bir hususiy şey barmı?**  
 Portativ zip ekisi içün de bar, amma Linux eñ yahşı sınalğan sistemadır. Web-grab brauzeri CI'da Windows ve macOS içün derlene ve orada asla elinen çalıştırılmadı. Windows içün WebView2 runtime kerek. Sistemañ yüklengen programmanı açmanı tasdıqlamağa sorasa, yalñız onı projeniñ saifesinden alğan olsañ tasdıqla.
 
-**Neden “alpha”?**  
-Çünki yaş: özek işley ve sınalğan, amma er sistemada degil, ve GitHub'taki avtomatik teşkerüvler tam teşkerilmegen. Pürüzlerni kütip tur ve olar aqqında bizge ayt.
+**O sabit mi?**  
+0.2.0 ilk sabit neşirdir: özek işleydir ve sınalgandır, GitHub'taki özbaşına teşkerüvler de Linux, Windows ve macOS'ta keçe. web-grab tarayıcısı Windows'ta ve macOS'ta daha bir kere de qolnen çalıştırılmadı. Bazı pürüzlerni bekle ve olarnı bizge haber ber.
 
 **Yalñız sözlerge degil, manağa köre de qıdıra bilemi?**  
 Eyi, istege köre. `cartacolibri embed` komandasını bir kere çalıştır: yerli motorıñnıñ embedding modeli er passajnı sanlarğa çevire, olar öz indeks fayılında saqlana (soñra yalñız yañı yahut deñişken passajlar qayta yapıla). Soñra `search --mode hybrid` (yahut `semantic`) metin sualiñden başqa sözler qullansa da, onı tapa. Motorda embedding modeli kerek (Ollama içün: `ollama pull nomic-embed-text`). Olmasa, söz qıdıruvı evelkisi kibi tam işley. `cartacolibri eval` er rejimniñ kütkeniñni ne qadar yahşı tapqanını ölçe.
 
 **Ne yapa bilmey?**  
-Öz-özünden hareket etken agentleri yoq, web qıdıruvı yoq, qullanıcı hesapları yoq, telefon ilovası yoq ve kompyuterler arasında sinhronizatsiya yoq. Söz qıdıruvı tam, amma añlayış aletleri (qarşılıqlar, nushalar, hronologiya, adlar ve sanlar) söz ve san qaidelerini qullana, añlamanı degil: olar teşkerilecek şeylerge işaret ete, hükümler degil. Cevaplar yalñız yerli çalıştırğan modelinen yahşı ola. 8 tercime ana tilli añlayıcılar tarafından teşkerilmedi, ve proje alphadır. .msg ve .pst poçta oqulmay (olarnı .eml yahut .mbox'qa export et), ve audio ile video transkribe etilmey.
+Onda özbaşına areket etken ajanlar, web izlevi, qullanıcı hesapları, telefon ilovesi ve kompyuterler arasında eşleştirme yoq. Söz izlevi tamamen doğrudır, amma añlayış vasıtaları (çatışmalar, ikilemeler, hronologiya, adlar ve sayılar) añlayışqa degil, söz ve sayı qaidelerine dayanır: olar teşkerilmesi kerek şeylerni köstere, hüküm bermeyler. Cevaplar yerli çalıştırğan modelinen ayni qadar yahşıdır. 8 tercime ana tilinde laf etkenler tarafından teşkerilmedi ve proyekt yaştır. .msg ve .pst formatındaki poçta oqulmay (onı .eml yaki .mbox olaraq çıqar), audio ve video metinge çevrilmey.
 
 **Etiketler, yıldızlar ve notlar qayta indekslemeden nasıl qurtula?**  
 Olar qıdıruv indeksinde saqlanmay. Olar `<home>` papkañdaki öz kiçik fayılında, `organize.json`'da yaşay, er belgeniñ yoluna bağlı olaraq. Şuña köre **İndeksni yañart**, tam qayta indeksleme ve hatta **Teşker/Tüzet** (indeksni qayta quray) olarğa tiymey. Fayılnıñ adını deñiştirseñ yahut taşısañ, o yañı belge sayıla, şuña köre etiketler eski yolda qala.
@@ -274,7 +274,7 @@ Evel `cartacolibri doctor`nı dene: o sazlamañnı teşkere ve neni tüzetmek ke
 
 ## Dürüst vaziyet
 
-CartaColibri **alpha** yazılımıdır (versiya 0.2.0-alpha): o işley, amma pürüzlerni kütip tur ve ehemiyetli er şeyniñ yedeklerini sakla. Linux eñ yahşı sınalğan platformadır: web-grab brauzeri orada CI'da özüni sına. **Windows ve macOS**'ta brauzer CI'da derlene, amma **asla elinen çalıştırılmadı**. GitHub'taki avtomatik teşkerüvler (CI) Linux'ta, Windows'ta ve macOS'ta keçe. Belgeleriñ er alda emniyette, çünki olar yalñız oqula. Linux, Windows ve macOS içün portativ yüklemeler GitHub **Releases** saifesinde (evelki relîz olaraq işaretlengen).
+CartaColibri **0.2.0** versiyasında (ilk sabit neşir): işley, amma bazı pürüzlerni bekle ve ehemmiyetli er şeyniñ yedek nusqasını al. Linux eñ yahşı sınalğan platformadır: web-grab tarayıcısı orada CI'da kendi kendini sınay. **Windows ve macOS**'ta tarayıcı CI'da derlene, amma **hiç qolnen çalıştırılmadı**. GitHub'taki özbaşına teşkerüvler (CI) Linux, Windows ve macOS'ta keçe. Vesiqaların er alda emniyettedir, çünki olar yalıñız oqulalar. Linux, Windows ve macOS içün taşınır yüklemeler GitHub **Releases** saifesindedir.
 
 ## Emniyet
 

@@ -206,14 +206,14 @@ Smaž složku programu a pak smaž složku stavu `~/.cartacolibri` (nebo kam uka
 **Je něco zvláštního ve Windows nebo macOS?**  
 Přenosný zip existuje pro obojí, ale nejlépe otestovaný je Linux. Prohlížeč web-grab se kompiluje v CI pro Windows a macOS a nikdy tam nebyl spuštěn ručně. Windows pro něj potřebuje runtime WebView2. Pokud tě systém požádá o potvrzení otevření staženého programu, potvrď jen tehdy, když jsi ho získal(a) ze stránky projektu.
 
-**Proč „alpha“?**  
-Protože je mladá: jádro funguje a je otestované, ale ne na každém systému, a automatické kontroly na GitHubu zatím nejsou ověřeny. Počítej s drsnými hranami a dej nám o nich vědět.
+**Je to stabilní?**  
+0.2.0 je první stabilní vydání: jádro funguje a je otestované a automatické kontroly na GitHubu procházejí na Linuxu, Windows i macOS. Prohlížeč web-grab se ale na Windows ani macOS dosud nikdy nespouštěl ručně. Počítej s tím, že se mohou objevit drobné nedostatky, a dej nám o nich vědět.
 
 **Umí hledat podle významu, nejen podle slov?**  
 Ano, volitelně. Spusť jednou `cartacolibri embed`: embedding model tvého místního enginu převede každou pasáž na čísla, uložená v tvém vlastním indexovém souboru (později se předělají jen nové nebo změněné pasáže). Pak `search --mode hybrid` (nebo `semantic`) najde text, i když používá jiná slova než tvá otázka. Vyžaduje embedding model v enginu (pro Ollama: `ollama pull nomic-embed-text`). Bez něj hledání podle slov funguje úplně jako dřív. `cartacolibri eval` měří, jak dobře každý režim najde to, co očekáváš.
 
 **Co neumí?**  
-Nemá agenty, kteří jednají sami, žádné vyhledávání na webu, žádné uživatelské účty, žádnou aplikaci pro telefon a žádnou synchronizaci mezi počítači. Hledání podle slov je přesné, ale nástroje pro vhled (rozpory, duplikáty, chronologie, jména a čísla) používají pravidla pro slova a čísla, ne porozumění: upozorňují na věci ke kontrole, nejsou to verdikty. Odpovědi jsou jen tak dobré jako model, který spouštíš lokálně. Těch 8 překladů nezkontrolovali rodilí mluvčí a projekt je v alfě. Pošta ve formátu .msg a .pst se nečte (exportuj ji do .eml nebo .mbox) a zvuk a video se nepřepisují.
+Nemá žádné agenty, kteří by jednali sami od sebe, žádné vyhledávání na webu, žádné uživatelské účty, žádnou mobilní aplikaci a žádnou synchronizaci mezi počítači. Vyhledávání slov je přesné, ale nástroje pro rozbor (rozpory, duplicity, chronologie, jména a čísla) fungují na pravidlech pro slova a čísla, ne na porozumění: ukazují, co zkontrolovat, nejsou to verdikty. Odpovědi jsou jen tak dobré, jak dobrý je model, který spouštíš lokálně. Těch 8 překladů nezkontrolovali rodilí mluvčí a projekt je mladý. Pošta ve formátech .msg a .pst se nečte (exportuj ji do .eml nebo .mbox) a audio ani video se nepřepisuje.
 
 **Jak štítky, hvězdičky a poznámky přežijí nové indexování?**  
 Neukládají se do vyhledávacího indexu. Žijí v malém vlastním souboru `organize.json` ve tvé složce `<home>`, svázané s cestou každého dokumentu. Takže **Aktualizovat index**, úplné přeindexování a dokonce i **Zkontrolovat/Opravit** (které index znovu sestaví) je nechají nedotčené. Pokud soubor přejmenuješ nebo přesuneš, počítá se jako nový dokument, takže štítky zůstanou u staré cesty.
@@ -274,7 +274,7 @@ Nejprve zkus `cartacolibri doctor`: zkontroluje tvé nastavení a řekne ti, co 
 
 ## Upřímný stav
 
-CartaColibri je software ve fázi **alpha** (verze 0.2.0-alpha): funguje, ale počítej s drsnými hranami a důležité věci si zálohuj. Linux je nejlépe otestovaná platforma: prohlížeč web-grab se tam v CI sám testuje. Ve **Windows a macOS** se prohlížeč v CI kompiluje, ale **nikdy nebyl spuštěn ručně**. Automatické kontroly na GitHubu (CI) procházejí na Linuxu, Windows i macOS. Tvé dokumenty jsou v bezpečí tak či tak, protože se vždy jen čtou. Přenosná stažení pro Linux, Windows a macOS jsou na stránce **Releases** na GitHubu (označená jako předběžné vydání).
+CartaColibri je ve verzi **0.2.0** (první stabilní vydání): funguje, ale počítej s drobnými nedostatky a důležité věci si zálohuj. Linux je nejlépe otestovaná platforma: prohlížeč web-grab se tam v CI testuje sám. Na **Windows a macOS** se prohlížeč v CI sice sestaví, ale **nikdy nebyl ručně spuštěn**. Automatické kontroly na GitHubu (CI) procházejí na Linuxu, Windows i macOS. Tvé dokumenty jsou v bezpečí tak či tak, protože se pouze čtou. Přenosná stažení pro Linux, Windows a macOS najdeš na stránce **Releases** na GitHubu.
 
 ## Zabezpečení
 

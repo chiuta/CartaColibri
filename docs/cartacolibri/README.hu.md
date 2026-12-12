@@ -206,14 +206,14 @@ Töröld a program mappáját, aztán az állapotmappát: `~/.cartacolibri` (vag
 **Van valami különleges Windowson vagy macOS-en?**  
 A hordozható zip mindkettőre létezik, de a Linux a legjobban tesztelt rendszer. A web-grab böngészőt a CI Windowsra és macOS-re lefordítja, de ott kézzel még soha nem futtattuk. Windowson szüksége van a WebView2 futtatókörnyezetre. Ha a rendszered megerősítést kér egy letöltött program megnyitásához, csak akkor erősítsd meg, ha a projekt oldaláról szerezted.
 
-**Miért „alfa”?**  
-Mert fiatal: a mag működik és tesztelt, de nem minden rendszeren, és a GitHub automatikus ellenőrzései még nincsenek megerősítve. Számíts apróbb hibákra, és jelezd nekünk őket.
+**Stabil?**  
+A 0.2.0 az első stabil kiadás: a mag működik és tesztelt, a GitHub automatikus ellenőrzései pedig Linuxon, Windowson és macOS-en átmennek. A web-grab böngészőt Windowson és macOS-en viszont még soha nem indították el kézzel. Számíts apróbb hibákra, és jelezd nekünk őket.
 
 **Tud jelentés alapján keresni, nem csak szavak szerint?**  
 Igen, opcionálisan. Futtasd egyszer a `cartacolibri embed` parancsot: a helyi motorod embedding-modellje számokká alakít minden szövegrészt, és a saját indexfájlodban tárolja (később csak az új vagy módosult részeket készíti újra). Ezután a `search --mode hybrid` (vagy `semantic`) akkor is megtalál egy szöveget, ha más szavakat használ, mint a kérdésed. Ehhez a motorban embedding-modell kell (Ollamánál: `ollama pull nomic-embed-text`). Nélküle a szószerinti keresés ugyanúgy működik, mint eddig. A `cartacolibri eval` megméri, mennyire találja meg az egyes módok azt, amit vársz.
 
 **Mit nem tud?**  
-Nincsenek önállóan cselekvő ügynökei, nincs webes keresés, felhasználói fiók, telefonos app és számítógépek közti szinkron. A szószerinti keresés pontos, de az elemző eszközök (ellentmondások, duplikátumok, kronológia, nevek és számok) szó- és számszabályokat használnak, nem megértést: ellenőrizendő dolgokra mutatnak, nem ítéletek. A válaszok annyit érnek, amennyit a helyben futtatott modell. A 8 fordítást nem nézték át anyanyelvi beszélők, a projekt pedig alfa. A .msg és .pst levelek nem olvashatók (exportáld .eml vagy .mbox formátumba), a hang és a videó nincs átírva.
+Nincsenek önállóan cselekvő ügynökei, nincs webes keresés, felhasználói fiók, telefonos app és számítógépek közti szinkron. A szószerinti keresés pontos, de az elemző eszközök (ellentmondások, duplikátumok, kronológia, nevek és számok) szó- és számszabályokat használnak, nem megértést: ellenőrizendő dolgokra mutatnak, nem ítéletek. A válaszok annyit érnek, amennyit a helyben futtatott modell. A 8 fordítást nem nézték át anyanyelvi beszélők, a projekt pedig fiatal. A .msg és .pst levelek nem olvashatók (exportáld .eml vagy .mbox formátumba), a hang és a videó nincs átírva.
 
 **Hogyan élik túl a címkék, csillagok és jegyzetek az újraindexelést?**  
 Nem a keresőindexben vannak, hanem egy külön kis fájlban, az `organize.json`-ban, a `<home>` mappádban, minden dokumentum útvonalához kötve. Az **Index frissítése**, a teljes újraindexelés és még az **Ellenőrzés/Javítás** (amely újraépíti az indexet) sem nyúl hozzájuk. Ha átnevezel vagy áthelyezel egy fájlt, új dokumentumnak számít, a címkék pedig a régi útvonalnál maradnak.
@@ -274,7 +274,7 @@ Először próbáld ki a `cartacolibri doctor` parancsot: ellenőrzi a beállít
 
 ## Őszinte állapotjelentés
 
-A CartaColibri **alfa** állapotú szoftver (0.2.0-alpha verzió): működik, de számíts apróbb hibákra, és a fontos dolgaidról tarts mentést. A Linux a legjobban tesztelt platform: ott a web-grab böngészőt a CI automatikusan kipróbálja. **Windowson és macOS-en** a böngészőt a CI lefordítja, de **kézzel még soha nem futtattuk**. A GitHubon az automatikus ellenőrzések (CI) Linuxon, Windowson és macOS-en átmennek. A dokumentumaid így is biztonságban vannak, mert csak olvassa őket. A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak (előzetes kiadásként jelölve).
+A CartaColibri **0.2.0** verzióban van (az első stabil kiadás): működik, de számíts apróbb hibákra, és a fontos dolgaidról tarts mentést. A Linux a legjobban tesztelt platform: ott a web-grab böngészőt a CI automatikusan kipróbálja. **Windowson és macOS-en** a böngészőt a CI lefordítja, de **kézzel még soha nem futtattuk**. A GitHubon az automatikus ellenőrzések (CI) Linuxon, Windowson és macOS-en átmennek. A dokumentumaid így is biztonságban vannak, mert csak olvassa őket. A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak.
 
 ## Biztonság
 

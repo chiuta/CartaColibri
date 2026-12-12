@@ -206,14 +206,14 @@ Fshi dosjen e programit, pastaj fshi dosjen e gjendjes `~/.cartacolibri` (ose ku
 **Ka ndonjë gjë të veçantë në Windows ose macOS?**  
 Zip-i portabël ekziston për të dy, por Linux është sistemi më i provuar. Shfletuesi web-grab kompilohet në CI për Windows dhe macOS dhe nuk është ekzekutuar kurrë me dorë atje. Windows ka nevojë për runtime-in WebView2 për të. Nëse sistemi yt të kërkon të konfirmosh hapjen e një programi të shkarkuar, konfirmo vetëm nëse e more nga faqja e projektit.
 
-**Pse “alpha”?**  
-Sepse është i ri: thelbi funksionon dhe është provuar, por jo në çdo sistem, dhe kontrollet automatike në GitHub nuk janë verifikuar ende. Prit skaje të ashpra dhe na i trego.
+**A është i qëndrueshëm?**  
+0.2.0 është botimi i parë i qëndrueshëm: bërthama punon dhe është e testuar, dhe kontrollet automatike në GitHub kalojnë në Linux, Windows dhe macOS. Shfletuesi web-grab megjithatë nuk është nisur kurrë me dorë në Windows apo macOS. Prit disa të meta të vogla dhe na lajmëro për to.
 
 **A mund të kërkojë sipas kuptimit, jo vetëm sipas fjalëve?**  
 Po, opsionalisht. Ekzekuto `cartacolibri embed` një herë: modeli i embedding-ut i motorit tënd lokal e kthen çdo pasazh në numra, të ruajtur në skedarin tënd të indeksit (më vonë ripërpunohen vetëm pasazhet e reja ose të ndryshuara). Pastaj `search --mode hybrid` (ose `semantic`) gjen një tekst edhe kur përdor fjalë të tjera nga pyetja jote. Kërkon një model embedding-u në motor (për Ollama: `ollama pull nomic-embed-text`). Pa të, kërkimi me fjalë funksionon saktësisht si më parë. `cartacolibri eval` mat sa mirë gjen çdo mënyrë atë që pret.
 
 **Çfarë nuk mund të bëjë?**  
-Nuk ka agjentë që veprojnë vetë, nuk ka kërkim në ueb, nuk ka llogari përdoruesish, nuk ka aplikacion telefoni dhe nuk ka sinkronizim mes kompjuterësh. Kërkimi me fjalë është i saktë, por mjetet e vëzhgimit (konflikte, dyfishime, kronologji, emra dhe numra) përdorin rregulla fjalësh dhe numrash, jo të kuptuarit: tregojnë gjëra për t’u kontrolluar, nuk janë vendime. Përgjigjet janë aq të mira sa modeli që nis lokalisht. 8 përkthimet nuk u kontrolluan nga folës amtarë, dhe projekti është alpha. Posta në .msg dhe .pst nuk lexohet (eksportoje në .eml ose .mbox), dhe audio e video nuk transkriptohen.
+Nuk ka agjentë që veprojnë vetë, kërkim në internet, llogari përdoruesish, aplikacion për telefon dhe sinkronizim mes kompjuterave. Kërkimi i fjalëve është i saktë, por veglat e analizës (konflikte, dublikatë, kronologji, emra dhe numra) përdorin rregulla për fjalë e numra, jo të kuptuarit: tregojnë çfarë duhet kontrolluar, nuk janë vendime përfundimtare. Përgjigjet janë aq të mira sa modeli që ekzekuton ti lokalisht. 8 përkthimet nuk janë kontrolluar nga folës amtarë, dhe projekti është i ri. Posta në .msg dhe .pst nuk lexohet (eksportoje në .eml ose .mbox), kurse audio dhe video nuk transkriptohen.
 
 **Si i mbijetojnë riindeksimit etiketat, yjet dhe shënimet?**  
 Nuk ruhen në indeksin e kërkimit. Ndodhen në një skedar të vogël më vete, `organize.json`, në dosjen tënde `<home>`, të lidhur me rrugën e çdo dokumenti. Kështu **Përditëso indeksin**, një riindeksim i plotë dhe madje **Kontrollo/Riparo** (që e rindërton indeksin) nuk i prekin. Nëse e riemërton ose e zhvendos një skedar, llogaritet si dokument i ri, prandaj etiketat mbeten me rrugën e vjetër.
@@ -274,7 +274,7 @@ Provo së pari `cartacolibri doctor`: kontrollon konfigurimin tënd dhe të treg
 
 ## Gjendja e sinqertë
 
-CartaColibri është softuer **alpha** (versioni 0.2.0-alpha): funksionon, por prit skaje të ashpra dhe mbaj kopje rezervë të çdo gjëje të rëndësishme. Linux është platforma më e provuar: shfletuesi web-grab testohet vetë atje në CI. Në **Windows dhe macOS** shfletuesi kompilohet në CI, por **nuk është ekzekutuar kurrë me dorë**. Kontrollet automatike në GitHub (CI) kalojnë në Linux, Windows dhe macOS. Dokumentet e tua janë të sigurta në çdo rast, sepse vetëm lexohen. Shkarkimet portabël për Linux, Windows dhe macOS janë në faqen **Releases** të GitHub (shënuar si pre-release).
+CartaColibri është në versionin **0.2.0** (botimi i parë i qëndrueshëm): punon, por prit disa të meta të vogla dhe ruaj kopje rezervë të çdo gjëje të rëndësishme. Linux është platforma më e testuar: shfletuesi web-grab testohet vetë atje në CI. Në **Windows dhe macOS** shfletuesi kompilohet në CI, por **nuk është nisur kurrë me dorë**. Kontrollet automatike në GitHub (CI) kalojnë në Linux, Windows dhe macOS. Dokumentet e tua janë të sigurta në çdo rast, sepse ato vetëm lexohen. Shkarkimet portative për Linux, Windows dhe macOS ndodhen në faqen **Releases** të GitHub.
 
 ## Siguria
 

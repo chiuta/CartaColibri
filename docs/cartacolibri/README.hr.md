@@ -206,14 +206,14 @@ Izbriši mapu programa, zatim izbriši mapu stanja `~/.cartacolibri` (ili kamo g
 **Ima li nečeg posebnog na Windowsima ili macOS-u?**  
 Prijenosni zip postoji za oba, ali Linux je najbolje testiran sustav. Preglednik web-grab prevodi se u CI-ju za Windows i macOS i ondje nikad nije ručno pokrenut. Windowsima za njega treba WebView2 runtime. Ako te sustav zatraži da potvrdiš otvaranje preuzetog programa, potvrdi samo ako si ga dobio/dobila sa stranice projekta.
 
-**Zašto „alpha”?**  
-Zato što je mlad: jezgra radi i testirana je, ali ne na svakom sustavu, a automatske provjere na GitHubu još nisu potvrđene. Očekuj poneku hrapavost i javi nam o njima.
+**Je li stabilan?**  
+0.2.0 je prvo stabilno izdanje: jezgra radi i testirana je, a automatske provjere na GitHub prolaze na sustavima Linux, Windows i macOS. Preglednik web-grab još nikada nije ručno pokrenut na sustavu Windows ili macOS. Očekuj poneke nedostatke i javi nam za njih.
 
 **Može li pretraživati po značenju, a ne samo po riječima?**  
 Da, po želji. Jednom pokreni `cartacolibri embed`: model ugradnje tvojeg lokalnog enginea pretvara svaki odlomak u brojeve, pohranjene u tvojoj vlastitoj datoteci indeksa (kasnije se ponavljaju samo novi ili izmijenjeni odlomci). Zatim `search --mode hybrid` (ili `semantic`) pronalazi tekst čak i kad koristi druge riječi od tvojeg pitanja. Treba model ugradnje u engineu (za Ollama: `ollama pull nomic-embed-text`). Bez njega pretraživanje po riječima radi točno kao prije. `cartacolibri eval` mjeri koliko dobro svaki način pronalazi ono što očekuješ.
 
 **Što ne može?**  
-Nema agenata koji djeluju sami, nema pretraživanja weba, korisničkih računa, aplikacije za telefon ni sinkronizacije između računala. Pretraživanje po riječima je točno, ali alati za uvid (proturječja, duplikati, kronologija, imena i brojevi) koriste pravila o riječima i brojevima, a ne razumijevanje: upućuju na stvari koje valja provjeriti, nisu presude. Odgovori su dobri onoliko koliko je dobar model koji lokalno pokrećeš. Tih 8 prijevoda nisu provjerili izvorni govornici, a projekt je u alpha fazi. Pošta u formatima .msg i .pst ne čita se (izvezi je u .eml ili .mbox), a audio i video ne transkribiraju se.
+Nema agenata koji djeluju sami, web pretraživanja, korisničkih računa, mobilne aplikacije ni sinkronizacije između računala. Pretraživanje riječi je točno, ali alati za uvide (sukobi, duplikati, kronologija, imena i brojevi) koriste pravila za riječi i brojeve, a ne razumijevanje: upućuju na stvari koje treba provjeriti, nisu presude. Odgovori su dobri onoliko koliko je dobar model koji pokrećeš lokalno. 8 prijevoda nisu provjerili izvorni govornici, a projekt je mlad. Pošta u formatu .msg i .pst ne čita se (izvezi je u .eml ili .mbox), a audio i video se ne transkribiraju.
 
 **Kako oznake, zvjezdice i bilješke preživljavaju ponovno indeksiranje?**  
 Nisu pohranjene u indeksu pretraživanja. Žive u maloj vlastitoj datoteci, `organize.json`, u tvojoj mapi `<home>`, vezane uz putanju svakog dokumenta. Stoga ih **Ažuriraj indeks**, potpuno ponovno indeksiranje, pa čak i **Provjeri/Popravi** (koje iznova gradi indeks) ne diraju. Ako preimenuješ ili premjestiš datoteku, ona se računa kao novi dokument, pa oznake ostaju uz staru putanju.
@@ -274,7 +274,7 @@ Prvo probaj `cartacolibri doctor`: provjerava tvoju postavu i kaže ti što popr
 
 ## Iskren status
 
-CartaColibri je softver u **alpha** fazi (inačica 0.2.0-alpha): radi, ali očekuj poneku hrapavost i čuvaj sigurnosne kopije svega važnog. Linux je najbolje testirana platforma: preglednik web-grab ondje se samotestira u CI-ju. Na **Windowsima i macOS-u** preglednik se prevodi u CI-ju, ali **nikad nije ručno pokrenut**. Automatske provjere na GitHubu (CI) prolaze na Linuxu, Windowsima i macOS-u. Tvoji su dokumenti u svakom slučaju sigurni jer se uvijek samo čitaju. Prijenosna preuzimanja za Linux, Windows i macOS nalaze se na stranici **Releases** na GitHubu (označena kao pre-release).
+CartaColibri je u verziji **0.2.0** (prvo stabilno izdanje): radi, ali očekuj poneke nedostatke i čuvaj sigurnosne kopije svega važnog. Linux je najbolje testirana platforma: preglednik web-grab tamo se samostalno testira u CI. Na sustavima **Windows i macOS** preglednik se u CI kompilira, ali **nikada nije ručno pokrenut**. Automatske provjere na GitHub (CI) prolaze na sustavima Linux, Windows i macOS. Tvoji su dokumenti u svakom slučaju sigurni jer se samo čitaju. Prijenosna preuzimanja za Linux, Windows i macOS nalaze se na stranici **Releases** na GitHub.
 
 ## Sigurnost
 

@@ -206,14 +206,14 @@ Usuń folder programu, a potem folder stanu `~/.cartacolibri` (lub miejsce, na k
 **Czy w Windows lub macOS jest coś szczególnego?**  
 Zip przenośny istnieje dla obu, ale Linux jest najlepiej przetestowanym systemem. Przeglądarka web-grab jest kompilowana w CI dla Windows i macOS i nigdy nie była tam uruchamiana ręcznie. Windows wymaga do niej środowiska WebView2. Jeśli system prosi o potwierdzenie otwarcia pobranego programu, potwierdź tylko wtedy, gdy pobrałeś go ze strony projektu.
 
-**Dlaczego „alpha”?**  
-Bo jest młody: rdzeń działa i jest przetestowany, ale nie na każdym systemie, a automatyczne kontrole na GitHub nie zostały jeszcze zweryfikowane. Spodziewaj się niedociągnięć i daj nam o nich znać.
+**Czy jest stabilny?**  
+0.2.0 to pierwsze stabilne wydanie: rdzeń działa i jest przetestowany, a automatyczne testy na GitHubie przechodzą na Linuksie, Windows i macOS. Przeglądarka web-grab nigdy jednak nie była uruchamiana ręcznie na Windows ani macOS. Spodziewaj się drobnych niedociągnięć i daj nam o nich znać.
 
 **Czy potrafi szukać po znaczeniu, nie tylko po słowach?**  
 Tak, opcjonalnie. Uruchom raz `cartacolibri embed`: model embeddingów Twojego lokalnego silnika zamienia każdy fragment w liczby, zapisywane w Twoim własnym pliku indeksu (później powtarzane są tylko nowe lub zmienione fragmenty). Wtedy `search --mode hybrid` (lub `semantic`) znajduje tekst, nawet gdy używa on innych słów niż Twoje pytanie. Wymaga modelu embeddingów w silniku (dla Ollama: `ollama pull nomic-embed-text`). Bez niego wyszukiwanie słów działa dokładnie jak dotąd. `cartacolibri eval` mierzy, jak dobrze każdy tryb znajduje to, czego oczekujesz.
 
 **Czego nie potrafi?**  
-Nie ma agentów działających samodzielnie, wyszukiwania w sieci, kont użytkowników, aplikacji na telefon ani synchronizacji między komputerami. Wyszukiwanie słów jest dokładne, ale narzędzia wglądu (konflikty, duplikaty, chronologia, nazwy i liczby) stosują reguły słów i liczb, a nie rozumienie: wskazują rzeczy do sprawdzenia, nie są wyrokami. Odpowiedzi są tak dobre, jak model, który uruchamiasz lokalnie. 8 tłumaczeń nie zostało sprawdzonych przez native speakerów, a projekt jest w wersji alpha. Poczta w formatach .msg i .pst nie jest czytana (wyeksportuj ją do .eml lub .mbox), a audio i wideo nie są transkrybowane.
+Nie ma agentów działających samodzielnie, wyszukiwania w sieci, kont użytkowników, aplikacji mobilnej ani synchronizacji między komputerami. Wyszukiwanie słów jest dokładne, ale narzędzia analityczne (sprzeczności, duplikaty, chronologia, nazwy i liczby) opierają się na regułach dla słów i liczb, a nie na rozumieniu: wskazują rzeczy do sprawdzenia, nie są wyrokami. Odpowiedzi są tak dobre, jak model, który uruchamiasz lokalnie. 8 tłumaczeń nie zostało sprawdzonych przez rodzimych użytkowników języka, a projekt jest młody. Poczta w formatach .msg i .pst nie jest odczytywana (wyeksportuj ją do .eml lub .mbox), a audio i wideo nie są transkrybowane.
 
 **Jak tagi, gwiazdki i notatki przetrwają ponowne indeksowanie?**  
 Nie są przechowywane w indeksie wyszukiwania. Żyją we własnym małym pliku, `organize.json`, w Twoim folderze `<home>`, powiązane ze ścieżką każdego dokumentu. Dlatego **Aktualizuj indeks**, pełne ponowne indeksowanie, a nawet **Sprawdź/Napraw** (które przebudowuje indeks) ich nie ruszają. Jeśli zmienisz nazwę pliku lub go przeniesiesz, liczy się to jako nowy dokument, więc tagi zostają przy starej ścieżce.
@@ -274,7 +274,7 @@ Najpierw spróbuj `cartacolibri doctor`: sprawdza Twoją konfigurację i mówi, 
 
 ## Uczciwy status
 
-CartaColibri to oprogramowanie **alpha** (wersja 0.2.0-alpha): działa, ale spodziewaj się niedociągnięć i trzymaj kopie zapasowe wszystkiego, co ważne. Linux jest najlepiej przetestowaną platformą: przeglądarka web-grab jest tam testowana w CI. W **Windows i macOS** przeglądarka jest kompilowana w CI, ale **nigdy nie była uruchamiana ręcznie**. Automatyczne kontrole na GitHub (CI) przechodzą na Linuksie, Windows i macOS. Twoje dokumenty są bezpieczne w każdym przypadku, bo są zawsze tylko odczytywane. Przenośne wersje do pobrania dla Linuksa, Windows i macOS są na stronie **Releases** na GitHub (oznaczone jako wersja wstępna).
+CartaColibri jest w wersji **0.2.0** (pierwsze stabilne wydanie): działa, ale spodziewaj się drobnych niedociągnięć i rób kopie zapasowe ważnych rzeczy. Linux jest najlepiej przetestowaną platformą: przeglądarka web-grab jest tam testowana automatycznie w CI. Na **Windows i macOS** przeglądarka jest w CI kompilowana, ale **nigdy nie była uruchamiana ręcznie**. Automatyczne testy na GitHubie (CI) przechodzą na Linuksie, Windows i macOS. Twoje dokumenty są bezpieczne w obu przypadkach, bo są tylko odczytywane. Przenośne wersje do pobrania dla Linuksa, Windows i macOS znajdziesz na stronie **Releases** na GitHubie.
 
 ## Bezpieczeństwo
 

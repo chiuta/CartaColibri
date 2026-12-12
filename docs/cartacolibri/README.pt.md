@@ -206,14 +206,14 @@ Apaga a pasta do programa e depois a pasta de estado `~/.cartacolibri` (ou a que
 **Algo de especial no Windows ou macOS?**  
 O zip portátil existe para ambos, mas o Linux é o sistema mais bem testado. O navegador web-grab é compilado em CI para Windows e macOS e lá nunca foi executado à mão. No Windows precisa do runtime WebView2. Se o sistema te pedir para confirmares a abertura de um programa descarregado, confirma só se o obtiveste na página do projeto.
 
-**Porquê «alfa»?**  
-Porque é jovem: o núcleo funciona e está testado, mas não em todos os sistemas, e as verificações automáticas no GitHub ainda não estão confirmadas. Conta com algumas arestas e diz-nos quais.
+**É estável?**  
+A 0.2.0 é a primeira versão estável: o núcleo funciona e está testado, e as verificações automáticas no GitHub passam em Linux, Windows e macOS. O navegador web-grab continua sem ter sido executado à mão em Windows ou macOS. Conta com algumas arestas e diz-nos quais.
 
 **Consegue pesquisar pelo sentido, não só pelas palavras?**  
 Sim, opcionalmente. Executa uma vez `cartacolibri embed`: o modelo de embeddings do teu motor local transforma cada passagem em números, guardados no teu próprio ficheiro de índice (depois só se refazem as passagens novas ou alteradas). Depois `search --mode hybrid` (ou `semantic`) encontra um texto mesmo que use outras palavras que a tua pergunta. Precisa de um modelo de embeddings no motor (no Ollama: `ollama pull nomic-embed-text`). Sem ele, a pesquisa por palavras funciona como antes. `cartacolibri eval` mede quão bem cada modo encontra o que esperas.
 
 **O que não consegue fazer?**  
-Não tem agentes que agem sozinhos, pesquisa na web, contas de utilizador, app para telemóvel nem sincronização entre computadores. A pesquisa por palavras é exata, mas as ferramentas de análise (conflitos, duplicados, cronologia, nomes e números) usam regras sobre palavras e números, não compreensão: apontam coisas a verificar, não são veredictos. As respostas valem o que valer o modelo que corres localmente. As 8 traduções não foram revistas por falantes nativos e o projeto está em alfa. O correio .msg e .pst não é lido (exporta-o para .eml ou .mbox), e áudio e vídeo não são transcritos.
+Não tem agentes que agem sozinhos, pesquisa na web, contas de utilizador, app para telemóvel nem sincronização entre computadores. A pesquisa por palavras é exata, mas as ferramentas de análise (conflitos, duplicados, cronologia, nomes e números) usam regras sobre palavras e números, não compreensão: apontam coisas a verificar, não são veredictos. As respostas valem o que valer o modelo que corres localmente. As 8 traduções não foram revistas por falantes nativos e o projeto é jovem. O correio .msg e .pst não é lido (exporta-o para .eml ou .mbox), e áudio e vídeo não são transcritos.
 
 **Como sobrevivem as etiquetas, estrelas e notas à reindexação?**  
 Não ficam guardadas no índice de pesquisa, mas num pequeno ficheiro à parte, `organize.json`, na tua pasta `<home>`, ligado ao caminho de cada documento. Por isso **Atualizar índice**, uma reindexação completa e até **Verificar/Reparar** (que reconstrói o índice) não lhes tocam. Se mudares o nome ou moveres um ficheiro, conta como documento novo e as etiquetas ficam no caminho antigo.
@@ -274,7 +274,7 @@ Experimenta primeiro `cartacolibri doctor`: verifica a tua instalação e diz-te
 
 ## Estado real
 
-O CartaColibri é software **alfa** (versão 0.2.0-alpha): funciona, mas conta com algumas arestas por limar e guarda cópias de segurança do que é importante. O Linux é a plataforma mais testada: lá o navegador web-grab é autotestado em CI. No **Windows e no macOS** o navegador é compilado em CI, mas **nunca foi executado à mão**. As verificações automáticas no GitHub (CI) passam no Linux, no Windows e no macOS. Os teus documentos estão seguros de qualquer forma, porque são apenas lidos. As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub (marcadas como pré-versão).
+O CartaColibri está na versão **0.2.0** (primeira versão estável): funciona, mas conta com algumas arestas por limar e guarda cópias de segurança do que é importante. O Linux é a plataforma mais testada: lá o navegador web-grab é autotestado em CI. No **Windows e no macOS** o navegador é compilado em CI, mas **nunca foi executado à mão**. As verificações automáticas no GitHub (CI) passam no Linux, no Windows e no macOS. Os teus documentos estão seguros de qualquer forma, porque são apenas lidos. As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub.
 
 ## Segurança
 

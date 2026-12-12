@@ -43,12 +43,9 @@
  "d0114": "Delete the program folder, then delete the state folder `~/.cartacolibri` (or wherever `CARTACOLIBRI_HOME` points). That is all: your own documents were never touched.",
  "d0115": "Anything special on Windows or macOS?",
  "d0116": "The portable zip exists for both, but Linux is the best-tested system. The web-grab browser is compiled in CI for Windows and macOS and has never been run by hand there. Windows needs the WebView2 runtime for it. If your system asks you to confirm opening a downloaded program, confirm only if you got it from the project’s page.",
- "d0117": "Why “alpha”?",
- "d0118": "Because it is young: the core works and is tested, but not on every system, and the automatic checks on GitHub are not yet verified. Expect rough edges, and tell us about them.",
  "d0119": "Can it search by meaning, not only by words?",
  "d0120": "Yes, optionally. Run `cartacolibri embed` once: the embedding model of your local engine turns every passage into numbers, stored in your own index file (later only new or changed passages are redone). Then `search --mode hybrid` (or `semantic`) finds a text even when it uses other words than your question. It needs an embedding model in the engine (for Ollama: `ollama pull nomic-embed-text`). Without one, word search works exactly as before. `cartacolibri eval` measures how well each mode finds what you expect.",
  "d0121": "What can it not do?",
- "d0122": "It has no agents that act on their own, no web search, no user accounts, no phone app and no sync between computers. Word search is exact, but the insight tools (conflicts, duplicates, chronology, names and numbers) use word and number rules, not understanding: they point to things to check, they are not verdicts. Answers are only as good as the model you run locally. The 8 translations were not checked by native speakers, and the project is alpha. Mail in .msg and .pst is not read (export it to .eml or .mbox), and audio and video are not transcribed.",
  "d0123": "How do tags, stars and notes survive re-indexing?",
  "d0124": "They are not stored in the search index. They live in a small file of their own, `organize.json`, in your `<home>` folder, tied to each document’s path. So **Update index**, a full re-index and even **Check/Repair** (which rebuilds the index) leave them untouched. If you rename or move a file, it counts as a new document, so the tags stay with the old path.",
  "d0125": "How do I back up and restore?",
@@ -68,5 +65,8 @@
  "d0139": "Citation [S1]",
  "d0140": "A marker like [S1] or [S2] in an answer. It points to the source file the sentence came from, so you can check it.",
  "d0141": "Group",
- "d0142": "A named list of files (a project, a theme) that you can search or ask about again and again."
+ "d0142": "A named list of files (a project, a theme) that you can search or ask about again and again.",
+ "d0143": "Gateway",
+ "d0144": "The small web address (default `http://127.0.0.1:8000`) through which CartaColibri talks to the Colibrì engine.",
+ "d0145": "Snapshot"
 }
