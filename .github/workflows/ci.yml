@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]   # ubuntu-latest (the ubuntu-26.04 label never got a runner); move back to 26.04 once GitHub offers it
+        os: [ubuntu-26.04, windows-latest, macos-latest]  
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -28,11 +28,11 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all-targets
       - name: Documentation covers every command (8 languages)
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-26.04'
         run: python3 scripts/check_docs_complete.py target/debug/cartacolibri
 
   frontend-and-docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -50,7 +50,7 @@ jobs:
 
   e2e:
     name: end-to-end web UI (real server + Chrome, 27 languages)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     continue-on-error: false
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +72,7 @@ jobs:
 
   browser:
     name: web-grab browser (Linux self-test under Xvfb)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }

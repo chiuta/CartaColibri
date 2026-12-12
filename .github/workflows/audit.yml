@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   cargo-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -22,7 +22,7 @@ jobs:
       - run: cargo audit
 
   cargo-deny:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }

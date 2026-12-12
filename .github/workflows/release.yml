@@ -20,7 +20,7 @@ jobs:
       fail-fast: true
       matrix:
         include:
-          - { os: ubuntu-latest,  target: linux-x86_64,   bin: cartacolibri }
+          - { os: ubuntu-26.04,  target: linux-x86_64,   bin: cartacolibri }
           - { os: windows-latest, target: windows-x86_64, bin: cartacolibri.exe }
           - { os: macos-latest,   target: macos-arm64,    bin: cartacolibri }
     runs-on: ${{ matrix.os }}
@@ -68,7 +68,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
