@@ -240,6 +240,7 @@ mod tests {
         assert!(locate_from(&[], Some(&path), None).is_none());
     }
 
+    #[cfg(unix)]
     fn tempfile_dir(tag: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("carta_{tag}_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
