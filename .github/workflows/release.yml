@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version without the v (e.g. 0.2.0-alpha.15) - must match Cargo.toml'
+        description: 'Version without the v (e.g. 0.2.0) - must match Cargo.toml'
         required: true
-        default: '0.2.0-alpha.15'
+        default: '0.2.0'
 
 permissions:
   contents: read
@@ -87,5 +87,6 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           grep -q "^version = \"$VERSION\"" Cargo.toml || { echo "Cargo.toml version differs"; exit 1; }
-          gh release create "v$VERSION" --target "$GITHUB_SHA" dist/*.zip dist/SHA256SUMS --draft --prerelease \
+          PRE=(); [[ "$VERSION" == *-* ]] && PRE=(--prerelease)   # stable versions (no dash) are not marked pre-release
+          gh release create "v$VERSION" --target "$GITHUB_SHA" dist/*.zip dist/SHA256SUMS --draft "${PRE[@]}" \
             --title "CartaColibri $VERSION" --notes-file dist/NOTES.md
