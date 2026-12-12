@@ -1496,6 +1496,28 @@ fn inner(home: Option<&str>, r: &Req) -> Result<Value, (u16, String)> {
             )?;
             json!({"ok": true, "inbox": inbox.to_string_lossy()})
         }
+        ("POST", "tezaur/open") => {
+            // starts TEZAUR's local server (`tezaur serve`) on a free loopback port, working on an index kept
+            // in the library folder, and hands the address to the page
+            let Some(bin) = crate::tezaur::locate() else {
+                return Err((
+                    404,
+                    "TEZAUR was not found: put it next to this program, in a TEZAUR folder beside it, or set CARTACOLIBRI_TEZAUR"
+                        .into(),
+                ));
+            };
+            let Some(port) = crate::tezaur::free_port() else {
+                return Err((500, "no free port on this computer".into()));
+            };
+            let index = lib.home.join("tezaur.idx");
+            launch(
+                &bin,
+                &crate::tezaur::serve_args(&index, port),
+                &lib.home,
+                &[],
+            )?;
+            json!({"ok": true, "url": crate::tezaur::url(port)})
+        }
         ("POST", "chat/reset") => {
             let j = jbody(r.body).map_err(bad)?;
             let sid = valid_sid(s(&j, "sid").map_err(bad)?).map_err(bad)?;

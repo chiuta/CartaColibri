@@ -36,6 +36,7 @@ pub mod receipt;
 pub mod semantic;
 pub mod server;
 pub mod standing;
+pub mod tezaur;
 pub mod tour;
 pub mod trail;
 pub mod xlang;

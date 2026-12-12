@@ -63,6 +63,15 @@ pub fn run(home: Option<&str>, url: &str, port: u16) -> Vec<Check> {
             None,
         )),
     }
+    match crate::tezaur::locate().and_then(|b| crate::tezaur::version(&b)) {
+        Some(l) => v.push(ck(Level::Ok, "TEZAUR", &l, None)),
+        None => v.push(ck(
+            Level::Warn,
+            "TEZAUR",
+            "not found (optional thesis research assistant, opened from the side bar: github.com/chiuta/TEZAUR; put it next to cartacolibri, on PATH, or set CARTACOLIBRI_TEZAUR)",
+            None,
+        )),
+    }
     if runs("tesseract", "--version") {
         v.push(ck(
             Level::Ok,

@@ -643,6 +643,7 @@ fn every_new_route_demands_the_ui_header() {
         ("POST", "chat/restore"),
         ("POST", "browser/open"),
         ("POST", "legatorocr/open"),
+        ("POST", "tezaur/open"),
         ("POST", "index"),
     ];
     for (m, r) in routes {
@@ -857,6 +858,68 @@ fn legatorocr_window_opens_or_says_why_not() {
     let ok = post(&s, "/carta/legatorocr/open", json!({}));
     assert_eq!(ok.code, 200, "{}", ok.text());
     unsafe { std::env::remove_var("CARTACOLIBRI_LEGATOROCR") };
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[cfg(unix)]
+#[test]
+fn tezaur_server_starts_on_loopback_or_says_why_not() {
+    use std::os::unix::fs::PermissionsExt;
+    let (s, _) = indexed();
+    let dir = std::env::temp_dir().join(format!("cc-tezaur-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let put = |name: &str, body: &str| {
+        let p = dir.join(name);
+        std::fs::write(&p, body).unwrap();
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        p
+    };
+    let args_file = dir.join("args.txt");
+    // the only test of this file that touches the variable; it is removed at the end
+    // a program of that name that does not answer like TEZAUR is not taken for it: an honest 404
+    let other = put("tezaur", "#!/bin/sh\necho 'something else 1.0'\n");
+    unsafe { std::env::set_var("CARTACOLIBRI_TEZAUR", &other) };
+    let none = post(&s, "/carta/tezaur/open", json!({}));
+    assert_eq!(none.code, 404, "{}", none.text());
+    assert!(none.text().contains("was not found"), "{}", none.text());
+    // the real one, but the server ends at once with an error: the reason is passed on
+    put(
+        "tezaur",
+        "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'tezaur 0.0-test'; exit 0; fi\necho 'address in use' >&2\nexit 3\n",
+    );
+    let bad = post(&s, "/carta/tezaur/open", json!({}));
+    assert_eq!(bad.code, 500, "{}", bad.text());
+    assert!(bad.text().contains("address in use"), "{}", bad.text());
+    // one that stays up: the page gets a loopback address, and the program got exactly the expected arguments
+    put(
+        "tezaur",
+        &format!(
+            "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'tezaur 0.0-test'; exit 0; fi\nprintf '%s\\n' \"$@\" > '{}'\nsleep 4\n",
+            args_file.display()
+        ),
+    );
+    let ok = post(&s, "/carta/tezaur/open", json!({}));
+    assert_eq!(ok.code, 200, "{}", ok.text());
+    let url = ok.json()["url"].as_str().unwrap().to_string();
+    assert!(
+        url.starts_with("http://127.0.0.1:") && url.ends_with('/'),
+        "{url}"
+    );
+    let port = url
+        .trim_start_matches("http://127.0.0.1:")
+        .trim_end_matches('/')
+        .to_string();
+    let got = std::fs::read_to_string(&args_file).unwrap();
+    let got: Vec<&str> = got.lines().collect();
+    assert_eq!(
+        &got[..5],
+        ["serve", "--bind", "127.0.0.1", "--port", port.as_str()]
+    );
+    assert_eq!(got[5], "--index");
+    assert!(got[6].ends_with("tezaur.idx"), "{got:?}");
+    assert_eq!(got.len(), 7, "{got:?}");
+    unsafe { std::env::remove_var("CARTACOLIBRI_TEZAUR") };
     let _ = std::fs::remove_dir_all(&dir);
 }
 
