@@ -58,7 +58,7 @@
  "d0057": "Quomodo cohaereant",
  "d0058": "Stratum 0 — fasciculi tui (legendi tantum) → RAG-fetch — index, quaestio, coetus → RAG-CARTA — mandata AI per instrumentum Colibrì.",
  "d0059": "Licentia et grates",
- "d0060": "CartaColibri sub **licentia MIT** editur. Est exsecutio Rust clean-room: cum instrumento [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) per solam portam HTTP publicam eius loquitur et nihil codicis eius continet. Stratum indicis et quaestionis morem in manuali publico DocFetcher descriptum sequitur; nullus codex DocFetcher adhibetur. Navigatrum web-grab in webview ipsius systematis operativi aedificatum est et nullum codicem Falkon continet.",
+ "d0060": "CartaColibri sub **licentia Apache-2.0** editur. Est exsecutio Rust clean-room: cum instrumento [Colibrì](https://github.com/JustVugg/colibri) (JustVugg, Apache-2.0) per solam portam HTTP publicam eius loquitur et nihil codicis eius continet. Stratum indicis et quaestionis morem in manuali publico DocFetcher descriptum sequitur; nullus codex DocFetcher adhibetur. Navigatrum web-grab in webview ipsius systematis operativi aedificatum est et nullum codicem Falkon continet.",
  "d0061": "Plura",
  "d0062": "[Full documentation](../cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](../../CONTRIBUTING.md)",
  "d0063": "Download",

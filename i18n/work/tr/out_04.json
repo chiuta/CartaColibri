@@ -52,7 +52,7 @@
  "d0330": "Yenilikler",
  "d0331": "Yenilikler, bir tarihten beri eklenen ya da değişen belgeleri listeler.",
  "d0332": "“Yenilikler”e bas, bir tarih seç ve o tarihten beri eklenen ya da değiştirilen belgeleri, en yeni önce, gör. Komut satırında: `changes --since DATE`; `digest` kayıtlı bir arama için yalnızca yenileri bildirir.",
- "d0333": "Açık kaynak · MIT · %100 bilgisayarında",
+ "d0333": "Açık kaynak · Apache-2.0 · %100 bilgisayarında",
  "d0334": "dil",
  "d0335": "yapay zekâ görevi",
  "d0336": "buluta gönderilen bayt",
