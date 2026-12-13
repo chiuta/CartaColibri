@@ -1064,7 +1064,7 @@ async function load(){S.lib=await api('library');
 
 function renderAll(){renderRoots();renderTagSel();renderLib();renderStrip();renderDup();renderGroups();renderExts();renderRes();renderDym();renderSaved();renderDrawerScope();renderTaskSel();renderStatic();hRender();chatIdeas();wizState();$('#ocrNote').textContent=S.ocr?F('ocr_ready',{e:S.ocrEngine==='legatorocr'?'LegatorOCR':'tesseract'}):T('ocr_missing')}
 function renderRoots(){const c={};S.lib.documents.forEach(d=>c[d.root]=(c[d.root]||0)+1);
-  $('#roots').innerHTML=S.lib.roots.map(r=>`<div class="row style="flex-wrap:wrap"><label title="${esc(r)}">${esc(r)}</label><span class="muted">${c[r]||0}</span>${c[r]?'':`<span class="muted" style="flex-basis:100%;font-size:.8em">${esc((n=>n?F('root_skipped',{n}):T('root_empty'))((S.lib.problems||[]).filter(p=>String(p.path).startsWith(r)).length))}</span>`}<button class="btn sm bad" data-rm="${esc(r)}" aria-label="${esc(F('rm_aria',{x:r}))}">✕</button></div>`).join('')}
+  $('#roots').innerHTML=S.lib.roots.map(r=>`<div class="row" style="flex-wrap:wrap"><label title="${esc(r)}">${esc(r)}</label><span class="muted">${c[r]||0}</span>${c[r]?'':`<span class="muted" style="flex-basis:100%;font-size:.8em">${esc((n=>n?F('root_skipped',{n}):T('root_empty'))((S.lib.problems||[]).filter(p=>String(p.path).startsWith(r)).length))}</span>`}<button class="btn sm bad" data-rm="${esc(r)}" aria-label="${esc(F('rm_aria',{x:r}))}">✕</button></div>`).join('')}
 const mt=p=>S.meta[p]||{tags:[],starred:false,has_note:false,opens:0};
 const tagsHtml=p=>mt(p).tags.map(t=>`<span class="tagc">${esc(t)}</span>`).join('');
 const starHtml=p=>mt(p).starred?'<span class="stm" aria-hidden="true">★</span><span class="vh">★ </span>':'';
