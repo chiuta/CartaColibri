@@ -289,3 +289,12 @@ CartaColibri is released under the **Apache-2.0 licence**. It is a clean-room Ru
 ## More
 
 [Full documentation](docs/cartacolibri.md) · [Colibrì engine](https://github.com/JustVugg/colibri) · [Contributing](CONTRIBUTING.md) · [📄 Illustrated PDF tutorial](docs/cartacolibri/CartaColibri-Tutorial.en.pdf)
+
+## Calitate și securitate
+
+- `cargo fmt --check`: **ok**.
+- Verificări locale rulate la 2026-12-18 (cargo 1.97): `cargo clippy -D warnings` și `cargo test` nu au apucat să se încheie (limită de timp depășită pe o mașină supraîncărcată) — nerulate; `cargo audit` nu este instalat — nerulat.
+
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
+- Dependențele sunt urmărite de Dependabot (`.github/dependabot.yml`); actualizările de versiune majoră sunt excluse automat.
+- Licență: Apache-2.0.
