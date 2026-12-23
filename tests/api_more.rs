@@ -152,6 +152,13 @@ fn indexed() -> (Srv, std::collections::BTreeMap<String, i64>) {
     (s, ids)
 }
 
+/// `/carta/task_progress` is one state for the whole process and tests run in parallel:
+/// the tests that start a task (or expect none to be running) take turns.
+fn task_runs() -> std::sync::MutexGuard<'static, ()> {
+    static RUNS: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    RUNS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 #[test]
 fn progress_shape_and_background_index() {
     let (s, _) = indexed();
@@ -275,6 +282,7 @@ fn saved_search_roundtrip() {
 
 #[test]
 fn tasks_and_mock_run_and_chat() {
+    let _runs = task_runs();
     let (s, ids) = indexed();
     let t = get(&s, "/carta/tasks").json();
     let names: Vec<&str> = t["tasks"]
@@ -1099,6 +1107,7 @@ fn the_handwriting_switch_needs_a_real_yes_or_no() {
 
 #[test]
 fn task_progress_reports_stage_and_calls_of_a_finished_run() {
+    let _runs = task_runs();
     let (s, ids) = indexed();
     let idle = get(&s, "/carta/task_progress").json();
     assert_eq!(idle["running"], false);
