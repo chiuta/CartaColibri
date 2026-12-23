@@ -295,6 +295,10 @@ def md_readme(lang, root=False):
 """
 
 
+# Secțiune adăugată în README-ul rădăcină; păstrată aici ca regenerarea să nu le șteargă.
+ROOT_QUALITY = '\n## Calitate și securitate\n\n- `cargo fmt --check`: **ok**.\n- Verificări locale rulate la 2026-12-18 (cargo 1.97): `cargo clippy -D warnings` și `cargo test` nu au apucat să se încheie (limită de timp depășită pe o mașină supraîncărcată) — nerulate; `cargo audit` nu este instalat — nerulat.\n\n- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).\n- Dependențele sunt urmărite de Dependabot (`.github/dependabot.yml`); actualizările de versiune majoră sunt excluse automat.\n- Licență: Apache-2.0.\n'
+
+
 def site():
     import json, re
 
@@ -369,7 +373,7 @@ def main():
     import re as _r
     # the root README lives two folders up from where the texts were written: re-point `../` links
     fix = lambda m: "](" + os.path.normpath(os.path.join("docs/cartacolibri", m.group(1))).replace(os.sep, "/") + ")"
-    open(f"{ROOT}/README.md", "w", encoding="utf-8").write(_r.sub(r"\]\((\.\./[^)\s]+)\)", fix, md_readme("en", root=True)))
+    open(f"{ROOT}/README.md", "w", encoding="utf-8").write(_r.sub(r"\]\((\.\./[^)\s]+)\)", fix, md_readme("en", root=True)) + ROOT_QUALITY)
     os.makedirs(f"{ROOT}/site-carta", exist_ok=True)
     open(f"{ROOT}/site-carta/index.html", "w", encoding="utf-8").write(site())
     import shutil

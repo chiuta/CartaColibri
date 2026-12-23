@@ -130,7 +130,11 @@ __FFF_COMPAT__<meta name="author" content="Alexandru-Ionuț Chiuță, Alexandru 
 <title>CartaColibri — Local AI Library</title>
 <meta name="description" content="Local AI library on the Colibrì engine: index, search, summarize, extract, synthesize — 100% on your computer. Open source, Apache-2.0.">
 <meta property="og:title" content="CartaColibri — Local AI Library"><meta property="og:description" content="Your documents, searchable and explained — 100% local.">
-<meta property="og:type" content="website"><meta property="og:image" content="cartacolibri-logo.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:image" content="https://cartacolibri.chiuta.ro/cartacolibri-logo.png"><meta property="og:image:width" content="2095"><meta property="og:image:height" content="2182"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://cartacolibri.chiuta.ro/"><meta property="og:site_name" content="CartaColibri"><meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://cartacolibri.chiuta.ro/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CartaColibri", "description": "Local AI library on the Colibrì engine: index, search, summarize, extract, synthesize — 100% on your computer. Open source, Apache-2.0.", "url": "https://cartacolibri.chiuta.ro/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux", "inLanguage": ["en", "ro", "fr", "it", "es", "pt", "de", "hu", "uk", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el", "yi", "cs", "pl", "hy", "rue", "sq", "mk", "rmy", "eo", "la"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://github.com/chiuta/CartaColibri/blob/main/LICENSE", "codeRepository": "https://github.com/chiuta/CartaColibri", "image": "https://cartacolibri.chiuta.ro/cartacolibri-logo.png", "author": {"@type": "Person", "name": "Alexandru-Ionuț Chiuță", "alternateName": "Alexio", "url": "https://chiuta.ro/"}}</script>
 <link rel="icon" href="cartacolibri-mark.png">
 <style>
 :root{--bg:#0b0e14;--bg2:#10141d;--s:#151a25;--s2:#1b2230;--line:#263045;--ink:#eef2f9;--mute:#9aa7bd;--blue:#3b76e0;--cyan:#5fd7e6;--amber:#fdb93a;--vio:#8b6cf0;--glow:rgba(95,215,230,.22);--sh:0 30px 80px -30px rgba(0,0,0,.7)}
