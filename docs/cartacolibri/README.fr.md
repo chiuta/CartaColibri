@@ -180,10 +180,10 @@ Couche 0 — tes dossiers (lecture seule) → RAG-fetch — index, recherche, gr
 ## Questions fréquentes
 
 **Que veut dire « local » ?**  
-Tout tourne sur ton propre ordinateur : la page, l’index de recherche et le modèle d’IA. Ça marche même sans réseau. Seule exception : web-grab, qui télécharge les pages web que tu lui demandes.
+Tout tourne sur ton propre ordinateur : la page, l’index de recherche et le modèle d’IA. Ça marche même sans réseau. Seules exceptions : web-grab, qui télécharge les pages web que tu lui demandes, et la vérification facultative d’une nouvelle version (`cartacolibri doctor --check-update`), qui ne s’exécute que si tu la demandes.
 
 **Mes données sont-elles envoyées quelque part ?**  
-Non. Pas de cloud, pas de compte, pas de télémétrie, pas de statistiques d’usage. Le seul trafic qui quitte ta machine, ce sont les pages web que tu demandes explicitement à web-grab de récupérer. Détails dans « Confidentialité et sécurité ».
+Non. Pas de cloud, pas de compte, pas de télémétrie, pas de statistiques d’usage. Le seul trafic qui quitte ta machine est celui que tu demandes explicitement, par exemple les pages web que web-grab récupère ou, avec `cartacolibri doctor --check-update`, une requête à api.github.com (qui voit ton adresse IP) pour chercher une nouvelle version. Détails dans « Confidentialité et sécurité ».
 
 **Colibrì ne tourne pas. Puis-je quand même m’en servir ?**  
 Oui. La Bibliothèque et la recherche n’ont jamais besoin de modèle. Pour résumer, extraire et synthétiser, coche **Mode hors ligne (sans modèle)** (`--mock` en ligne de commande) : tu obtiens une réponse simple, construite à partir de tes fichiers, avec citations, mais sans vraie formulation IA. Pour de vraies réponses, lance le moteur Colibrì.
@@ -269,12 +269,12 @@ Essaie d’abord `cartacolibri doctor` : il vérifie ton installation et t’ind
 - **Tes originaux sont en lecture seule.** CartaColibri lit tes documents et ne les modifie, ne les déplace ni ne les supprime jamais.
 - **La page est strictement locale.** Le serveur n’écoute que sur `127.0.0.1` : les autres ordinateurs de ton réseau ne peuvent pas l’atteindre. Il refuse aussi les requêtes dont l’adresse ou l’origine n’est pas locale.
 - **L’en-tête `X-Colibri-UI`.** Chaque appel de la page à son propre serveur porte cet en-tête. Une page web visitée dans un autre onglet ne peut pas l’ajouter, donc elle ne peut pas faire contacter l’appli locale par ton navigateur dans ton dos.
-- **Rien ne quitte `127.0.0.1`, sauf les pages que tu demandes de récupérer.** Ni télémétrie, ni statistiques, ni cloud. web-grab ne récupère que les adresses que tu lui donnes (et les pages que tu as choisi de surveiller). Le site de présentation ne charge rien depuis d’autres serveurs non plus.
+- **Rien ne quitte `127.0.0.1`, sauf ce que tu demandes.** Ni télémétrie, ni statistiques, ni cloud. web-grab ne récupère que les adresses que tu lui donnes (et les pages que tu as choisi de surveiller), et `cartacolibri doctor --check-update` ne demande la liste des versions à api.github.com que lorsque tu la lances. Le site de présentation ne charge rien depuis d’autres serveurs non plus.
 - **L’historique est désactivé par défaut.** L’historique du navigateur web-grab n’existe que si tu l’actives (`cartacolibri history on`), reste sur ton disque, et `cartacolibri history clear` l’efface.
 
 ## État des lieux, sans fard
 
-CartaColibri est en version **0.2.0** (première version stable) : il fonctionne, mais attends-toi à des aspérités et garde des sauvegardes de ce qui compte. Linux est la plateforme la mieux testée : le navigateur web-grab y est autotesté en CI. Sous **Windows et macOS**, le navigateur est compilé en CI mais n’a **jamais été lancé à la main**. Les vérifications automatiques sur GitHub (CI) passent sous Linux, Windows et macOS. Tes documents ne risquent rien dans tous les cas, puisqu’ils sont seulement lus. Les téléchargements portables pour Linux, Windows et macOS sont sur la page **Releases** de GitHub.
+CartaColibri est en version **0.2** (première version stable) : il fonctionne, mais attends-toi à des aspérités et garde des sauvegardes de ce qui compte. Linux est la plateforme la mieux testée : le navigateur web-grab y est autotesté en CI. Sous **Windows et macOS**, le navigateur est compilé en CI mais n’a **jamais été lancé à la main**. Les vérifications automatiques sur GitHub (CI) passent sous Linux, Windows et macOS. Tes documents ne risquent rien dans tous les cas, puisqu’ils sont seulement lus. Les téléchargements portables pour Linux, Windows et macOS sont sur la page **Releases** de GitHub.
 
 ## Sécurité
 

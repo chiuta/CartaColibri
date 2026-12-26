@@ -180,10 +180,10 @@ Camada 0 — as tuas pastas (só leitura) → RAG-fetch — índice, pesquisa, g
 ## Perguntas frequentes
 
 **O que significa «local»?**  
-Tudo corre no teu próprio computador: a página, o índice de pesquisa e o modelo de IA. Funciona mesmo sem rede. A única exceção é o web-grab, que descarrega as páginas web que lhe pedes.
+Tudo corre no teu próprio computador: a página, o índice de pesquisa e o modelo de IA. Funciona mesmo sem rede. As únicas exceções são o web-grab, que descarrega as páginas web que lhe pedes, e a verificação opcional de uma versão nova (`cartacolibri doctor --check-update`), que só corre quando a pedes.
 
 **Os meus dados são enviados para algum lado?**  
-Não. Não há nuvem, conta, telemetria nem estatísticas de utilização. O único tráfego que sai da tua máquina são as páginas web que pedes explicitamente ao web-grab para obter. Detalhes em «Privacidade e segurança».
+Não. Não há nuvem, conta, telemetria nem estatísticas de utilização. O único tráfego que sai da tua máquina é o que pedes explicitamente, por exemplo as páginas web que o web-grab obtém ou, com `cartacolibri doctor --check-update`, um pedido a api.github.com (que vê o teu endereço IP) para procurar uma versão nova. Detalhes em «Privacidade e segurança».
 
 **O Colibrì não está a correr. Posso usar na mesma?**  
 Sim. A Biblioteca e a pesquisa nunca precisam de modelo. Para resumir, extrair e sintetizar, assinala **Modo offline (sem modelo)** (`--mock` na linha de comandos): obténs uma resposta simples feita a partir dos teus ficheiros, com citações, mas sem redação real de IA. Para respostas a sério, arranca o motor Colibrì.
@@ -269,12 +269,12 @@ Experimenta primeiro `cartacolibri doctor`: verifica a tua instalação e diz-te
 - **Os teus originais são só de leitura.** O CartaColibri lê os teus documentos e nunca os altera, move ou apaga.
 - **A página é só local.** O servidor escuta apenas em `127.0.0.1`, por isso os outros computadores da tua rede não lhe chegam. Também recusa pedidos cujo endereço ou origem não seja local.
 - **O cabeçalho `X-Colibri-UI`.** Cada chamada da página ao seu próprio servidor leva este cabeçalho. Uma página web visitada noutro separador não o consegue acrescentar, por isso não pode fazer o teu navegador tocar na aplicação local nas tuas costas.
-- **Nada sai de `127.0.0.1`, exceto as páginas que pedes para obter.** Sem telemetria, sem estatísticas, sem nuvem. O web-grab só obtém os endereços que lhe dás (e as páginas que escolheste vigiar). O site de apresentação também não carrega nada de outros servidores.
+- **Nada sai de `127.0.0.1`, exceto o que tu pedes.** Sem telemetria, sem estatísticas, sem nuvem. O web-grab só obtém os endereços que lhe dás (e as páginas que escolheste vigiar), e o `cartacolibri doctor --check-update` só pede a api.github.com a lista de versões quando o executas. O site de apresentação também não carrega nada de outros servidores.
 - **O histórico vem desligado.** O histórico do navegador web-grab só existe se o ligares (`cartacolibri history on`), fica no teu disco, e `cartacolibri history clear` apaga-o.
 
 ## Estado real
 
-O CartaColibri está na versão **0.2.0** (primeira versão estável): funciona, mas conta com algumas arestas por limar e guarda cópias de segurança do que é importante. O Linux é a plataforma mais testada: lá o navegador web-grab é autotestado em CI. No **Windows e no macOS** o navegador é compilado em CI, mas **nunca foi executado à mão**. As verificações automáticas no GitHub (CI) passam no Linux, no Windows e no macOS. Os teus documentos estão seguros de qualquer forma, porque são apenas lidos. As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub.
+O CartaColibri está na versão **0.2** (primeira versão estável): funciona, mas conta com algumas arestas por limar e guarda cópias de segurança do que é importante. O Linux é a plataforma mais testada: lá o navegador web-grab é autotestado em CI. No **Windows e no macOS** o navegador é compilado em CI, mas **nunca foi executado à mão**. As verificações automáticas no GitHub (CI) passam no Linux, no Windows e no macOS. Os teus documentos estão seguros de qualquer forma, porque são apenas lidos. As transferências portáteis para Linux, Windows e macOS estão na página **Releases** do GitHub.
 
 ## Segurança
 

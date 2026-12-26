@@ -3,10 +3,10 @@
 mod cli_ideas;
 mod cli_more;
 use cartacolibri::carta::{self, Backend, Options};
-use cartacolibri::doctor::{self, Level};
+use cartacolibri::doctor::{self, Check, Level};
 use cartacolibri::library::{Filter, Library};
 use cartacolibri::tour::{self, Paint, t};
-use cartacolibri::{grab, server};
+use cartacolibri::{grab, server, update};
 use clap::{CommandFactory, Parser, Subcommand};
 use std::io::{BufRead, IsTerminal, Write};
 use std::sync::atomic::AtomicBool;
@@ -199,6 +199,9 @@ enum Cmd {
         port: u16,
         #[arg(long, env = "COLI_URL", hide_env_values = true, default_value = carta::DEFAULT_URL)]
         url: String,
+        /// also ask api.github.com (which sees your IP address) whether a newer version exists
+        #[arg(long)]
+        check_update: bool,
     },
     /// print a shell tab-completion script
     Completions {
@@ -600,10 +603,40 @@ fn start(
     server::serve(&format!("127.0.0.1:{port}"), home.map(String::from), url)
 }
 
-fn doctor_cmd(lang: usize, home: Option<&str>, url: &str, port: u16) -> Result<(), String> {
+/// The `version` line of `doctor --check-update`: nothing is asked without that flag.
+fn version_check(lang: usize) -> Check {
+    use update::Outcome;
+    let (level, detail) = match update::check() {
+        Ok(Outcome::UpToDate) => (Level::Ok, t(lang, "upd_current", &[update::CURRENT])),
+        Ok(Outcome::Newer(v)) => (
+            Level::Warn,
+            t(lang, "upd_newer", &[&v, update::RELEASES_URL]),
+        ),
+        Err(e) => (Level::Warn, t(lang, "upd_failed", &[&tour::plain(&e)])),
+    };
+    Check {
+        level,
+        name: "version",
+        detail,
+        fix: None,
+    }
+}
+
+fn doctor_cmd(
+    lang: usize,
+    home: Option<&str>,
+    url: &str,
+    port: u16,
+    check_update: bool,
+) -> Result<(), String> {
     let p = Paint::stdout();
     println!("{}\n", p.bold(&t(lang, "doctor_title", &[])));
-    let checks = doctor::run(home, url, port);
+    let mut checks = doctor::run(home, url, port);
+    if check_update {
+        // said before anything is sent
+        println!("{}\n", t(lang, "upd_notice", &[update::API_HOST]));
+        checks.push(version_check(lang));
+    }
     let (mut warns, mut fails) = (0, 0);
     for c in &checks {
         let tag = match c.level {
@@ -666,7 +699,11 @@ fn run(c: Cli, lang: usize) -> Result<(), String> {
             );
             return Ok(());
         }
-        Cmd::Doctor { port, url } => return doctor_cmd(lang, home, url, *port),
+        Cmd::Doctor {
+            port,
+            url,
+            check_update,
+        } => return doctor_cmd(lang, home, url, *port, *check_update),
         Cmd::Ideas(cli_ideas::Ideas::Receipt(cli_ideas::ReceiptCmd::Check {
             file,
             root,

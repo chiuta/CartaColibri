@@ -148,6 +148,9 @@ See [`web-grab/README.md`](../web-grab/README.md).
 Also indexed now: `.eml .mbox .ics .vcf .tsv .srt .vtt .ipynb .tex .org .adoc .ndjson` and the text inside `.zip` files.
 Web-grab refuses loopback / private addresses unless `CARTACOLIBRI_GRAB_LOCAL=1` is set.
 
+## Is there a newer version?
+`cartacolibri doctor --check-update` asks api.github.com for the list of releases and says whether a newer version than yours is published, with the address of the releases page. GitHub sees your IP address. Nothing is downloaded or installed, and without this flag CartaColibri never asks. A proxy set in `HTTPS_PROXY` or `ALL_PROXY` is used.
+
 ## New in 0.2.0-alpha.2
 
 - **Engine address:** both `http://127.0.0.1:8000` and `…/v1` work; the model is read from `/v1/models` and picked automatically; no `/health` page is needed.

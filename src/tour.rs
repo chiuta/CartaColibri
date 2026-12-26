@@ -328,6 +328,46 @@ fn table(key: &str) -> [&'static str; 8] {
             "{0} problema(s) a resolver primeiro (vê FAIL acima).",
             "{0} problémát előbb ki kell javítani (lásd FAIL fent).",
         ],
+        "upd_notice" => [
+            "Contacting {0}, which sees your IP address. Nothing is downloaded or installed.",
+            "Contactez {0}, care îți vede adresa IP. Nu se descarcă și nu se instalează nimic.",
+            "Connexion à {0}, qui voit ton adresse IP. Rien n'est téléchargé ni installé.",
+            "Verbindung zu {0}, das dabei deine IP-Adresse sieht. Nichts wird heruntergeladen oder installiert.",
+            "Contactando con {0}, que ve tu dirección IP. No se descarga ni se instala nada.",
+            "Contatto {0}, che vede il tuo indirizzo IP. Non viene scaricato né installato nulla.",
+            "A contactar {0}, que vê o teu endereço IP. Nada é descarregado nem instalado.",
+            "Kapcsolódás ide: {0}. A kiszolgáló látja az IP-címedet. Semmi nem töltődik le és nem települ.",
+        ],
+        "upd_current" => [
+            "You have the newest version ({0}).",
+            "Ai cea mai nouă versiune ({0}).",
+            "Tu as la version la plus récente ({0}).",
+            "Du hast die neueste Version ({0}).",
+            "Tienes la versión más reciente ({0}).",
+            "Hai la versione più recente ({0}).",
+            "Tens a versão mais recente ({0}).",
+            "Nálad a legújabb verzió van ({0}).",
+        ],
+        "upd_newer" => [
+            "Version {0} is available: {1}",
+            "Există versiunea {0}: {1}",
+            "La version {0} est disponible : {1}",
+            "Version {0} ist verfügbar: {1}",
+            "Está disponible la versión {0}: {1}",
+            "È disponibile la versione {0}: {1}",
+            "Está disponível a versão {0}: {1}",
+            "Elérhető a(z) {0} verzió: {1}",
+        ],
+        "upd_failed" => [
+            "Could not check for a new version: {0}",
+            "Nu am putut verifica dacă există o versiune nouă: {0}",
+            "Impossible de vérifier s'il existe une nouvelle version : {0}",
+            "Die Suche nach einer neuen Version ist fehlgeschlagen: {0}",
+            "No se pudo comprobar si hay una versión nueva: {0}",
+            "Non è stato possibile controllare se c'è una nuova versione: {0}",
+            "Não foi possível verificar se há uma versão nova: {0}",
+            "Nem sikerült ellenőrizni, van-e új verzió: {0}",
+        ],
         _ => ["", "", "", "", "", "", "", ""],
     }
 }
@@ -476,7 +516,17 @@ mod added_language_tests {
     fn added_languages_have_every_command_line_text() {
         for (i, code) in LANGS.iter().enumerate().skip(8) {
             assert_eq!(lang_index(Some(code)), i);
-            for key in ["hello1", "status", "indexed", "doctor_bad", "no_results"] {
+            for key in [
+                "hello1",
+                "status",
+                "indexed",
+                "doctor_bad",
+                "no_results",
+                "upd_notice",
+                "upd_current",
+                "upd_newer",
+                "upd_failed",
+            ] {
                 let args = ["1", "2", "3", "4"];
                 let s = t(i, key, &args);
                 assert!(!s.is_empty() && !s.contains("{0}"), "{code} {key}: {s}");

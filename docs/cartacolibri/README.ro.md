@@ -180,10 +180,10 @@ Stratul 0 — folderele tale (doar citire) → RAG-fetch — index, căutare, gr
 ## Întrebări frecvente
 
 **Ce înseamnă „local”?**  
-Totul rulează pe propriul tău calculator: pagina, indexul de căutare și modelul AI. Funcționează și cu cablul de rețea scos. Singura excepție este web-grab, care aduce paginile web pe care i le ceri.
+Totul rulează pe propriul tău calculator: pagina, indexul de căutare și modelul AI. Funcționează și cu cablul de rețea scos. Singurele excepții sunt web-grab, care aduce paginile web pe care i le ceri, și verificarea opțională dacă există o versiune nouă (`cartacolibri doctor --check-update`), care rulează doar la cererea ta.
 
 **Se trimit datele mele undeva?**  
-Nu. Nu există cloud, cont, telemetrie sau analiză de utilizare. Singurul trafic care iese de pe calculator sunt paginile web pe care îi ceri explicit lui web-grab să le aducă. Detalii în „Confidențialitate și siguranță”.
+Nu. Nu există cloud, cont, telemetrie sau analiză de utilizare. Singurul trafic care iese de pe calculator este ce ceri explicit, de pildă paginile web aduse de web-grab sau, cu `cartacolibri doctor --check-update`, o cerere către api.github.com (care îți vede adresa IP) ca să caute o versiune nouă. Detalii în „Confidențialitate și siguranță”.
 
 **Colibrì nu rulează. Pot totuși să folosesc aplicația?**  
 Da. Biblioteca și căutarea nu au nevoie de model. Pentru rezumat, extragere și sinteză bifează **Mod offline (fără model)** (`--mock` în linia de comandă): primești un răspuns simplu, construit din fișierele tale, cu citări, dar fără formulări AI reale. Pentru răspunsuri adevărate, pornește motorul Colibrì.
@@ -269,12 +269,12 @@ web-grab aduce doar pagini publice. Adresele de pe propriul calculator sau din r
 - **Originalele tale sunt doar pentru citire.** CartaColibri îți citește documentele și nu le modifică, nu le mută și nu le șterge niciodată.
 - **Pagina e doar locală.** Serverul ascultă numai pe `127.0.0.1`, deci alte calculatoare din rețea nu îl pot atinge. Refuză și cererile a căror adresă sau origine nu e locală.
 - **Antetul `X-Colibri-UI`.** Fiecare apel al paginii către propriul server poartă acest antet. O pagină web vizitată într-un alt tab nu îl poate adăuga, deci nu poate face browserul tău să atingă aplicația locală pe la spatele tău.
-- **Nimic nu iese de pe `127.0.0.1`, în afară de paginile pe care le ceri să fie aduse.** Fără telemetrie, fără analiză de utilizare, fără cloud. web-grab aduce doar adresele pe care i le dai (și paginile pe care ai ales să le urmărești). Nici site-ul de prezentare nu încarcă nimic de pe alte servere.
+- **Nimic nu iese de pe `127.0.0.1`, în afară de ce ceri tu.** Fără telemetrie, fără analiză de utilizare, fără cloud. web-grab aduce doar adresele pe care i le dai (și paginile pe care ai ales să le urmărești), iar `cartacolibri doctor --check-update` cere de la api.github.com lista versiunilor numai când îl rulezi. Nici site-ul de prezentare nu încarcă nimic de pe alte servere.
 - **Istoricul e oprit implicit.** Istoricul browserului web-grab există doar dacă îl pornești (`cartacolibri history on`), rămâne pe discul tău, iar `cartacolibri history clear` îl șterge.
 
 ## Starea reală
 
-CartaColibri este în versiunea **0.2.0** (prima versiune stabilă): funcționează, dar așteaptă-te la asperități și păstrează copii de rezervă pentru ce e important. Linux e platforma cel mai bine testată: browserul web-grab e autotestat acolo în CI. Pe **Windows și macOS** browserul este compilat în CI, dar **n-a fost niciodată rulat manual**. Verificările automate de pe GitHub (CI) trec pe Linux, Windows și macOS. Documentele tale sunt în siguranță oricum, fiindcă sunt doar citite. Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub.
+CartaColibri este în versiunea **0.2** (prima versiune stabilă): funcționează, dar așteaptă-te la asperități și păstrează copii de rezervă pentru ce e important. Linux e platforma cel mai bine testată: browserul web-grab e autotestat acolo în CI. Pe **Windows și macOS** browserul este compilat în CI, dar **n-a fost niciodată rulat manual**. Verificările automate de pe GitHub (CI) trec pe Linux, Windows și macOS. Documentele tale sunt în siguranță oricum, fiindcă sunt doar citite. Descărcările portabile pentru Linux, Windows și macOS sunt pe pagina **Releases** de pe GitHub.
 
 ## Securitate
 

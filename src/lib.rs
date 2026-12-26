@@ -39,4 +39,5 @@ pub mod standing;
 pub mod tezaur;
 pub mod tour;
 pub mod trail;
+pub mod update;
 pub mod xlang;

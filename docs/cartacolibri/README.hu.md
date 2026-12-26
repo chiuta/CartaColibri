@@ -180,10 +180,10 @@ cartacolibri-browser https://example.org           # web-grab (browser)
 ## Gyakori kérdések
 
 **Mit jelent az, hogy „helyi”?**  
-Minden a saját gépeden fut: az oldal, a keresőindex és az MI-modell. Hálózat nélkül is működik. Az egyetlen kivétel a web-grab, amely letölti azokat a weboldalakat, amelyeket kérsz tőle.
+Minden a saját gépeden fut: az oldal, a keresőindex és az MI-modell. Hálózat nélkül is működik. Csak két kivétel van: a web-grab, amely letölti azokat a weboldalakat, amelyeket kérsz tőle, és az új verzió választható ellenőrzése (`cartacolibri doctor --check-update`), amely csak akkor fut, ha te kéred.
 
 **Küld valahová adatot?**  
-Nem. Nincs felhő, nincs fiók, nincs telemetria, nincs használati statisztika. Az egyetlen forgalom, ami elhagyja a gépedet, azok a weboldalak, amelyeket kifejezetten kérsz a web-grabtól. Részletek az „Adatvédelem és biztonság” részben.
+Nem. Nincs felhő, nincs fiók, nincs telemetria, nincs használati statisztika. Csak az a forgalom hagyja el a gépedet, amelyet kifejezetten kérsz, például a web-grab által letöltött weboldalak, vagy a `cartacolibri doctor --check-update` esetén egy kérés az api.github.com felé (amely látja az IP-címedet) új verzió után. Részletek az „Adatvédelem és biztonság” részben.
 
 **A Colibrì nem fut. Használhatom így is?**  
 Igen. A Könyvtárhoz és a kereséshez soha nincs szükség modellre. Az összefoglaláshoz, kinyeréshez és szintézishez jelöld be az **Offline mód (modell nélkül)** opciót (parancssorban `--mock`): egyszerű, a fájljaidból épített választ kapsz hivatkozásokkal, de valódi MI-megfogalmazás nélkül. Igazi válaszokhoz indítsd el a Colibrì motort.
@@ -269,12 +269,12 @@ Először próbáld ki a `cartacolibri doctor` parancsot: ellenőrzi a beállít
 - **Az eredetiek csak olvashatók.** A CartaColibri olvassa a dokumentumaidat, de soha nem módosítja, mozgatja vagy törli őket.
 - **Az oldal kizárólag helyi.** A szerver csak a `127.0.0.1` címen figyel, így a hálózatod többi gépe nem éri el. Azokat a kéréseket is elutasítja, amelyeknek a címe vagy eredete nem helyi.
 - **Az `X-Colibri-UI` fejléc.** Az oldal minden, a saját szerverének küldött hívása hordozza ezt a fejlécet. Egy másik lapon megnyitott weboldal nem tudja hozzáadni, így nem tudja rávenni a böngésződet, hogy a hátad mögött megbökje a helyi alkalmazást.
-- **Semmi nem hagyja el a `127.0.0.1` címet, kivéve azokat az oldalakat, amelyeket letöltetsz.** Nincs telemetria, nincs statisztika, nincs felhő. A web-grab csak azokat a címeket tölti le, amelyeket megadsz (és azokat az oldalakat, amelyeket figyelni kértél). A bemutatóoldal sem tölt be semmit más szerverekről.
+- **Semmi nem hagyja el a `127.0.0.1` címet, csak amit te kérsz.** Nincs telemetria, nincs statisztika, nincs felhő. A web-grab csak azokat a címeket tölti le, amelyeket megadsz (és azokat az oldalakat, amelyeket figyelni kértél), a `cartacolibri doctor --check-update` pedig csak akkor kéri el az api.github.com-tól a kiadások listáját, amikor te futtatod. A bemutatóoldal sem tölt be semmit más szerverekről.
 - **Az előzmények alapból ki vannak kapcsolva.** A web-grab böngésző előzményei csak akkor léteznek, ha bekapcsolod (`cartacolibri history on`), a lemezeden maradnak, és a `cartacolibri history clear` törli őket.
 
 ## Őszinte állapotjelentés
 
-A CartaColibri **0.2.0** verzióban van (az első stabil kiadás): működik, de számíts apróbb hibákra, és a fontos dolgaidról tarts mentést. A Linux a legjobban tesztelt platform: ott a web-grab böngészőt a CI automatikusan kipróbálja. **Windowson és macOS-en** a böngészőt a CI lefordítja, de **kézzel még soha nem futtattuk**. A GitHubon az automatikus ellenőrzések (CI) Linuxon, Windowson és macOS-en átmennek. A dokumentumaid így is biztonságban vannak, mert csak olvassa őket. A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak.
+A CartaColibri **0.2** verzióban van (az első stabil kiadás): működik, de számíts apróbb hibákra, és a fontos dolgaidról tarts mentést. A Linux a legjobban tesztelt platform: ott a web-grab böngészőt a CI automatikusan kipróbálja. **Windowson és macOS-en** a böngészőt a CI lefordítja, de **kézzel még soha nem futtattuk**. A GitHubon az automatikus ellenőrzések (CI) Linuxon, Windowson és macOS-en átmennek. A dokumentumaid így is biztonságban vannak, mert csak olvassa őket. A hordozható letöltések Linuxra, Windowsra és macOS-re a GitHub **Releases** oldalán vannak.
 
 ## Biztonság
 

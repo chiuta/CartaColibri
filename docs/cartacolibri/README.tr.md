@@ -180,10 +180,10 @@ Katman 0 — klasörlerin (salt okunur) → RAG-fetch — dizin, arama, gruplar 
 ## Sık sorulan sorular
 
 **“Yerel” ne demek?**  
-Her şey kendi bilgisayarında çalışır: sayfa, arama dizini ve yapay zekâ modeli. Ağ kablosu çekiliyken bile çalışır. Tek istisna, istediğin web sayfalarını getiren web-grab’dır.
+Her şey kendi bilgisayarında çalışır: sayfa, arama dizini ve yapay zekâ modeli. Ağ kablosu çekiliyken bile çalışır. Tek istisnalar, istediğin web sayfalarını getiren web-grab ile yalnızca sen istediğinde çalışan isteğe bağlı yeni sürüm denetimidir (`cartacolibri doctor --check-update`).
 
 **Verilerim bir yere gönderiliyor mu?**  
-Hayır. Bulut yok, hesap yok, telemetri yok, analitik yok. Makinenden çıkan tek trafik, web-grab’dan açıkça getirmesini istediğin web sayfalarıdır. Ayrıntılar “Gizlilik ve güvenlik” bölümünde.
+Hayır. Bulut yok, hesap yok, telemetri yok, analitik yok. Makinenden çıkan tek trafik, senin açıkça istediğin şeydir: örneğin web-grab’ın getirdiği web sayfaları ya da `cartacolibri doctor --check-update` ile yeni sürüm aramak için api.github.com’a (IP adresini görür) gönderilen bir istek. Ayrıntılar “Gizlilik ve güvenlik” bölümünde.
 
 **Colibrì çalışmıyor. Yine de kullanabilir miyim?**  
 Evet. Kitaplık ve arama hiçbir zaman model gerektirmez. Özetleme, çıkarma ve sentezleme için **Çevrimdışı kip (model yok)** kutusunu işaretle (komut satırında `--mock`): dosyalarından oluşturulmuş, atıflı ama gerçek yapay zekâ üslubu olmayan düz bir yanıt alırsın. Gerçek yanıtlar için Colibrì motorunu başlat.
@@ -269,12 +269,12 @@ web-grab yalnızca herkese açık sayfaları getirir. Kendi makinendeki ya da ö
 - **Özgün dosyaların salt okunurdur.** CartaColibri belgelerini okur, asla değiştirmez, taşımaz ya da silmez.
 - **Sayfa yalnızca yereldir.** Sunucu yalnızca `127.0.0.1` üzerinde dinler, bu yüzden ağındaki diğer bilgisayarlar ona ulaşamaz. Ayrıca adresi ya da kaynağı yerel olmayan istekleri de reddeder.
 - **`X-Colibri-UI` üstbilgisi.** Sayfanın kendi sunucusuna yaptığı her çağrı bu üstbilgiyi taşır. Başka bir sekmede ziyaret ettiğin bir web sayfası onu ekleyemez, bu yüzden tarayıcının arkandan yerel uygulamayı kurcalamasını sağlayamaz.
-- **Getirmesini istediğin sayfalar dışında hiçbir şey `127.0.0.1`’den çıkmaz.** Telemetri yok, analitik yok, bulut yok. web-grab yalnızca verdiğin adresleri (ve izlemeyi seçtiğin sayfaları) getirir. Tanıtım sitesi de başka sunuculardan hiçbir şey yüklemez.
+- **İstediklerin dışında hiçbir şey `127.0.0.1`’den çıkmaz.** Telemetri yok, analitik yok, bulut yok. web-grab yalnızca verdiğin adresleri (ve izlemeyi seçtiğin sayfaları) getirir; `cartacolibri doctor --check-update` ise sürüm listesini api.github.com’dan yalnızca sen çalıştırdığında ister. Tanıtım sitesi de başka sunuculardan hiçbir şey yüklemez.
 - **Geçmiş varsayılan olarak kapalıdır.** web-grab tarayıcı geçmişi yalnızca açarsan (`cartacolibri history on`) vardır, diskinde kalır ve `cartacolibri history clear` onu siler.
 
 ## Dürüst durum
 
-CartaColibri **0.2.0** sürümünde (ilk kararlı sürüm): çalışıyor, ama bazı pürüzler bekle ve önemli her şeyin yedeğini al. Linux en iyi test edilen platform: web-grab tarayıcısı orada CI'da kendi kendini sınıyor. **Windows ve macOS**'ta tarayıcı CI'da derleniyor, ama **hiç elle çalıştırılmadı**. GitHub'daki otomatik denetimler (CI) Linux, Windows ve macOS'ta geçiyor. Belgelerin her durumda güvende, çünkü yalnızca okunuyorlar. Linux, Windows ve macOS için taşınabilir indirmeler GitHub **Releases** sayfasında.
+CartaColibri **0.2** sürümünde (ilk kararlı sürüm): çalışıyor, ama bazı pürüzler bekle ve önemli her şeyin yedeğini al. Linux en iyi test edilen platform: web-grab tarayıcısı orada CI'da kendi kendini sınıyor. **Windows ve macOS**'ta tarayıcı CI'da derleniyor, ama **hiç elle çalıştırılmadı**. GitHub'daki otomatik denetimler (CI) Linux, Windows ve macOS'ta geçiyor. Belgelerin her durumda güvende, çünkü yalnızca okunuyorlar. Linux, Windows ve macOS için taşınabilir indirmeler GitHub **Releases** sayfasında.
 
 ## Güvenlik
 

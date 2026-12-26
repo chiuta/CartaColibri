@@ -180,10 +180,10 @@ Ebene 0 — deine Ordner (nur lesend) → RAG-fetch — Index, Suche, Gruppen �
 ## Häufige Fragen
 
 **Was bedeutet „lokal“?**  
-Alles läuft auf deinem eigenen Rechner: die Seite, der Suchindex und das KI-Modell. Es funktioniert auch ohne Netzwerk. Die einzige Ausnahme ist web-grab, das die Webseiten abruft, die du ihm nennst.
+Alles läuft auf deinem eigenen Rechner: die Seite, der Suchindex und das KI-Modell. Es funktioniert auch ohne Netzwerk. Die einzigen Ausnahmen sind web-grab, das die Webseiten abruft, die du ihm nennst, und die freiwillige Suche nach einer neuen Version (`cartacolibri doctor --check-update`), die nur läuft, wenn du sie startest.
 
 **Werden meine Daten irgendwohin gesendet?**  
-Nein. Keine Cloud, kein Konto, keine Telemetrie, keine Nutzungsstatistik. Das Einzige, was deinen Rechner verlässt, sind die Webseiten, die du web-grab ausdrücklich abrufen lässt. Details unter „Datenschutz und Sicherheit“.
+Nein. Keine Cloud, kein Konto, keine Telemetrie, keine Nutzungsstatistik. Deinen Rechner verlässt nur, was du ausdrücklich verlangst, etwa die Webseiten, die web-grab abruft, oder mit `cartacolibri doctor --check-update` eine Anfrage an api.github.com (das dabei deine IP-Adresse sieht) nach einer neuen Version. Details unter „Datenschutz und Sicherheit“.
 
 **Colibrì läuft nicht. Kann ich trotzdem loslegen?**  
 Ja. Bibliothek und Suche brauchen nie ein Modell. Für Zusammenfassen, Extrahieren und Synthetisieren aktiviere **Offline-Modus (ohne Modell)** (`--mock` auf der Kommandozeile): Du bekommst eine schlichte Antwort aus deinen Dateien, mit Quellenangaben, aber ohne echte KI-Formulierung. Für richtige Antworten starte die Colibrì-Engine.
@@ -269,12 +269,12 @@ Probiere zuerst `cartacolibri doctor`: Es prüft deine Einrichtung und sagt dir,
 - **Deine Originale sind nur lesbar.** CartaColibri liest deine Dokumente und verändert, verschiebt oder löscht sie nie.
 - **Die Seite ist rein lokal.** Der Server lauscht nur auf `127.0.0.1`, andere Rechner in deinem Netzwerk kommen also nicht heran. Anfragen, deren Adresse oder Herkunft nicht lokal ist, weist er ebenfalls ab.
 - **Der Header `X-Colibri-UI`.** Jeder Aufruf der Seite an ihren eigenen Server trägt diesen Header. Eine Webseite in einem anderen Tab kann ihn nicht hinzufügen und deshalb deinen Browser nicht dazu bringen, die lokale App hinter deinem Rücken anzustoßen.
-- **Nichts verlässt `127.0.0.1`, außer Seiten, die du abrufen lässt.** Keine Telemetrie, keine Statistik, keine Cloud. web-grab ruft nur die Adressen ab, die du angibst (und Seiten, die du beobachten wolltest). Auch die Präsentationsseite lädt nichts von anderen Servern.
+- **Nichts verlässt `127.0.0.1`, außer was du verlangst.** Keine Telemetrie, keine Statistik, keine Cloud. web-grab ruft nur die Adressen ab, die du angibst (und Seiten, die du beobachten wolltest), und `cartacolibri doctor --check-update` fragt api.github.com nur dann nach der Liste der Versionen, wenn du es ausführst. Auch die Präsentationsseite lädt nichts von anderen Servern.
 - **Der Verlauf ist standardmäßig aus.** Der Verlauf des web-grab-Browsers existiert nur, wenn du ihn einschaltest (`cartacolibri history on`), bleibt auf deiner Festplatte, und `cartacolibri history clear` löscht ihn.
 
 ## Ehrlicher Stand
 
-CartaColibri liegt in Version **0.2.0** vor (erste stabile Version): Es funktioniert, aber rechne mit Ecken und Kanten und sichere Wichtiges extra. Linux ist die am besten getestete Plattform: Dort wird der web-grab-Browser in CI selbst getestet. Unter **Windows und macOS** wird der Browser in CI zwar kompiliert, wurde aber **noch nie von Hand ausgeführt**. Die automatischen Prüfungen auf GitHub (CI) laufen unter Linux, Windows und macOS durch. Deine Dokumente sind in jedem Fall sicher, weil sie nur gelesen werden. Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases**.
+CartaColibri liegt in Version **0.2** vor (erste stabile Version): Es funktioniert, aber rechne mit Ecken und Kanten und sichere Wichtiges extra. Linux ist die am besten getestete Plattform: Dort wird der web-grab-Browser in CI selbst getestet. Unter **Windows und macOS** wird der Browser in CI zwar kompiliert, wurde aber **noch nie von Hand ausgeführt**. Die automatischen Prüfungen auf GitHub (CI) laufen unter Linux, Windows und macOS durch. Deine Dokumente sind in jedem Fall sicher, weil sie nur gelesen werden. Die portablen Downloads für Linux, Windows und macOS findest du auf der GitHub-Seite **Releases**.
 
 ## Sicherheit
 

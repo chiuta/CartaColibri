@@ -180,10 +180,10 @@ Qat 0 — papkaların (yalñız oquv) → RAG-fetch — indeks, qıdıruv, topar
 ## Sıq berilgen sualler
 
 **“Yerli” ne demek?**  
-Er şey öz kompyuterinde çalışa: saife, qıdıruv indeksi ve süni zekâ modeli. Şebeke kabeli çıqarılğanda da işley. Yalñız bir istisna bar: web-grab, o sen sorağan web saifelerini ala.
+Er şey öz kompyuterinde çalışa: saife, qıdıruv indeksi ve süni zekâ modeli. Şebeke kabeli çıqarılğanda da işley. Yalñız eki istisna bar: sen sorağan web saifelerini alğan web-grab ve tek sen istegende çalışqan, ihtiyariy yañı versiya teşkerüvi (`cartacolibri doctor --check-update`).
 
 **Malümatım bir yerge yiberilemi?**  
-Yoq. Bulut yoq, hesap yoq, telemetriya yoq ve analitika yoq. Makinañdan çıqqan yalñız trafik web-grab'dan açıqça alıp kelmesini istegen web saifeleridir. Tafsilâtı “Hususiylik ve emniyet”te.
+Yoq. Bulut yoq, hesap yoq, telemetriya yoq ve analitika yoq. Makinañdan çıqqan yalñız trafik seniñ açıqça sorağan şeyiñdir: meselâ, web-grab alğan web saifeleri ya da `cartacolibri doctor --check-update` ile yañı versiyanı qıdırmaq içün api.github.com'ğa (o IP adresiñni köre) yiberilgen soratuv. Tafsilâtı “Hususiylik ve emniyet”te.
 
 **Colibrì çalışmay. Yine de qullana bilemenmi?**  
 Eyi. Kitaphane ve qıdıruv ögünden model talap etmey. Qısqartuv, çıqaruv ve sintez içün **Oflayn rejim (model yoq)** (komanda satırında `--mock`) işaretle: fayıllarıñdan qurulğan sade cevap alırsıñ, keltirmelerinen, amma aqiqiy süni zekâ ifadesi olmadan. Aqiqiy cevaplar içün Colibrì motorını başlat.
@@ -269,12 +269,12 @@ Evel `cartacolibri doctor`nı dene: o sazlamañnı teşkere ve neni tüzetmek ke
 - **Asıl nushalarıñ yalñız oquv içün.** CartaColibri belgelerini oquy ve olarnı asla deñiştirmey, taşımay yahut silmey.
 - **Saife yalñız yerli.** Server yalñız `127.0.0.1`'de diñley, şuña köre şebekeñdeki diger kompyuterler oña yetişe bilmey. O ayrıca adresi yahut menbası yerli olmağan talaplarnı ret ete.
 - **`X-Colibri-UI` başlığı.** Saifeniñ öz serverine yapqan er çağırış bu başlıqnı taşıy. Başqa sekmede açqan web saife onı ekley bilmey, şuña köre brauzeriñniñ arqañdan yerli ilovağa tiymesini sağlay bilmey.
-- **`127.0.0.1`'den sen sorağan saifelerden başqa hiç bir şey çıqmay.** Telemetriya yoq, analitika yoq, bulut yoq. web-grab yalñız oña bergen adreslerni (ve közetmege saylağan saifelerni) ala. Tanıtuv saytı da başqa serverlerden hiç bir şey yüklemey.
+- **`127.0.0.1`'den sen sorağanıñdan başqa hiç bir şey çıqmay.** Telemetriya yoq, analitika yoq, bulut yoq. web-grab yalñız oña bergen adreslerni (ve közetmege saylağan saifelerni) ala, `cartacolibri doctor --check-update` ise versiyalar cedvelini api.github.com'dan yalñız sen onı çalıştırğanda soray. Tanıtuv saytı da başqa serverlerden hiç bir şey yüklemey.
 - **Tarih adetiy olaraq qapalı.** Web-grab brauzeriniñ tarihı yalñız onı açsañ (`cartacolibri history on`) bar, diskiñde qala, ve `cartacolibri history clear` onı sile.
 
 ## Dürüst vaziyet
 
-CartaColibri **0.2.0** versiyasında (ilk sabit neşir): işley, amma bazı pürüzlerni bekle ve ehemmiyetli er şeyniñ yedek nusqasını al. Linux eñ yahşı sınalğan platformadır: web-grab tarayıcısı orada CI'da kendi kendini sınay. **Windows ve macOS**'ta tarayıcı CI'da derlene, amma **hiç qolnen çalıştırılmadı**. GitHub'taki özbaşına teşkerüvler (CI) Linux, Windows ve macOS'ta keçe. Vesiqaların er alda emniyettedir, çünki olar yalıñız oqulalar. Linux, Windows ve macOS içün taşınır yüklemeler GitHub **Releases** saifesindedir.
+CartaColibri **0.2** versiyasında (ilk sabit neşir): işley, amma bazı pürüzlerni bekle ve ehemmiyetli er şeyniñ yedek nusqasını al. Linux eñ yahşı sınalğan platformadır: web-grab tarayıcısı orada CI'da kendi kendini sınay. **Windows ve macOS**'ta tarayıcı CI'da derlene, amma **hiç qolnen çalıştırılmadı**. GitHub'taki özbaşına teşkerüvler (CI) Linux, Windows ve macOS'ta keçe. Vesiqaların er alda emniyettedir, çünki olar yalıñız oqulalar. Linux, Windows ve macOS içün taşınır yüklemeler GitHub **Releases** saifesindedir.
 
 ## Emniyet
 

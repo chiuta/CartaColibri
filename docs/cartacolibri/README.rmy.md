@@ -180,10 +180,10 @@ Sluji 0 — ćire folderi (numa vaš genipe) → RAG-fetch — indexo, rodipe, g
 ## Pućhipa so pućhen pe but
 
 **So phenel “lokalo”?**  
-Sa tilil pe ćiro kompjutero korkoro: e pagina, o indexo le rodipasqo thaj o AI model. Kerel buti vi te si o kablo le rjetaqo nakhlo. Numa web-grab si aver, kaj ankalel e web paginji save rodes.
+Sa tilil pe ćiro kompjutero korkoro: e pagina, o indexo le rodipasqo thaj o AI model. Kerel buti vi te si o kablo le rjetaqo nakhlo. Numa duj si aver: o web-grab, kaj ankalel e web paginji save rodes, thaj e kontrola vaś jekh nevi versia (`cartacolibri doctor --check-update`), kaj kerdol numa kana tu mangas.
 
 **Bičhalen ćire datura khanci?**  
-Na. Naj cloud, naj konto, naj telemetria thaj naj analitika. O korkoro trafiko so džal ćire mašinatar si e web paginji save sikavdes le web-grabeske te ankalel. E detalji si ando “Privacy and safety”.
+Na. Naj cloud, naj konto, naj telemetria thaj naj analitika. O korkoro trafiko so džal ćire mašinatar si kodo so tu korkoro mangas: misal e web paginji save ankalel o web-grab, vaj, le `cartacolibri doctor --check-update`, jekh mangipe ko api.github.com (kaj dikhel ćiro IP adreso) te rodel pes jekh nevi versia. E detalji si ando “Privacy and safety”.
 
 **O Colibrì na tilil. Šaj hasnavav ešče?**  
 Va. E Biblioteka thaj o rodipe na kamen nikana model. Vaš summarize, extract thaj synthesize, pućh **Offline mode (no model)** (`--mock` ando komanda-rindo): arakhes jekh sade răspunso ćerdo katar ćire fajla, citisaindoj, numa bi čače AI lava. Vaš čače răspunsura, tilin o engine Colibrì.
@@ -269,12 +269,12 @@ Anglal probin `cartacolibri doctor`: dikhel ćiro setup thaj phenel so te ćeres
 - **Ćire originalura si numa vaš genipe.** CartaColibri genel ćire dokumentura thaj nikana na ćerel len aver, na ašavel len thaj na našavel len.
 - **E pagina si numa lokali.** O server šunel numa pe `127.0.0.1`, ađes aver kompjuterura ande ćiri rjeta na šaj aresen la. Vi refuzinel e rodipa save adresa vaj origin na si lokalo.
 - **O header `X-Colibri-UI`.** Sako kidipe so kerel e pagina ko peskoro server si lesa kado header. Jekh web pagina so dikhes ande aver tabo na šaj thol les, ađes na šaj ćerel ćiro brauzeri te mothol e lokali aplikacia palal ćiri dumo.
-- **Khanci na džal pal `127.0.0.1` ma e paginji save mangas te ankales.** Naj telemetria, naj analitika, naj cloud. web-grab ankalel numa e adresi save del les (thaj e paginji save alosardan te dikhes). E pagina sikavipasqi na lel khanci vi katar aver serverura.
+- **Khanci na džal pal `127.0.0.1` ma kodo so tu mangas.** Naj telemetria, naj analitika, naj cloud. web-grab ankalel numa e adresi save del les (thaj e paginji save alosardan te dikhes), thaj `cartacolibri doctor --check-update` mangel katar api.github.com e lista le versiengi numa kana tu keres les. E pagina sikavipasqi na lel khanci vi katar aver serverura.
 - **E istorija si mukhli sar si.** E istorija le brauzereskoro web-grab si numa te putres la (`cartacolibri history on`), ačhel ando ćiro disko, thaj `cartacolibri history clear` ašavel la.
 
 ## Čačo status
 
-CartaColibri si ki versia **0.2.0** (o pervo stabilo lašardipe): kerel buti, ali ažutisar bokhale koća thaj ruk backup vaš sa so si vaćeso. Linux si e platforma maj lačhe testirime: o browseri web-grab odothe testil pes korkoro ando CI. Pe **Windows thaj macOS** o browseri kompilil pe ando CI, ali **ni jekh data nane ćerdo pe vast**. E automatikane dikhipnasa ko GitHub (CI) nakhen pe Linux, Windows thaj macOS. Ćire dokumentura si siguro vi ke jekh vi ke aver, ke len numa genel pe. E portabila tele-lipe vaš Linux, Windows thaj macOS si ko GitHub **Releases**.
+CartaColibri si ki versia **0.2** (o pervo stabilo lašardipe): kerel buti, ali ažutisar bokhale koća thaj ruk backup vaš sa so si vaćeso. Linux si e platforma maj lačhe testirime: o browseri web-grab odothe testil pes korkoro ando CI. Pe **Windows thaj macOS** o browseri kompilil pe ando CI, ali **ni jekh data nane ćerdo pe vast**. E automatikane dikhipnasa ko GitHub (CI) nakhen pe Linux, Windows thaj macOS. Ćire dokumentura si siguro vi ke jekh vi ke aver, ke len numa genel pe. E portabila tele-lipe vaš Linux, Windows thaj macOS si ko GitHub **Releases**.
 
 ## Sigurancia
 

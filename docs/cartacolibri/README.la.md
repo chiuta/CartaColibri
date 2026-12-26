@@ -180,10 +180,10 @@ Stratum 0 — fasciculi tui (legendi tantum) → RAG-fetch — index, quaestio, 
 ## Quaestiones frequentes
 
 **Quid significat “localis”?**  
-Omnia in tuo ipsius computatro currunt: pagina, index quaestionis et exemplar AI. Operatur etiam funiculo retis extracto. Sola exceptio est web-grab, quod paginas interretiales quas postulas capit.
+Omnia in tuo ipsius computatro currunt: pagina, index quaestionis et exemplar AI. Operatur etiam funiculo retis extracto. Solae exceptiones sunt web-grab, quod paginas interretiales quas postulas capit, et inquisitio novae versionis (`cartacolibri doctor --check-update`), quae non nisi te iubente fit.
 
 **Num data mea alicubi mittuntur?**  
-Minime. Nulla nubes, nullus calculus, nulla telemetria, nullae analyticae. Solum commercium quod machinam tuam relinquit sunt paginae interretiales quas web-grab expresse capere iubes. Singula in “Privacy and safety” sunt.
+Minime. Nulla nubes, nullus calculus, nulla telemetria, nullae analyticae. Solum commercium quod machinam tuam relinquit est id quod expresse iubes: exempli gratia paginae interretiales quas web-grab capit, aut, per `cartacolibri doctor --check-update`, postulatum ad api.github.com (quod inscriptionem IP tuam videt) ad novam versionem quaerendam. Singula in “Privacy and safety” sunt.
 
 **Colibrì non currit. Possumne tamen uti?**  
 Ita. Bibliotheca et quaestio numquam exemplar requirunt. Ad summatim referendum, extrahendum et synthesin faciendam nota **Offline mode (no model)** (`--mock` in linea mandatorum): responsum simplex ex fasciculis tuis aedificatum accipis, cum citationibus, sed sine verbis verae AI. Ad responsa vera, incipe instrumentum Colibrì.
@@ -269,12 +269,12 @@ Primum tempta `cartacolibri doctor`: configurationem tuam comprobat et dicit qui
 - **Originalia tua legendi tantum sunt.** CartaColibri documenta tua legit et numquam mutat, movet aut delet.
 - **Pagina localis tantum est.** Servitor in `127.0.0.1` tantum auscultat, itaque alia computatra in rete tua ad eum pervenire non possunt. Etiam petitiones recusat quarum inscriptio aut origo localis non est.
 - **Caput `X-Colibri-UI`.** Omnis vocatio quam pagina ad servitorem suum facit hoc caput gerit. Pagina interretialis quam in alia tabula visitas id addere non potest, itaque navigatrum tuum cogere non potest ut applicationem localem post tergum tuum pulset.
-- **Nihil `127.0.0.1` relinquit praeter paginas quas capere iubes.** Nulla telemetria, nullae analyticae, nulla nubes. web-grab inscriptiones tantum capit quas ei das (et paginas quas observare elegisti). Situs praesentationis nihil ex aliis servitoribus onerat.
+- **Nihil `127.0.0.1` relinquit praeter quae ipse iubes.** Nulla telemetria, nullae analyticae, nulla nubes. web-grab inscriptiones tantum capit quas ei das (et paginas quas observare elegisti), et `cartacolibri doctor --check-update` indicem editionum ab api.github.com petit tantum cum id exsequeris. Situs praesentationis nihil ex aliis servitoribus onerat.
 - **Historia sponte exstincta est.** Historia navigatri web-grab tantum exstat si eam accendis (`cartacolibri history on`), in disco tuo manet, et `cartacolibri history clear` eam delet.
 
 ## Status sincerus
 
-CartaColibri in versione **0.2.0** est (prima editio stabilis): operatur, sed exspecta asperitates et res graves in copiis subsidiariis serva. Linux est suggestus optime probatus: navigatrum web-grab ibi in CI se ipsum probat. In **Windows et macOS** navigatrum in CI compilatur, sed **numquam manu actum est**. Probationes automaticae in GitHub (CI) in Linux, Windows et macOS succedunt. Tua documenta utrimque tuta sunt, quia tantum leguntur. Onerationes portabiles pro Linux, Windows et macOS in pagina **Releases** GitHub sunt.
+CartaColibri in versione **0.2** est (prima editio stabilis): operatur, sed exspecta asperitates et res graves in copiis subsidiariis serva. Linux est suggestus optime probatus: navigatrum web-grab ibi in CI se ipsum probat. In **Windows et macOS** navigatrum in CI compilatur, sed **numquam manu actum est**. Probationes automaticae in GitHub (CI) in Linux, Windows et macOS succedunt. Tua documenta utrimque tuta sunt, quia tantum leguntur. Onerationes portabiles pro Linux, Windows et macOS in pagina **Releases** GitHub sunt.
 
 ## Securitas
 

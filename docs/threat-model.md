@@ -12,7 +12,7 @@
 
 1. Web page in the user's browser (or in the CartaColibri browser) -> local UI server on 127.0.0.1.
 2. Local UI server -> file system (user folders, upload folder, library home).
-3. Local UI server / web-grab -> the network (page fetches) and the local model gateway (Colibri).
+3. Local UI server / web-grab -> the network (page fetches) and the local model gateway (Colibri). `doctor --check-update` -> api.github.com, only on request: HTTPS, redirects followed only on that host, size-limited answer used only to compare version numbers; nothing is downloaded or installed.
 4. Visited web page -> browser overlay (injected script) -> Rust IPC handler.
 5. Hostile file (zip, xml, pdf, html) -> extractors.
 

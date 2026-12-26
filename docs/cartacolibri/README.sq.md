@@ -180,10 +180,10 @@ Shtresa 0 — dosjet e tua (vetëm lexim) → RAG-fetch — indeksim, kërkim, g
 ## Pyetje të shpeshta
 
 **Çfarë do të thotë “lokal”?**  
-Gjithçka punon në kompjuterin tënd: faqja, indeksi i kërkimit dhe modeli AI. Funksionon edhe me kabllon e rrjetit të shkëputur. Përjashtimi i vetëm është web-grab, që merr faqet e uebit që i kërkon.
+Gjithçka punon në kompjuterin tënd: faqja, indeksi i kërkimit dhe modeli AI. Funksionon edhe me kabllon e rrjetit të shkëputur. Përjashtimet e vetme janë web-grab, që merr faqet e uebit që i kërkon, dhe kontrolli opsional për një version të ri (`cartacolibri doctor --check-update`), që kryhet vetëm kur e kërkon ti.
 
 **A dërgohen të dhënat e mia diku?**  
-Jo. Nuk ka re, nuk ka llogari, nuk ka telemetri dhe nuk ka analitikë. I vetmi trafik që del nga makina jote janë faqet e uebit që i kërkon shprehimisht web-grab t’i marrë. Detajet janë te “Privatësia dhe siguria”.
+Jo. Nuk ka re, nuk ka llogari, nuk ka telemetri dhe nuk ka analitikë. I vetmi trafik që del nga makina jote është ai që kërkon shprehimisht: për shembull faqet e uebit që merr web-grab ose, me `cartacolibri doctor --check-update`, një kërkesë te api.github.com (që sheh adresën tënde IP) për të kërkuar një version të ri. Detajet janë te “Privatësia dhe siguria”.
 
 **Colibrì nuk është në punë. A mund ta përdor prapë?**  
 Po. Biblioteka dhe kërkimi nuk kanë kurrë nevojë për model. Për përmbledhje, nxjerrje dhe sintezë, zgjidh **Mënyra offline (pa model)** (`--mock` në vijën e komandës): merr një përgjigje të thjeshtë të ndërtuar nga skedarët e tu, me citime, por pa formulim të vërtetë AI. Për përgjigje të vërteta, nise motorin Colibrì.
@@ -269,12 +269,12 @@ Provo së pari `cartacolibri doctor`: kontrollon konfigurimin tënd dhe të treg
 - **Origjinalet e tua janë vetëm për lexim.** CartaColibri i lexon dokumentet e tua dhe nuk i ndryshon, zhvendos ose fshin kurrë.
 - **Faqja është vetëm lokale.** Serveri dëgjon vetëm te `127.0.0.1`, kështu që kompjuterët e tjerë në rrjetin tënd nuk e arrijnë. Refuzon gjithashtu kërkesat që adresa ose origjina e të cilave nuk është lokale.
 - **Koka `X-Colibri-UI`.** Çdo thirrje që faqja i bën serverit të vet e mban këtë kokë. Një faqe uebi që viziton në një skedë tjetër nuk mund ta shtojë, kështu që nuk mund ta bëjë shfletuesin tënd të trokasë aplikacionin lokal pas shpine.
-- **Asgjë nuk del nga `127.0.0.1` përveç faqeve që i kërkon të merren.** Pa telemetri, pa analitikë, pa re. web-grab merr vetëm adresat që i jep (dhe faqet që zgjodhe të vëzhgosh). Faqja e prezantimit nuk ngarkon asgjë as nga serverë të tjerë.
+- **Asgjë nuk del nga `127.0.0.1` përveç asaj që kërkon ti.** Pa telemetri, pa analitikë, pa re. web-grab merr vetëm adresat që i jep (dhe faqet që zgjodhe të vëzhgosh), ndërsa `cartacolibri doctor --check-update` i kërkon api.github.com listën e botimeve vetëm kur e ekzekuton. Faqja e prezantimit nuk ngarkon asgjë as nga serverë të tjerë.
 - **Historiku është i çaktivizuar si parazgjedhje.** Historiku i shfletuesit web-grab ekziston vetëm nëse e aktivizon (`cartacolibri history on`), qëndron në diskun tënd, dhe `cartacolibri history clear` e fshin.
 
 ## Gjendja e sinqertë
 
-CartaColibri është në versionin **0.2.0** (botimi i parë i qëndrueshëm): punon, por prit disa të meta të vogla dhe ruaj kopje rezervë të çdo gjëje të rëndësishme. Linux është platforma më e testuar: shfletuesi web-grab testohet vetë atje në CI. Në **Windows dhe macOS** shfletuesi kompilohet në CI, por **nuk është nisur kurrë me dorë**. Kontrollet automatike në GitHub (CI) kalojnë në Linux, Windows dhe macOS. Dokumentet e tua janë të sigurta në çdo rast, sepse ato vetëm lexohen. Shkarkimet portative për Linux, Windows dhe macOS ndodhen në faqen **Releases** të GitHub.
+CartaColibri është në versionin **0.2** (botimi i parë i qëndrueshëm): punon, por prit disa të meta të vogla dhe ruaj kopje rezervë të çdo gjëje të rëndësishme. Linux është platforma më e testuar: shfletuesi web-grab testohet vetë atje në CI. Në **Windows dhe macOS** shfletuesi kompilohet në CI, por **nuk është nisur kurrë me dorë**. Kontrollet automatike në GitHub (CI) kalojnë në Linux, Windows dhe macOS. Dokumentet e tua janë të sigurta në çdo rast, sepse ato vetëm lexohen. Shkarkimet portative për Linux, Windows dhe macOS ndodhen në faqen **Releases** të GitHub.
 
 ## Siguria
 

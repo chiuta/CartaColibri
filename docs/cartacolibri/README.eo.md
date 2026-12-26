@@ -180,10 +180,10 @@ Tavolo 0 — viaj dosierujoj (nurlegaj) → RAG-fetch — indekso, serĉo, grupo
 ## Oftaj demandoj
 
 **Kion signifas “loka”?**  
-Ĉio funkcias en via propra komputilo: la paĝo, la serĉa indekso kaj la AI-modelo. Ĝi funkcias eĉ kun malkonektita reta kablo. La sola escepto estas web-grab, kiu elŝutas la TTT-paĝojn, kiujn vi petas.
+Ĉio funkcias en via propra komputilo: la paĝo, la serĉa indekso kaj la AI-modelo. Ĝi funkcias eĉ kun malkonektita reta kablo. La solaj esceptoj estas web-grab, kiu elŝutas la TTT-paĝojn, kiujn vi petas, kaj la nedeviga kontrolo pri nova versio (`cartacolibri doctor --check-update`), kiu okazas nur kiam vi petas ĝin.
 
 **Ĉu miaj datumoj estas sendataj ien?**  
-Ne. Ne ekzistas nubo, konto, telemetrio nek analizado. La sola trafiko forlasanta vian maŝinon estas la TTT-paĝoj, kiujn vi eksplicite petas al web-grab elŝuti. Detaloj troviĝas en “Privateco kaj sekureco”.
+Ne. Ne ekzistas nubo, konto, telemetrio nek analizado. La sola trafiko forlasanta vian maŝinon estas tio, kion vi eksplicite petas: ekzemple la TTT-paĝoj, kiujn web-grab elŝutas, aŭ, per `cartacolibri doctor --check-update`, peto al api.github.com (kiu vidas vian IP-adreson) por serĉi novan version. Detaloj troviĝas en “Privateco kaj sekureco”.
 
 **Colibrì ne funkcias. Ĉu mi tamen povas uzi ĝin?**  
 Jes. La Biblioteko kaj la serĉado neniam bezonas modelon. Por resumi, ĉerpi kaj sintezi, marku **Senreta reĝimo (sen modelo)** (`--mock` en la komandlinio): vi ricevas simplan respondon konstruitan el viaj dosieroj, kun citaĵoj, sed sen vera AI-vortumo. Por veraj respondoj, startu la motoron Colibrì.
@@ -269,12 +269,12 @@ Unue provu `cartacolibri doctor`: ĝi kontrolas vian agordon kaj diras, kion rip
 - **Viaj originaloj estas nurlegaj.** CartaColibri legas viajn dokumentojn kaj neniam ŝanĝas, movas aŭ forigas ilin.
 - **La paĝo estas nur loka.** La servilo aŭskultas nur ĉe `127.0.0.1`, do aliaj komputiloj en via reto ne povas atingi ĝin. Ĝi ankaŭ rifuzas petojn, kies adreso aŭ origino ne estas loka.
 - **La kapo `X-Colibri-UI`.** Ĉiu voko, kiun la paĝo faras al sia propra servilo, portas ĉi tiun kapon. TTT-paĝo, kiun vi vizitas en alia langeto, ne povas aldoni ĝin, do ĝi ne povas igi vian retumilon piki la lokan aplikaĵon malantaŭ via dorso.
-- **Nenio forlasas `127.0.0.1` krom paĝoj, kiujn vi petas kapti.** Neniu telemetrio, neniu analizado, neniu nubo. web-grab nur elŝutas la adresojn, kiujn vi donas al ĝi (kaj la paĝojn, kiujn vi elektis observi). La prezenta retejo ankaŭ ŝargas nenion de aliaj serviloj.
+- **Nenio forlasas `127.0.0.1` krom tio, kion vi petas.** Neniu telemetrio, neniu analizado, neniu nubo. web-grab nur elŝutas la adresojn, kiujn vi donas al ĝi (kaj la paĝojn, kiujn vi elektis observi), kaj `cartacolibri doctor --check-update` petas de api.github.com la liston de eldonoj nur kiam vi rulas ĝin. La prezenta retejo ankaŭ ŝargas nenion de aliaj serviloj.
 - **Historio estas implicite malŝaltita.** La historio de la retumilo web-grab ekzistas nur se vi ŝaltas ĝin (`cartacolibri history on`), restas sur via disko, kaj `cartacolibri history clear` forviŝas ĝin.
 
 ## Honesta stato
 
-CartaColibri estas ĉe versio **0.2.0** (la unua stabila versio): ĝi funkcias, sed atendu malglataĵojn kaj konservu sekurkopiojn de ĉio grava. Linukso estas la plej bone testita platformo: la retumilo web-grab tie estas mem-testata en CI. Sur **Windows kaj macOS** la retumilo estas kompilata en CI, sed **neniam estis ruligita permane**. La aŭtomataj kontroloj ĉe GitHub (CI) sukcesas sur Linux, Windows kaj macOS. Viaj dokumentoj estas sekuraj ĉiuokaze, ĉar ili estas nur legataj. Porteblaj elŝutoj por Linux, Windows kaj macOS troviĝas en la paĝo **Releases** de GitHub.
+CartaColibri estas ĉe versio **0.2** (la unua stabila versio): ĝi funkcias, sed atendu malglataĵojn kaj konservu sekurkopiojn de ĉio grava. Linukso estas la plej bone testita platformo: la retumilo web-grab tie estas mem-testata en CI. Sur **Windows kaj macOS** la retumilo estas kompilata en CI, sed **neniam estis ruligita permane**. La aŭtomataj kontroloj ĉe GitHub (CI) sukcesas sur Linux, Windows kaj macOS. Viaj dokumentoj estas sekuraj ĉiuokaze, ĉar ili estas nur legataj. Porteblaj elŝutoj por Linux, Windows kaj macOS troviĝas en la paĝo **Releases** de GitHub.
 
 ## Sekureco
 

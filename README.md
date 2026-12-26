@@ -180,10 +180,10 @@ Layer 0 — your folders (read-only) → RAG-fetch — index, search, groups →
 ## Frequently asked questions
 
 **What does “local” mean?**  
-Everything runs on your own computer: the page, the search index and the AI model. It works with the network cable unplugged. The only exception is web-grab, which fetches the web pages you ask for.
+Everything runs on your own computer: the page, the search index and the AI model. It works with the network cable unplugged. The only exceptions are web-grab, which fetches the web pages you ask for, and the optional check for a new version (`cartacolibri doctor --check-update`), which runs only when you ask.
 
 **Is my data sent anywhere?**  
-No. There is no cloud, no account, no telemetry and no analytics. The only traffic leaving your machine is the web pages you explicitly ask web-grab to fetch. Details are in “Privacy and safety”.
+No. There is no cloud, no account, no telemetry and no analytics. The only traffic leaving your machine is what you explicitly ask for, such as the web pages web-grab fetches or, with `cartacolibri doctor --check-update`, a request to api.github.com (which sees your IP address) to look for a new version. Details are in “Privacy and safety”.
 
 **Colibrì is not running. Can I still use it?**  
 Yes. The Library and searching never need a model. For summarize, extract and synthesize, tick **Offline mode (no model)** (`--mock` on the command line): you get a plain answer built from your files, with citations, but without real AI wording. For real answers, start the Colibrì engine.
@@ -269,12 +269,12 @@ First try `cartacolibri doctor`: it checks your setup and tells you what to fix.
 - **Your originals are read-only.** CartaColibri reads your documents and never changes, moves or deletes them.
 - **The page is local-only.** The server listens on `127.0.0.1` only, so other computers on your network cannot reach it. It also refuses requests whose address or origin is not local.
 - **The `X-Colibri-UI` header.** Every call the page makes to its own server carries this header. A web page you visit in another tab cannot add it, so it cannot make your browser poke the local app behind your back.
-- **Nothing leaves `127.0.0.1` except pages you ask to grab.** No telemetry, no analytics, no cloud. web-grab only fetches the addresses you give it (and the pages you chose to watch). The presentation site loads nothing from other servers either.
+- **Nothing leaves `127.0.0.1` except what you ask for.** No telemetry, no analytics, no cloud. web-grab only fetches the addresses you give it (and the pages you chose to watch), and `cartacolibri doctor --check-update` asks api.github.com for the list of releases only when you run it. The presentation site loads nothing from other servers either.
 - **History is off by default.** The web-grab browser history only exists if you turn it on (`cartacolibri history on`), stays on your disk, and `cartacolibri history clear` wipes it.
 
 ## Honest status
 
-CartaColibri is at version **0.2.0** (the first stable release): it works, but expect rough edges and keep backups of anything important. Linux is the best-tested platform: the web-grab browser is self-tested there in CI. On **Windows and macOS** the browser is compiled in CI but has **never been run by hand**. The automatic checks on GitHub (CI) pass on Linux, Windows and macOS. Your documents are safe either way, because they are only ever read. Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page.
+CartaColibri is at version **0.2** (the first stable release): it works, but expect rough edges and keep backups of anything important. Linux is the best-tested platform: the web-grab browser is self-tested there in CI. On **Windows and macOS** the browser is compiled in CI but has **never been run by hand**. The automatic checks on GitHub (CI) pass on Linux, Windows and macOS. Your documents are safe either way, because they are only ever read. Portable downloads for Linux, Windows and macOS are on the GitHub **Releases** page.
 
 ## Security
 

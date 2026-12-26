@@ -180,10 +180,10 @@ Vrstva 0 — tvoje priečinky (iba na čítanie) → RAG-fetch — index, vyhľa
 ## Často kladené otázky
 
 **Čo znamená „lokálne“?**  
-Všetko beží na tvojom vlastnom počítači: stránka, vyhľadávací index aj model AI. Funguje to aj s odpojeným sieťovým káblom. Jedinou výnimkou je web-grab, ktorý sťahuje webové stránky, o ktoré požiadaš.
+Všetko beží na tvojom vlastnom počítači: stránka, vyhľadávací index aj model AI. Funguje to aj s odpojeným sieťovým káblom. Jedinými výnimkami sú web-grab, ktorý sťahuje webové stránky, o ktoré požiadaš, a voliteľná kontrola novej verzie (`cartacolibri doctor --check-update`), ktorá sa spustí len na tvoje požiadanie.
 
 **Posielajú sa moje údaje niekam?**  
-Nie. Nie je tu žiadny cloud, žiadny účet, žiadna telemetria ani analytika. Jediná prevádzka, ktorá opúšťa tvoj stroj, sú webové stránky, ktoré výslovne požiadaš web-grab stiahnuť. Podrobnosti sú v časti „Súkromie a bezpečnosť“.
+Nie. Nie je tu žiadny cloud, žiadny účet, žiadna telemetria ani analytika. Jediná prevádzka, ktorá opúšťa tvoj stroj, je to, o čo výslovne požiadaš: napríklad webové stránky, ktoré sťahuje web-grab, alebo pri `cartacolibri doctor --check-update` požiadavka na api.github.com (ktorý vidí tvoju IP adresu) na zistenie novej verzie. Podrobnosti sú v časti „Súkromie a bezpečnosť“.
 
 **Colibrì nebeží. Môžem to napriek tomu používať?**  
 Áno. Knižnica a vyhľadávanie nikdy nepotrebujú model. Pri zhrnutí, vytiahnutí údajov a syntéze zaškrtni **Režim offline (bez modelu)** (`--mock` v príkazovom riadku): dostaneš jednoduchú odpoveď zloženú z tvojich súborov, s citáciami, ale bez skutočného formulovania od AI. Pre skutočné odpovede spusti engine Colibrì.
@@ -269,12 +269,12 @@ Najprv skús `cartacolibri doctor`: skontroluje tvoje nastavenie a povie ti, čo
 - **Tvoje originály sú iba na čítanie.** CartaColibri číta tvoje dokumenty a nikdy ich nemení, nepresúva ani nemaže.
 - **Stránka je iba lokálna.** Server počúva iba na `127.0.0.1`, takže sa k nemu nedostanú iné počítače v tvojej sieti. Odmieta aj požiadavky, ktorých adresa alebo pôvod nie je lokálny.
 - **Hlavička `X-Colibri-UI`.** Každé volanie, ktoré stránka robí na vlastný server, nesie túto hlavičku. Webová stránka, ktorú navštívíš v inej karte, ju nemôže pridať, takže nemôže prinútiť tvoj prehliadač, aby za tvojím chrbtom šťuchal do lokálnej aplikácie.
-- **Nič neopustí `127.0.0.1` okrem stránok, ktoré požiadaš stiahnuť.** Žiadna telemetria, žiadna analytika, žiadny cloud. web-grab sťahuje iba adresy, ktoré mu zadáš (a stránky, ktoré sa rozhodneš sledovať). Prezentačná stránka tiež nenačítava nič z iných serverov.
+- **Nič neopustí `127.0.0.1` okrem toho, o čo požiadaš.** Žiadna telemetria, žiadna analytika, žiadny cloud. web-grab sťahuje iba adresy, ktoré mu zadáš (a stránky, ktoré sa rozhodneš sledovať), a `cartacolibri doctor --check-update` žiada od api.github.com zoznam vydaní len vtedy, keď ho spustíš. Prezentačná stránka tiež nenačítava nič z iných serverov.
 - **História je predvolene vypnutá.** História prehliadača web-grab existuje, iba ak ju zapneš (`cartacolibri history on`), zostáva na tvojom disku a `cartacolibri history clear` ju vymaže.
 
 ## Úprimný stav
 
-CartaColibri je vo verzii **0.2.0** (prvé stabilné vydanie): funguje, ale počítaj s drobnými nedostatkami a dôležité veci si zálohuj. Linux je najlepšie otestovaná platforma: prehliadač web-grab sa tam v CI testuje sám. Na **Windows a macOS** sa prehliadač v CI kompiluje, ale **nikdy sa nespúšťal ručne**. Automatické kontroly na GitHub (CI) prechádzajú na Linux, Windows aj macOS. Tvoje dokumenty sú v bezpečí v každom prípade, pretože sa vždy iba čítajú. Prenosné verzie na stiahnutie pre Linux, Windows a macOS nájdeš na stránke **Releases** na GitHub.
+CartaColibri je vo verzii **0.2** (prvé stabilné vydanie): funguje, ale počítaj s drobnými nedostatkami a dôležité veci si zálohuj. Linux je najlepšie otestovaná platforma: prehliadač web-grab sa tam v CI testuje sám. Na **Windows a macOS** sa prehliadač v CI kompiluje, ale **nikdy sa nespúšťal ručne**. Automatické kontroly na GitHub (CI) prechádzajú na Linux, Windows aj macOS. Tvoje dokumenty sú v bezpečí v každom prípade, pretože sa vždy iba čítajú. Prenosné verzie na stiahnutie pre Linux, Windows a macOS nájdeš na stránke **Releases** na GitHub.
 
 ## Bezpečnosť
 

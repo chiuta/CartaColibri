@@ -180,10 +180,10 @@ Vrstva 0 — tvé složky (jen pro čtení) → RAG-fetch — index, hledání, 
 ## Často kladené otázky
 
 **Co znamená „lokální“?**  
-Všechno běží na tvém vlastním počítači: stránka, vyhledávací index i model AI. Funguje to i s odpojeným síťovým kabelem. Jedinou výjimkou je web-grab, který stahuje webové stránky, o které požádáš.
+Všechno běží na tvém vlastním počítači: stránka, vyhledávací index i model AI. Funguje to i s odpojeným síťovým kabelem. Jedinými výjimkami jsou web-grab, který stahuje webové stránky, o které požádáš, a volitelná kontrola nové verze (`cartacolibri doctor --check-update`), která se spustí jen na tvou žádost.
 
 **Odesílají se mé údaje někam?**  
-Ne. Žádný cloud, žádný účet, žádná telemetrie a žádná analytika. Z tvého počítače odchází jen provoz kvůli webovým stránkám, které web-grabu výslovně zadáš ke stažení. Podrobnosti jsou v části „Soukromí a bezpečnost“.
+Ne. Žádný cloud, žádný účet, žádná telemetrie a žádná analytika. Z tvého počítače odchází jen to, o co výslovně požádáš: například webové stránky, které stahuje web-grab, nebo při `cartacolibri doctor --check-update` požadavek na api.github.com (který vidí tvou IP adresu) kvůli zjištění nové verze. Podrobnosti jsou v části „Soukromí a bezpečnost“.
 
 **Colibrì neběží. Můžu to přesto používat?**  
 Ano. Knihovna a hledání nikdy model nepotřebují. Pro shrnutí, vytěžení a syntézu zaškrtni **Offline režim (bez modelu)** (`--mock` v příkazové řádce): dostaneš prostou odpověď sestavenou z tvých souborů, s citacemi, ale bez skutečného vyjadřování AI. Pro skutečné odpovědi spusť engine Colibrì.
@@ -269,12 +269,12 @@ Nejprve zkus `cartacolibri doctor`: zkontroluje tvé nastavení a řekne ti, co 
 - **Tvé originály jsou jen pro čtení.** CartaColibri tvé dokumenty čte a nikdy je nemění, nepřesouvá ani nemaže.
 - **Stránka je jen lokální.** Server naslouchá pouze na `127.0.0.1`, takže se k němu jiné počítače v tvé síti nedostanou. Odmítá také požadavky, jejichž adresa nebo původ není lokální.
 - **Hlavička `X-Colibri-UI`.** Každé volání, které stránka pošle vlastnímu serveru, nese tuto hlavičku. Webová stránka, kterou navštívíš na jiné kartě, ji přidat nemůže, takže nemůže přimět tvůj prohlížeč, aby za tvými zády šťouchal do místní aplikace.
-- **Nic neopustí `127.0.0.1` kromě stránek, které požádáš stáhnout.** Žádná telemetrie, žádná analytika, žádný cloud. web-grab stahuje jen adresy, které mu zadáš (a stránky, které jsi zvolil(a) sledovat). Ani prezentační web nenačítá nic z jiných serverů.
+- **Nic neopustí `127.0.0.1` kromě toho, o co požádáš.** Žádná telemetrie, žádná analytika, žádný cloud. web-grab stahuje jen adresy, které mu zadáš (a stránky, které jsi zvolil(a) sledovat), a `cartacolibri doctor --check-update` si od api.github.com vyžádá seznam vydání jen tehdy, když ho spustíš. Ani prezentační web nenačítá nic z jiných serverů.
 - **Historie je ve výchozím stavu vypnutá.** Historie prohlížeče web-grab existuje, jen pokud ji zapneš (`cartacolibri history on`), zůstává na tvém disku a `cartacolibri history clear` ji smaže.
 
 ## Upřímný stav
 
-CartaColibri je ve verzi **0.2.0** (první stabilní vydání): funguje, ale počítej s drobnými nedostatky a důležité věci si zálohuj. Linux je nejlépe otestovaná platforma: prohlížeč web-grab se tam v CI testuje sám. Na **Windows a macOS** se prohlížeč v CI sice sestaví, ale **nikdy nebyl ručně spuštěn**. Automatické kontroly na GitHubu (CI) procházejí na Linuxu, Windows i macOS. Tvé dokumenty jsou v bezpečí tak či tak, protože se pouze čtou. Přenosná stažení pro Linux, Windows a macOS najdeš na stránce **Releases** na GitHubu.
+CartaColibri je ve verzi **0.2** (první stabilní vydání): funguje, ale počítej s drobnými nedostatky a důležité věci si zálohuj. Linux je nejlépe otestovaná platforma: prohlížeč web-grab se tam v CI testuje sám. Na **Windows a macOS** se prohlížeč v CI sice sestaví, ale **nikdy nebyl ručně spuštěn**. Automatické kontroly na GitHubu (CI) procházejí na Linuxu, Windows i macOS. Tvé dokumenty jsou v bezpečí tak či tak, protože se pouze čtou. Přenosná stažení pro Linux, Windows a macOS najdeš na stránce **Releases** na GitHubu.
 
 ## Zabezpečení
 

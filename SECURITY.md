@@ -2,7 +2,8 @@
 
 CartaColibri is a local-first tool: a library indexer and a small web UI that listen on
 `127.0.0.1` only, plus an optional desktop browser. It is built so that nothing leaves your
-machine except the page fetches you ask for.
+machine except the requests you ask for: web-grab page fetches and, only with
+`cartacolibri doctor --check-update`, a request to api.github.com for the list of releases.
 
 ## Reporting a vulnerability
 

@@ -180,10 +180,10 @@ Sloj 0 — tvoje mape (samo za čitanje) → RAG-fetch — indeks, pretraživanj
 ## Često postavljana pitanja
 
 **Što znači „lokalno”?**  
-Sve radi na tvojem vlastitom računalu: stranica, indeks pretraživanja i AI model. Radi i s isključenim mrežnim kabelom. Jedina je iznimka web-grab, koji dohvaća web-stranice koje zatražiš.
+Sve radi na tvojem vlastitom računalu: stranica, indeks pretraživanja i AI model. Radi i s isključenim mrežnim kabelom. Jedine su iznimke web-grab, koji dohvaća web-stranice koje zatražiš, i neobavezna provjera nove verzije (`cartacolibri doctor --check-update`), koja se pokreće samo kad to zatražiš.
 
 **Šalju li se moji podaci igdje?**  
-Ne. Nema oblaka, računa, telemetrije ni analitike. Jedini promet koji napušta tvoj stroj jesu web-stranice koje izričito zatražiš da web-grab dohvati. Pojedinosti su u „Privatnost i sigurnost”.
+Ne. Nema oblaka, računa, telemetrije ni analitike. Jedini promet koji napušta tvoj stroj jest ono što izričito zatražiš: primjerice web-stranice koje web-grab dohvaća ili, uz `cartacolibri doctor --check-update`, zahtjev prema api.github.com (koji vidi tvoju IP adresu) radi provjere nove verzije. Pojedinosti su u „Privatnost i sigurnost”.
 
 **Colibrì nije pokrenut. Mogu li ga i dalje koristiti?**  
 Da. Knjižnica i pretraživanje nikad ne trebaju model. Za sažimanje, izvlačenje i sintezu označi **Izvanmrežni način (bez modela)** (`--mock` u naredbenom retku): dobit ćeš običan odgovor sastavljen od tvojih datoteka, s citatima, ali bez pravog AI izričaja. Za prave odgovore pokreni engine Colibrì.
@@ -269,12 +269,12 @@ Prvo probaj `cartacolibri doctor`: provjerava tvoju postavu i kaže ti što popr
 - **Tvoji su izvornici samo za čitanje.** CartaColibri čita tvoje dokumente i nikad ih ne mijenja, ne premješta niti briše.
 - **Stranica je samo lokalna.** Poslužitelj sluša samo na `127.0.0.1`, pa mu druga računala na tvojoj mreži ne mogu pristupiti. Također odbija zahtjeve čija adresa ili izvor nisu lokalni.
 - **Zaglavlje `X-Colibri-UI`.** Svaki poziv koji stranica upućuje vlastitom poslužitelju nosi ovo zaglavlje. Web-stranica koju posjetiš u drugoj kartici ne može ga dodati, pa ne može natjerati tvoj preglednik da iza tvojih leđa zaviruje u lokalnu aplikaciju.
-- **Ništa ne napušta `127.0.0.1` osim stranica koje zatražiš da se dohvate.** Bez telemetrije, bez analitike, bez oblaka. web-grab dohvaća samo adrese koje mu zadaš (i stranice koje si odabrao/odabrala pratiti). Ni prezentacijsko web-mjesto ne učitava ništa s drugih poslužitelja.
+- **Ništa ne napušta `127.0.0.1` osim onoga što zatražiš.** Bez telemetrije, bez analitike, bez oblaka. web-grab dohvaća samo adrese koje mu zadaš (i stranice koje si odabrao/odabrala pratiti), a `cartacolibri doctor --check-update` traži od api.github.com popis izdanja samo kad ga pokreneš. Ni prezentacijsko web-mjesto ne učitava ništa s drugih poslužitelja.
 - **Povijest je prema zadanim postavkama isključena.** Povijest preglednika web-grab postoji samo ako je uključiš (`cartacolibri history on`), ostaje na tvojem disku, a `cartacolibri history clear` je briše.
 
 ## Iskren status
 
-CartaColibri je u verziji **0.2.0** (prvo stabilno izdanje): radi, ali očekuj poneke nedostatke i čuvaj sigurnosne kopije svega važnog. Linux je najbolje testirana platforma: preglednik web-grab tamo se samostalno testira u CI. Na sustavima **Windows i macOS** preglednik se u CI kompilira, ali **nikada nije ručno pokrenut**. Automatske provjere na GitHub (CI) prolaze na sustavima Linux, Windows i macOS. Tvoji su dokumenti u svakom slučaju sigurni jer se samo čitaju. Prijenosna preuzimanja za Linux, Windows i macOS nalaze se na stranici **Releases** na GitHub.
+CartaColibri je u verziji **0.2** (prvo stabilno izdanje): radi, ali očekuj poneke nedostatke i čuvaj sigurnosne kopije svega važnog. Linux je najbolje testirana platforma: preglednik web-grab tamo se samostalno testira u CI. Na sustavima **Windows i macOS** preglednik se u CI kompilira, ali **nikada nije ručno pokrenut**. Automatske provjere na GitHub (CI) prolaze na sustavima Linux, Windows i macOS. Tvoji su dokumenti u svakom slučaju sigurni jer se samo čitaju. Prijenosna preuzimanja za Linux, Windows i macOS nalaze se na stranici **Releases** na GitHub.
 
 ## Sigurnost
 
